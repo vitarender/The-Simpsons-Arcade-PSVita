@@ -1,0 +1,27 @@
+# CoreFoundation string, encoding, URL-escape and UUID functions
+# (foundation/cfstring.c; syntax in tools/gen_imports.py). The CF*Create
+# functions return +1 objects.
+
+F _CFStringAppendCharacters                                  v  @pi    hle_CFStringAppendCharacters
+F _CFStringConvertEncodingToIANACharSetName                  @  I      hle_CFStringConvertEncodingToIANACharSetName
+F _CFStringConvertIANACharSetNameToEncoding                  I  @      hle_CFStringConvertIANACharSetNameToEncoding
+F _CFStringConvertEncodingToNSStringEncoding                 I  I      hle_CFStringConvertEncodingToNSStringEncoding
+F _CFStringConvertNSStringEncodingToEncoding                 I  I      hle_CFStringConvertNSStringEncodingToEncoding
+F _CFStringGetIntValue                                       i  @      hle_CFStringGetIntValue
+F _CFURLCreateStringByAddingPercentEscapes                   @  p@@@I  hle_CFURLCreateStringByAddingPercentEscapes
+F _CFURLCreateStringByReplacingPercentEscapesUsingEncoding   @  p@@I   hle_CFURLCreateStringByReplacingPercentEscapesUsingEncoding
+F _CFUUIDCreate                                              @  p      hle_CFUUIDCreate
+F _CFUUIDCreateString                                        @  p@     hle_CFUUIDCreateString
+
+# CFUUIDRef objects
+C __NSCFUUID   NSObject   NSCopying
+M __NSCFUUID -description        @ -   cfuuid_m_description
+M __NSCFUUID -isEqual:           c @   cfuuid_m_is_equal
+M __NSCFUUID -hash               I -   cfuuid_m_hash
+M __NSCFUUID -copyWithZone:      @ p   cfuuid_m_copy_with_zone
+
+# Additional CFString functions
+F _CFStringCreateWithCString      @  @pI    hle_CFStringCreateWithCString
+F _CFStringCreateWithSubstring    @  @@N    hle_CFStringCreateWithSubstring
+F _CFStringFind                   N  @@I    hle_CFStringFind
+F _CFStringGetLength              i  @      hle_CFStringGetLength

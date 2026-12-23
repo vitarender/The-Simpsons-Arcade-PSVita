@@ -1,0 +1,22 @@
+# CGFont and text drawing (cg/cgfont.c; syntax in tools/gen_imports.py): The
+# Simpsons Arcade draws its text with comic.ttf through these. CGFonts are
+# objects of the HLE class CGFont (CGFontRelease / CFRelease are -release).
+
+C CGFont  NSObject
+
+# ---- fonts ----
+F _CGFontCreateWithDataProvider    @ @       hle_CGFontCreateWithDataProvider
+F _CGFontRetain                    @ @       hle_CGFontRetain
+F _CGFontRelease                   v @       hle_CGFontRelease
+F _CGFontGetUnitsPerEm             i @       hle_CGFontGetUnitsPerEm
+F _CGFontGetAscent                 i @       hle_CGFontGetAscent
+F _CGFontGetDescent                i @       hle_CGFontGetDescent
+F _CGFontGetLeading                i @       hle_CGFontGetLeading
+F _CGFontGetGlyphAdvances          c @pLp    hle_CGFontGetGlyphAdvances
+
+# ---- text state and drawing ----
+F _CGContextSetFont                v @@      hle_CGContextSetFont
+F _CGContextSetFontSize            v @f      hle_CGContextSetFontSize
+F _CGContextSetTextMatrix          v @T      hle_CGContextSetTextMatrix
+F _CGContextSetTextDrawingMode     v @i      hle_CGContextSetTextDrawingMode
+F _CGContextShowGlyphsAtPoint      v @ffpL   hle_CGContextShowGlyphsAtPoint

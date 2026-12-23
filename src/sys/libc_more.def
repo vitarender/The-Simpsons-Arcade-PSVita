@@ -1,0 +1,151 @@
+# Additional libSystem, libc++, and libobjc imports (sys/libc_more.c;
+# ports did not (sys/libc_more.c; syntax in tools/gen_imports.py).
+
+# ---- libc++ ----
+F __ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv  v -  ios_vec_throw_length_error
+F __ZNKSt3__120__vector_base_commonILb1EE20__throw_out_of_rangeEv  v -  ios_vec_throw_out_of_range
+F __ZSt9terminatev                v  -      ios_terminate
+F __ZNSt3__18__rs_getEv           v  p      ios_rs_get
+F __ZNSt3__112__rs_defaultD1Ev    v  p      ios_rs_default_dtor
+F __ZNSt3__112__rs_defaultclEv    I  p      ios_rs_default_call
+# typeinfo for wchar_t const * and wchar_t * (only reached if such a pointer is thrown)
+D __ZTIPKw                        16
+D __ZTIPw                         16
+
+# ---- libobjc ----
+F _objc_autoreleasePoolPush       I  -      ios_autorelease_pool_push
+F _objc_autoreleasePoolPop        v  I      ios_autorelease_pool_pop
+F _objc_setAssociatedObject       v  @ppi   ios_set_associated_object
+
+# ---- CommonCrypto, OSAtomic ----
+F _CCHmacInit                     v  pipL   ios_cchmac_init
+F _CCHmacUpdate                   v  ppL    ios_cchmac_update
+F _CCHmacFinal                    v  pp     ios_cchmac_final
+F _OSAtomicAdd32Barrier           i  ip     ios_osatomic_add32 nolock
+F _OSAtomicCompareAndSwap32Barrier  c  iip  ios_osatomic_cas32 nolock
+F _OSAtomicCompareAndSwapPtrBarrier c  iip  ios_osatomic_cas32 nolock
+
+# ---- compiler-rt, _chk ----
+F ___divmodsi4                    i  iip    ios_divmodsi4 nolock
+F ___fixsfdi                      q  f      ios_fixsfdi nolock
+F ___fixunsdfdi                   Q  d      ios_fixunsdfdi nolock
+F ___floatdisf                    f  q      ios_floatdisf nolock
+F ___sincosf_stret                v  pf     ios_sincosf_stret nolock
+F ___strncat_chk                  p  ppLL   ios_strncat_chk nolock
+F ___strncpy_chk                  p  ppLL   ios_strncpy_chk nolock
+
+# ---- math ----
+F _acos                           d  d      acos nolock
+F _acosf                          f  f      acosf nolock
+F _asin                           d  d      asin nolock
+F _asinf                          f  f      asinf nolock
+F _atan                           d  d      atan nolock
+F _tan                            d  d      tan nolock
+F _cosh                           d  d      cosh nolock
+F _sinh                           d  d      sinh nolock
+F _tanh                           d  d      tanh nolock
+F _exp                            d  d      exp nolock
+F _exp2                           d  d      exp2 nolock
+F _expf                           f  f      expf nolock
+F _log                            d  d      log nolock
+F _logf                           f  f      logf nolock
+F _log10f                         f  f      log10f nolock
+F _fmodf                          f  ff     fmodf nolock
+F _rintf                          f  f      rintf nolock
+F _lrintf                         i  f      ios_lrintf nolock
+F _frexp                          d  dp     ios_frexp nolock
+F _ldexp                          d  di     ios_ldexp nolock
+F _modf                           d  dp     ios_modf nolock
+F _modff                          f  fp     ios_modff nolock
+
+# ---- memory ----
+F _mmap                           p  pLiiiq ios_mmap
+F _munmap                         i  pL     ios_munmap
+F _posix_memalign                 i  pLL    ios_posix_memalign
+F _sysconf                        i  i      ios_sysconf
+
+# ---- mach ----
+F _mach_host_self                 I  -      ios_mach_host_self nolock
+D _mach_task_self_                4  0x203
+F _host_page_size                 i  Ip     ios_host_page_size
+F _host_statistics                i  Iipp   ios_host_statistics
+F _task_info                      i  Iipp   ios_task_info
+F _mach_wait_until                i  Q      ios_mach_wait_until nolock
+
+# ---- files and folders ----
+F _lseek                          q  iqi    ios_lseek
+F _mkdir                          i  pi     ios_mkdir
+F _unlink                         i  p      ios_unlink
+F _rmdir                          i  p      ios_rmdir
+F _remove                         i  p      ios_remove
+F _rename                         i  pp     ios_rename
+F _chdir                          i  p      ios_chdir
+F _getcwd                         p  pL     ios_getcwd
+F _chmod                          i  pi     ios_chmod
+F _fsync                          i  i      ios_fsync
+F _fcntl                          i  ii.    ios_fcntl
+F _getdtablesize                  i  -      ios_getdtablesize
+F _getxattr                       i  pppLIi ios_getxattr
+F _removexattr                    i  ppi    ios_removexattr
+F _getrlimit                      i  ip     ios_getrlimit
+F _setrlimit                      i  ip     ios_setrlimit
+F _opendir                        p  p      ios_opendir
+F _readdir                        p  p      ios_readdir
+F _closedir                       i  p      ios_closedir
+
+# ---- time ----
+F _clock                          I  -      ios_clock nolock
+F _difftime                       d  ii     ios_difftime nolock
+F _localtime                      p  p      ios_localtime
+F _mktime                         i  p      ios_mktime
+F _strftime                       L  pLpp   ios_strftime
+
+# ---- strings ----
+F _strcat                         p  pp     strcat nolock
+F _strcoll                        i  pp     strcmp nolock
+F _strpbrk                        p  pp     strpbrk nolock
+F _strrchr                        p  pi     strrchr nolock
+F _strtod                         d  pp     strtod
+F _strtok                         p  pp     strtok
+F _strtoull                       Q  ppi    ios_strtoull
+F _bsearch                        p  ppLLp  ios_bsearch
+F _wcscat                         p  pp     ios_wcscat nolock
+F _wcschr                         p  pI     ios_wcschr nolock
+F _wcscmp                         i  pp     ios_wcscmp nolock
+F _wcscpy                         p  pp     ios_wcscpy nolock
+F _wcslen                         L  p      ios_wcslen nolock
+F _wcsncpy                        p  ppL    ios_wcsncpy nolock
+F _wcspbrk                        p  pp     ios_wcspbrk nolock
+F _wcsstr                         p  pp     ios_wcsstr nolock
+F _wcstombs                       L  ppL    wcstombs
+F _wcstoul                        I  ppi    ios_wcstoul
+F _wprintf                        i  p.     ios_wprintf
+F _swscanf                        i  pp.    ios_swscanf
+F _localeconv                     p  -      ios_localeconv
+
+# ---- processes, signals ----
+F _raise                          i  i      ios_raise
+F _signal                         I  iI     ios_signal
+F _system                         i  p      ios_system
+F _perror                         v  p      ios_perror
+F _tmpnam                         p  p      ios_tmpnam
+F _backtrace                      i  pi     ios_backtrace
+F _backtrace_symbols              p  pi     ios_backtrace_symbols
+
+# ---- networking: off ----
+F _accept                         i  ipp    ios_accept
+F _listen                         i  ii     ios_listen
+F _send                           i  ipLi   ios_send
+F _gethostbyname                  p  p      ios_gethostbyname
+F _getifaddrs                     i  p      ios_getifaddrs
+F _freeifaddrs                    v  p      ios_freeifaddrs
+F _inet_addr                      I  p      ios_inet_addr
+F _inet_ntoa                      p  I      ios_inet_ntoa
+
+# ---- dispatch ----
+F _dispatch_get_current_queue     p  -      ios_dispatch_get_current_queue
+F _dispatch_sync                  v  pp     ios_dispatch_sync
+
+# ---- setjmp / longjmp: assembly on the guest's own registers (sys/setjmp.S) ----
+X _setjmp                         ios_setjmp
+X _longjmp                        ios_longjmp

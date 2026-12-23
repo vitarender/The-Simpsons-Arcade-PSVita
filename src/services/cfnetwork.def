@@ -1,0 +1,63 @@
+# CFNetwork.framework, all 50 imports (services/cfnetwork.c, port of the
+# services/cfnetwork.c; syntax in
+# tools/gen_imports.py). No HTTP stack: every function fails. The CFReadStream
+# functions and the SOCKS / socket-security stream keys are CoreFoundation's
+# (foundation/system.def).
+
+# ---- functions ----
+F _CFHTTPAuthenticationCopyMethod                    @ @      hle_CFHTTPAuthenticationCopyMethod
+F _CFHTTPAuthenticationCopyRealm                     @ @      hle_CFHTTPAuthenticationCopyRealm
+F _CFHTTPAuthenticationCreateFromResponse            @ p@     hle_CFHTTPAuthenticationCreateFromResponse
+F _CFHTTPAuthenticationIsValid                       C @p     hle_CFHTTPAuthenticationIsValid
+F _CFHTTPAuthenticationRequiresAccountDomain         C @      hle_CFHTTPAuthenticationRequiresAccountDomain
+F _CFHTTPAuthenticationRequiresUserNameAndPassword   C @      hle_CFHTTPAuthenticationRequiresUserNameAndPassword
+F _CFHTTPMessageApplyCredentialDictionary            C @@@p   hle_CFHTTPMessageApplyCredentialDictionary
+F _CFHTTPMessageCopyAllHeaderFields                  @ @      hle_CFHTTPMessageCopyAllHeaderFields
+F _CFHTTPMessageCopyResponseStatusLine               @ @      hle_CFHTTPMessageCopyResponseStatusLine
+F _CFHTTPMessageCopyVersion                          @ @      hle_CFHTTPMessageCopyVersion
+F _CFHTTPMessageCreateRequest                        @ p@@@   hle_CFHTTPMessageCreateRequest
+F _CFHTTPMessageGetResponseStatusCode                i @      hle_CFHTTPMessageGetResponseStatusCode
+F _CFHTTPMessageIsHeaderComplete                     C @      hle_CFHTTPMessageIsHeaderComplete
+F _CFHTTPMessageSetHeaderFieldValue                  v @@@    hle_CFHTTPMessageSetHeaderFieldValue
+F _CFNetworkCopyProxiesForAutoConfigurationScript    @ @@p    hle_CFNetworkCopyProxiesForAutoConfigurationScript
+F _CFNetworkCopyProxiesForURL                        @ @@     hle_CFNetworkCopyProxiesForURL
+F _CFNetworkCopySystemProxySettings                  @ -      hle_CFNetworkCopySystemProxySettings
+F _CFReadStreamCreateForHTTPRequest                  @ p@     hle_CFReadStreamCreateForHTTPRequest
+F _CFReadStreamCreateForStreamedHTTPRequest          @ p@@    hle_CFReadStreamCreateForStreamedHTTPRequest
+
+# ---- constants: NSString cells made by cfnetwork_init ----
+X _kCFErrorDomainCFNetwork                           hle_kCFErrorDomainCFNetwork
+X _kCFHTTPAuthenticationAccountDomain                hle_kCFHTTPAuthenticationAccountDomain
+X _kCFHTTPAuthenticationPassword                     hle_kCFHTTPAuthenticationPassword
+X _kCFHTTPAuthenticationSchemeBasic                  hle_kCFHTTPAuthenticationSchemeBasic
+X _kCFHTTPAuthenticationSchemeNTLM                   hle_kCFHTTPAuthenticationSchemeNTLM
+X _kCFHTTPAuthenticationUsername                     hle_kCFHTTPAuthenticationUsername
+X _kCFHTTPVersion1_0                                 hle_kCFHTTPVersion1_0
+X _kCFHTTPVersion1_1                                 hle_kCFHTTPVersion1_1
+X _kCFProxyAutoConfigurationURLKey                   hle_kCFProxyAutoConfigurationURLKey
+X _kCFProxyHostNameKey                               hle_kCFProxyHostNameKey
+X _kCFProxyPortNumberKey                             hle_kCFProxyPortNumberKey
+X _kCFProxyTypeHTTP                                  hle_kCFProxyTypeHTTP
+X _kCFProxyTypeKey                                   hle_kCFProxyTypeKey
+X _kCFProxyTypeSOCKS                                 hle_kCFProxyTypeSOCKS
+X _kCFStreamPropertyHTTPAttemptPersistentConnection  hle_kCFStreamPropertyHTTPAttemptPersistentConnection
+X _kCFStreamPropertyHTTPProxy                        hle_kCFStreamPropertyHTTPProxy
+X _kCFStreamPropertyHTTPProxyHost                    hle_kCFStreamPropertyHTTPProxyHost
+X _kCFStreamPropertyHTTPProxyPort                    hle_kCFStreamPropertyHTTPProxyPort
+X _kCFStreamPropertyHTTPRequestBytesWrittenCount     hle_kCFStreamPropertyHTTPRequestBytesWrittenCount
+X _kCFStreamPropertyHTTPResponseHeader               hle_kCFStreamPropertyHTTPResponseHeader
+X _kCFStreamPropertyHTTPSProxyHost                   hle_kCFStreamPropertyHTTPSProxyHost
+X _kCFStreamPropertyHTTPSProxyPort                   hle_kCFStreamPropertyHTTPSProxyPort
+X _kCFStreamPropertyHTTPShouldAutoredirect           hle_kCFStreamPropertyHTTPShouldAutoredirect
+X _kCFStreamPropertySSLSettings                      hle_kCFStreamPropertySSLSettings
+X _kCFStreamSSLAllowsAnyRoot                         hle_kCFStreamSSLAllowsAnyRoot
+X _kCFStreamSSLAllowsExpiredCertificates             hle_kCFStreamSSLAllowsExpiredCertificates
+X _kCFStreamSSLAllowsExpiredRoots                    hle_kCFStreamSSLAllowsExpiredRoots
+X _kCFStreamSSLLevel                                 hle_kCFStreamSSLLevel
+X _kCFStreamSSLPeerName                              hle_kCFStreamSSLPeerName
+X _kCFStreamSSLValidatesCertificateChain             hle_kCFStreamSSLValidatesCertificateChain
+
+# const SInt32 kCFStreamErrorDomainHTTP: a number, not a string
+D _kCFStreamErrorDomainHTTP                          4   4
+
+I cfnetwork_init

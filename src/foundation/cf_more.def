@@ -1,0 +1,46 @@
+# CoreFoundation functions of simpsons3_iphone_en the earlier ports did not
+# import (foundation/cf_more.c; syntax in tools/gen_imports.py). The Create
+# and Copy functions return +1 objects. CFRange arguments are 'N' (two words).
+
+# ---- CFBundle ----
+F _CFBundleCopyBundleLocalizations           @  @          hle_CFBundleCopyBundleLocalizations
+F _CFBundleCopyBundleURL                     @  @          hle_CFBundleCopyBundleURL
+
+# ---- CFLocale ----
+F _CFLocaleCopyCurrent                       @  -          hle_CFLocaleCopyCurrent
+F _CFLocaleCopyPreferredLanguages            @  -          hle_CFLocaleCopyPreferredLanguages
+F _CFLocaleCreate                            @  p@         hle_CFLocaleCreate
+F _CFLocaleGetValue                          @  @@         hle_CFLocaleGetValue
+X _kCFLocaleLanguageCode                     cfm_kCFLocaleLanguageCode
+
+# ---- CFCharacterSet ----
+F _CFCharacterSetGetPredefined               @  i          hle_CFCharacterSetGetPredefined
+F _CFCharacterSetIsCharacterMember           c  @S         hle_CFCharacterSetIsCharacterMember
+
+# ---- CFString ----
+F _CFShow                                    v  @          hle_CFShow
+F _CFStringAppend                            v  @@         hle_CFStringAppend
+F _CFStringAppendCString                     v  @pI        hle_CFStringAppendCString
+F _CFStringAppendFormat                      v  @@@.       hle_CFStringAppendFormat
+F _CFStringCompare                           i  @@I        hle_CFStringCompare
+F _CFStringCompareWithOptions                i  @@NI       hle_CFStringCompareWithOptions
+F _CFStringCreateCopy                        @  p@         hle_CFStringCreateCopy
+F _CFStringCreateMutable                     @  pi         hle_CFStringCreateMutable
+F _CFStringCreateMutableCopy                 @  pi@        hle_CFStringCreateMutableCopy
+F _CFStringCreateWithBytes                   @  ppiIc      hle_CFStringCreateWithBytes
+F _CFStringCreateWithCStringNoCopy           @  ppIp       hle_CFStringCreateWithCStringNoCopy
+F _CFStringCreateWithFormat                  @  p@@.       hle_CFStringCreateWithFormat
+F _CFStringCreateWithFormatAndArguments      @  p@@p       hle_CFStringCreateWithFormatAndArguments
+F _CFStringDelete                            v  @N         hle_CFStringDelete
+F _CFStringGetBytes                          i  @NICcpip   hle_CFStringGetBytes
+F _CFStringGetCharacterAtIndex               S  @i         hle_CFStringGetCharacterAtIndex
+F _CFStringGetCharacters                     v  @Np        hle_CFStringGetCharacters
+F _CFStringUppercase                         v  @@         hle_CFStringUppercase
+D _kCFAllocatorNull                          4  1
+
+# ---- CFURL ----
+F _CFURLCreateCopyAppendingPathComponent     @  p@@c       hle_CFURLCreateCopyAppendingPathComponent
+F _CFURLCreateCopyDeletingLastPathComponent  @  p@         hle_CFURLCreateCopyDeletingLastPathComponent
+F _CFURLGetFileSystemRepresentation          c  @cpi       hle_CFURLGetFileSystemRepresentation
+
+I cfm_init

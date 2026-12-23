@@ -1,0 +1,636 @@
+# UIView, UIWindow, UIViewController and the UIKit view classes (uikit/view.c;
+# syntax in tools/gen_imports.py). UIResponder is in uikit.def. The stored
+# properties at the end use the generic uiprop_m_* accessors of quartz.c, with
+# their specs (defaults, retain / copy / assign) in the view_props table of
+# view.c; the two lists are kept in the same order.
+
+C UIView                   UIResponder        NSCoding,UIAppearance,UIAppearanceContainer,UIDynamicItem
+C UIWindow                 UIView
+C UIViewController         UIResponder        NSCoding,UIAppearanceContainer
+C UIImageView              UIView
+C UIScrollView             UIView             NSCoding
+C UIActivityIndicatorView  UIView             NSCoding
+# SDK-only classes the image imports: a plain hierarchy with a few stored properties
+C UIControl                UIView
+C UIButton                 UIControl
+C UIPageControl            UIControl
+C UISegmentedControl       UIControl
+C UITextField              UIControl          UITextInput
+C UILabel                  UIView
+C UIWebView                UIView
+C UINavigationBar          UIView
+C UITableViewCell          UIView
+C UITableView              UIScrollView
+C UITextView               UIScrollView       UITextInput
+C UINavigationController   UIViewController
+C UINavigationItem         NSObject
+C UIBarItem                NSObject
+C UIBarButtonItem          UIBarItem
+C UIGestureRecognizer      NSObject
+C UITapGestureRecognizer   UIGestureRecognizer
+C UIPopoverController      NSObject
+
+I view_init
+
+# ---- UIView ----
+M UIView +layerClass                                 K -      view_m_layer_class
+M UIView -init                                       @ -      view_m_init
+M UIView -initWithFrame:                             @ R      view_m_init_with_frame
+M UIView -initWithCoder:                             @ @      view_m_init_with_coder
+M UIView -dealloc                                    v -      view_m_dealloc
+M UIView -layer                                      @ -      view_m_layer
+M UIView -frame                                      R -      view_m_frame
+M UIView -setFrame:                                  v R      view_m_set_frame
+M UIView -bounds                                     R -      view_m_bounds
+M UIView -setBounds:                                 v R      view_m_set_bounds
+M UIView -center                                     P -      view_m_center
+M UIView -setCenter:                                 v P      view_m_set_center
+M UIView -transform                                  T -      view_m_transform
+M UIView -setTransform:                              v T      view_m_set_transform
+M UIView -contentScaleFactor                         f -      view_m_scale
+M UIView -setContentScaleFactor:                     v f      view_m_set_scale
+M UIView -sizeThatFits:                              Z Z      view_m_size_that_fits
+M UIView -sizeToFit                                  v -      view_m_size_to_fit
+M UIView -convertPoint:toView:                       P P@     view_m_convert_point_to
+M UIView -convertPoint:fromView:                     P P@     view_m_convert_point_from
+M UIView -convertRect:toView:                        R R@     view_m_convert_rect_to
+M UIView -convertRect:fromView:                      R R@     view_m_convert_rect_from
+M UIView -alpha                                      f -      view_m_alpha
+M UIView -setAlpha:                                  v f      view_m_set_alpha
+M UIView -isHidden                                   c -      view_m_hidden
+M UIView -setHidden:                                 v c      view_m_set_hidden
+M UIView -isOpaque                                   c -      view_m_opaque
+M UIView -setOpaque:                                 v c      view_m_set_opaque
+M UIView -clipsToBounds                              c -      view_m_clips
+M UIView -setClipsToBounds:                          v c      view_m_set_clips
+M UIView -backgroundColor                            @ -      view_m_background
+M UIView -setBackgroundColor:                        v @      view_m_set_background
+M UIView -clearsContextBeforeDrawing                 c -      view_m_clears
+M UIView -setClearsContextBeforeDrawing:             v c      view_m_set_clears
+M UIView -contentMode                                i -      view_m_content_mode
+M UIView -setContentMode:                            v i      view_m_set_content_mode
+M UIView -tag                                        i -      view_m_tag
+M UIView -setTag:                                    v i      view_m_set_tag
+M UIView -autoresizingMask                           I -      view_m_autoresizing
+M UIView -setAutoresizingMask:                       v I      view_m_set_autoresizing
+M UIView -autoresizesSubviews                        c -      view_m_autoresizes
+M UIView -setAutoresizesSubviews:                    v c      view_m_set_autoresizes
+M UIView -isUserInteractionEnabled                   c -      view_m_interaction
+M UIView -userInteractionEnabled                     c -      view_m_interaction
+M UIView -setUserInteractionEnabled:                 v c      view_m_set_interaction
+M UIView -isMultipleTouchEnabled                     c -      view_m_multitouch
+M UIView -setMultipleTouchEnabled:                   v c      view_m_set_multitouch
+M UIView -isExclusiveTouch                           c -      view_m_exclusive
+M UIView -setExclusiveTouch:                         v c      view_m_set_exclusive
+M UIView -pointInside:withEvent:                     c P@     view_m_point_inside
+M UIView -hitTest:withEvent:                         @ P@     view_m_hit_test
+M UIView -nextResponder                              @ -      view_m_next_responder
+M UIView -gestureRecognizers                         @ -      view_m_gestures
+M UIView -addGestureRecognizer:                      v @      view_m_add_gesture
+M UIView -removeGestureRecognizer:                   v @      view_m_remove_gesture
+M UIView -endEditing:                                c c      view_m_end_editing
+M UIView -superview                                  @ -      view_m_superview
+M UIView -subviews                                   @ -      view_m_subviews
+M UIView -window                                     @ -      view_m_window
+M UIView -addSubview:                                v @      view_m_add_subview
+M UIView -insertSubview:atIndex:                     v @i     view_m_insert_at
+M UIView -insertSubview:aboveSubview:                v @@     view_m_insert_above
+M UIView -insertSubview:belowSubview:                v @@     view_m_insert_below
+M UIView -bringSubviewToFront:                       v @      view_m_bring_front
+M UIView -sendSubviewToBack:                         v @      view_m_send_back
+M UIView -exchangeSubviewAtIndex:withSubviewAtIndex: v ii     view_m_exchange
+M UIView -removeFromSuperview                        v -      view_m_remove_from_superview
+M UIView -isDescendantOfView:                        c @      view_m_is_descendant
+M UIView -viewWithTag:                               @ i      view_m_with_tag
+M UIView -didAddSubview:                             v @      view_m_nop_obj
+M UIView -willRemoveSubview:                         v @      view_m_nop_obj
+M UIView -willMoveToSuperview:                       v @      view_m_nop_obj
+M UIView -didMoveToSuperview                         v -      view_m_nop
+M UIView -willMoveToWindow:                          v @      view_m_nop_obj
+M UIView -didMoveToWindow                            v -      view_m_nop
+M UIView -setNeedsLayout                             v -      view_m_set_needs_layout
+M UIView -layoutIfNeeded                             v -      view_m_layout_if_needed
+M UIView -layoutSubviews                             v -      view_m_nop
+M UIView -setNeedsDisplay                            v -      view_m_set_needs_display
+M UIView -setNeedsDisplayInRect:                     v R      view_m_set_needs_display_in
+M UIView -drawRect:                                  v R      view_m_nop_rect
+M UIView -description                                @ -      view_m_description
+# +beginAnimations:context: ... +commitAnimations: final values at once, callbacks on the run loop
+M UIView +beginAnimations:context:                   v @p     view_m_begin_animations
+M UIView +commitAnimations                           v -      view_m_commit_animations
+M UIView +setAnimationDelegate:                      v @      view_m_anim_delegate
+M UIView +setAnimationWillStartSelector:             v :      view_m_anim_will_start
+M UIView +setAnimationDidStopSelector:               v :      view_m_anim_did_stop
+M UIView +setAnimationDuration:                      v d      view_m_anim_duration
+M UIView +setAnimationDelay:                         v d      view_m_anim_delay
+M UIView +setAnimationStartDate:                     v @      view_m_nop_obj
+M UIView +setAnimationCurve:                         v i      view_m_nop_int
+M UIView +setAnimationRepeatCount:                   v f      view_m_nop_float
+M UIView +setAnimationRepeatAutoreverses:            v c      view_m_nop_bool
+M UIView +setAnimationBeginsFromCurrentState:        v c      view_m_nop_bool
+M UIView +setAnimationTransition:forView:cache:      v i@c    view_m_anim_transition
+M UIView +animateWithDuration:delay:options:animations:completion:  v ddI@@  view_m_animate_dur_delay_opts
+M UIView +animateWithDuration:animations:completion:  v d@@    view_m_animate_dur_done
+M UIView +animateWithDuration:animations:            v d@     view_m_animate_dur
+M UIView +transitionWithView:duration:options:animations:completion:  v @dI@@  view_m_transition
+M UIView +setAnimationsEnabled:                      v c      view_m_set_anims_enabled
+M UIView +areAnimationsEnabled                       c -      view_m_anims_enabled
+
+# ---- UIWindow ----
+M UIWindow -initWithFrame:                           @ R      view_m_win_init_with_frame
+M UIWindow -initWithCoder:                           @ @      view_m_win_init_with_coder
+M UIWindow -makeKeyWindow                            v -      view_m_win_make_key
+M UIWindow -makeKeyAndVisible                        v -      view_m_win_make_key_visible
+M UIWindow -setHidden:                               v c      view_m_win_set_hidden
+M UIWindow -isKeyWindow                              c -      view_m_win_is_key
+M UIWindow -becomeKeyWindow                          v -      view_m_nop
+M UIWindow -resignKeyWindow                          v -      view_m_nop
+M UIWindow -windowLevel                              f -      view_m_win_level
+M UIWindow -setWindowLevel:                          v f      view_m_win_set_level
+M UIWindow -screen                                   @ -      view_m_win_screen
+M UIWindow -setScreen:                               v @      view_m_nop_obj
+M UIWindow -window                                   @ -      view_m_self
+M UIWindow -nextResponder                            @ -      view_m_win_next_responder
+M UIWindow -rootViewController                       @ -      view_m_win_root_vc
+M UIWindow -setRootViewController:                   v @      view_m_win_set_root_vc
+M UIWindow -convertPoint:toWindow:                   P P@     view_m_win_convert_to_window
+M UIWindow -convertPoint:fromWindow:                 P P@     view_m_win_convert_from_window
+M UIWindow -sendEvent:                               v @      view_m_win_send_event
+
+# ---- UIViewController ----
+M UIViewController -init                             @ -      view_m_vc_init
+M UIViewController -initWithNibName:bundle:          @ @@     view_m_vc_init_with_nib
+M UIViewController -initWithCoder:                   @ @      view_m_vc_init_with_coder
+M UIViewController -dealloc                          v -      view_m_vc_dealloc
+M UIViewController -view                             @ -      view_m_vc_view
+M UIViewController -setView:                         v @      view_m_vc_set_view
+M UIViewController -isViewLoaded                     c -      view_m_vc_is_loaded
+M UIViewController -loadView                         v -      view_m_vc_load_view
+M UIViewController -viewDidLoad                      v -      view_m_nop
+M UIViewController -viewDidUnload                    v -      view_m_nop
+M UIViewController -viewWillAppear:                  v c      view_m_nop_bool
+M UIViewController -viewDidAppear:                   v c      view_m_nop_bool
+M UIViewController -viewWillDisappear:               v c      view_m_nop_bool
+M UIViewController -viewDidDisappear:                v c      view_m_nop_bool
+M UIViewController -viewWillLayoutSubviews           v -      view_m_nop
+M UIViewController -viewDidLayoutSubviews            v -      view_m_nop
+M UIViewController -didReceiveMemoryWarning          v -      view_m_nop
+M UIViewController -nibName                          @ -      view_m_vc_nib_name
+M UIViewController -nibBundle                        @ -      view_m_vc_nib_bundle
+M UIViewController -title                            @ -      view_m_vc_title
+M UIViewController -setTitle:                        v @      view_m_vc_set_title
+M UIViewController -nextResponder                    @ -      view_m_vc_next_responder
+M UIViewController -interfaceOrientation             i -      view_m_vc_orientation
+M UIViewController -shouldAutorotate                 c -      view_m_yes
+M UIViewController -supportedInterfaceOrientations   I -      view_m_vc_supported
+M UIViewController -preferredInterfaceOrientationForPresentation       i -     view_m_vc_orientation
+M UIViewController -shouldAutorotateToInterfaceOrientation:            c i     view_m_vc_should_rotate_to
+M UIViewController -willRotateToInterfaceOrientation:duration:         v id    view_m_vc_rotate
+M UIViewController -willAnimateRotationToInterfaceOrientation:duration:  v id  view_m_vc_rotate
+M UIViewController -didRotateFromInterfaceOrientation:                 v i     view_m_nop_int
+M UIViewController -presentModalViewController:animated:               v @c    view_m_vc_present_modal
+M UIViewController -dismissModalViewControllerAnimated:                v c     view_m_vc_dismiss_modal
+M UIViewController -presentViewController:animated:completion:         v @c@   view_m_vc_present
+M UIViewController -dismissViewControllerAnimated:completion:          v c@    view_m_vc_dismiss
+M UIViewController -modalViewController              @ -      view_m_nil
+M UIViewController -presentedViewController          @ -      view_m_nil
+M UIViewController -presentingViewController         @ -      view_m_nil
+M UIViewController -parentViewController             @ -      view_m_vc_parent
+M UIViewController -navigationController             @ -      view_m_nil
+M UIViewController -tabBarController                 @ -      view_m_nil
+M UIViewController -splitViewController              @ -      view_m_nil
+M UIViewController -navigationItem                   @ -      view_m_nil
+M UIViewController -childViewControllers             @ -      view_m_vc_children
+M UIViewController -addChildViewController:          v @      view_m_vc_add_child
+M UIViewController -removeFromParentViewController   v -      view_m_vc_remove_from_parent
+M UIViewController -willMoveToParentViewController:  v @      view_m_nop_obj
+M UIViewController -didMoveToParentViewController:   v @      view_m_nop_obj
+M UIViewController -prefersStatusBarHidden           c -      view_m_yes
+M UIViewController -preferredStatusBarStyle          i -      view_m_zero
+M UIViewController -setNeedsStatusBarAppearanceUpdate  v -    view_m_nop
+
+# ---- UINavigationController: a view-controller stack; nothing is shown ----
+M UINavigationController -initWithRootViewController:        @ @    view_m_nav_init_with_root
+M UINavigationController -viewControllers                    @ -    view_m_vc_children
+M UINavigationController -setViewControllers:                v @    view_m_nav_set_controllers
+M UINavigationController -pushViewController:animated:       v @c   view_m_nav_push
+M UINavigationController -popViewControllerAnimated:         @ c    view_m_nav_pop
+M UINavigationController -popToRootViewControllerAnimated:   @ c    view_m_nav_pop_to_root
+M UINavigationController -topViewController                  @ -    view_m_nav_top
+M UINavigationController -visibleViewController              @ -    view_m_nav_top
+M UINavigationController -navigationBar                      @ -    view_m_nil
+M UINavigationController -setNavigationBarHidden:animated:   v cc   view_m_nop_bool2
+M UINavigationController -setToolbarHidden:animated:         v cc   view_m_nop_bool2
+
+# ---- UIImageView (no rendering; image and animation state only) ----
+M UIImageView -initWithImage:                        @ @      view_m_img_init_with_image
+M UIImageView -initWithImage:highlightedImage:       @ @@     view_m_img_init_with_images
+M UIImageView -startAnimating                        v -      view_m_img_start
+M UIImageView -stopAnimating                         v -      view_m_img_stop
+M UIImageView -isAnimating                           c -      view_m_img_animating
+
+# ---- UIScrollView: contentOffset is bounds.origin ----
+M UIScrollView -contentOffset                        P -      view_m_scroll_offset
+M UIScrollView -setContentOffset:                    v P      view_m_scroll_set_offset
+M UIScrollView -setContentOffset:animated:           v Pc     view_m_scroll_set_offset_anim
+M UIScrollView -scrollRectToVisible:animated:        v Rc     view_m_scroll_to_visible
+M UIScrollView -flashScrollIndicators                v -      view_m_nop
+M UIScrollView -isDragging                           c -      view_m_no
+M UIScrollView -isTracking                           c -      view_m_no
+M UIScrollView -isDecelerating                       c -      view_m_no
+M UIScrollView -isZooming                            c -      view_m_no
+
+# ---- UIActivityIndicatorView: the spinner overlay while animating and visible ----
+M UIActivityIndicatorView -initWithActivityIndicatorStyle:   @ i   view_m_ind_init_with_style
+M UIActivityIndicatorView -initWithFrame:                    @ R   view_m_ind_init_with_frame
+M UIActivityIndicatorView -initWithCoder:                    @ @   view_m_ind_init_with_coder
+M UIActivityIndicatorView -startAnimating                    v -   view_m_ind_start
+M UIActivityIndicatorView -stopAnimating                     v -   view_m_ind_stop
+M UIActivityIndicatorView -isAnimating                       c -   view_m_ind_animating
+M UIActivityIndicatorView -activityIndicatorViewStyle        i -   view_m_ind_style
+M UIActivityIndicatorView -setActivityIndicatorViewStyle:    v i   view_m_ind_set_style
+M UIActivityIndicatorView -hidesWhenStopped                  c -   view_m_ind_hides
+M UIActivityIndicatorView -setHidesWhenStopped:              v c   view_m_ind_set_hides
+M UIActivityIndicatorView -dealloc                           v -   view_m_ind_dealloc
+
+# ---- UIControl, UIButton ----
+M UIControl -addTarget:action:forControlEvents:      v @:I    view_m_ctl_add_target
+M UIControl -removeTarget:action:forControlEvents:   v @:I    view_m_ctl_remove_target
+M UIControl -sendActionsForControlEvents:            v I      view_m_ctl_send_actions
+M UIControl -state                                   I -      view_m_ctl_state
+M UIButton +buttonWithType:                          @ i      view_m_btn_with_type
+M UIButton -buttonType                               i -      view_m_btn_type
+M UIButton -titleLabel                               @ -      view_m_nil
+M UIButton -imageView                                @ -      view_m_nil
+M UIButton -dealloc                                  v -      view_m_btn_dealloc
+M UIButton -setTitle:forState:                       v @I     view_m_btn_set
+M UIButton -titleForState:                           @ I      view_m_btn_get
+M UIButton -setImage:forState:                       v @I     view_m_btn_set
+M UIButton -imageForState:                           @ I      view_m_btn_get
+M UIButton -setBackgroundImage:forState:             v @I     view_m_btn_set
+M UIButton -backgroundImageForState:                 @ I      view_m_btn_get
+M UIButton -setTitleColor:forState:                  v @I     view_m_btn_set
+M UIButton -titleColorForState:                      @ I      view_m_btn_get
+M UIButton -setTitleShadowColor:forState:            v @I     view_m_btn_set
+M UIButton -titleShadowColorForState:                @ I      view_m_btn_get
+
+# ---- UIWebView: loads nothing ----
+M UIWebView -loadRequest:                            v @      view_m_web_load_request
+M UIWebView -loadHTMLString:baseURL:                 v @@     view_m_web_load_html
+M UIWebView -stringByEvaluatingJavaScriptFromString: @ @      view_m_nil_obj
+M UIWebView -isLoading                               c -      view_m_no
+M UIWebView -canGoBack                               c -      view_m_no
+M UIWebView -canGoForward                            c -      view_m_no
+M UIWebView -goBack                                  v -      view_m_nop
+M UIWebView -goForward                               v -      view_m_nop
+M UIWebView -reload                                  v -      view_m_nop
+M UIWebView -stopLoading                             v -      view_m_nop
+M UIWebView -scrollView                              @ -      view_m_nil
+
+# ---- UITableView ----
+M UITableView -reloadData                            v -      view_m_nop
+M UITableView -dequeueReusableCellWithIdentifier:    @ @      view_m_nil_obj
+M UITableView -cellForRowAtIndexPath:                @ @      view_m_nil_obj
+M UITableView -indexPathForSelectedRow               @ -      view_m_nil
+
+# ---- NSObject-based SDK classes ----
+M UINavigationItem -dealloc                          v -      view_m_navitem_dealloc
+M UIBarItem -dealloc                                 v -      view_m_baritem_dealloc
+M UIGestureRecognizer -dealloc                       v -      view_m_gesture_dealloc
+M UIGestureRecognizer -initWithTarget:action:        @ @:     view_m_gesture_init
+M UIGestureRecognizer -view                          @ -      view_m_gesture_view
+M UIGestureRecognizer -state                         i -      view_m_zero
+M UIPopoverController -dealloc                       v -      view_m_popover_dealloc
+M UIPopoverController -initWithContentViewController:  @ @    view_m_popover_init
+M UIPopoverController -presentPopoverFromRect:inView:permittedArrowDirections:animated:  v R@Ic  view_m_popover_present
+M UIPopoverController -dismissPopoverAnimated:       v c      view_m_nop_bool
+M UIPopoverController -isPopoverVisible              c -      view_m_no
+
+# ---- stored properties (view_props in view.c) ----
+# UIView
+M UIView                   -tintColor                                @ -   uiprop_m_get_obj
+M UIView                   -setTintColor:                            v @   uiprop_m_set_obj
+M UIView                   -tintAdjustmentMode                       i -   uiprop_m_get_int
+M UIView                   -setTintAdjustmentMode:                   v i   uiprop_m_set_int
+M UIView                   -contentStretch                           R -   uiprop_m_get_rect
+M UIView                   -setContentStretch:                       v R   uiprop_m_set_rect
+# UIViewController
+M UIViewController         -wantsFullScreenLayout                    c -   uiprop_m_get_bool
+M UIViewController         -setWantsFullScreenLayout:                v c   uiprop_m_set_bool
+M UIViewController         -modalPresentationStyle                   i -   uiprop_m_get_int
+M UIViewController         -setModalPresentationStyle:               v i   uiprop_m_set_int
+M UIViewController         -modalTransitionStyle                     i -   uiprop_m_get_int
+M UIViewController         -setModalTransitionStyle:                 v i   uiprop_m_set_int
+M UIViewController         -edgesForExtendedLayout                   I -   uiprop_m_get_uint
+M UIViewController         -setEdgesForExtendedLayout:               v I   uiprop_m_set_uint
+M UIViewController         -extendedLayoutIncludesOpaqueBars         c -   uiprop_m_get_bool
+M UIViewController         -setExtendedLayoutIncludesOpaqueBars:     v c   uiprop_m_set_bool
+M UIViewController         -automaticallyAdjustsScrollViewInsets     c -   uiprop_m_get_bool
+M UIViewController         -setAutomaticallyAdjustsScrollViewInsets: v c   uiprop_m_set_bool
+M UIViewController         -hidesBottomBarWhenPushed                 c -   uiprop_m_get_bool
+M UIViewController         -setHidesBottomBarWhenPushed:             v c   uiprop_m_set_bool
+M UIViewController         -contentSizeForViewInPopover              Z -   uiprop_m_get_size
+M UIViewController         -setContentSizeForViewInPopover:          v Z   uiprop_m_set_size
+M UIViewController         -tabBarItem                               @ -   uiprop_m_get_obj
+M UIViewController         -setTabBarItem:                           v @   uiprop_m_set_obj
+# UIImageView
+M UIImageView              -image                                    @ -   uiprop_m_get_obj
+M UIImageView              -setImage:                                v @   uiprop_m_set_obj
+M UIImageView              -highlightedImage                         @ -   uiprop_m_get_obj
+M UIImageView              -setHighlightedImage:                     v @   uiprop_m_set_obj
+M UIImageView              -animationImages                          @ -   uiprop_m_get_obj
+M UIImageView              -setAnimationImages:                      v @   uiprop_m_set_obj
+M UIImageView              -highlightedAnimationImages               @ -   uiprop_m_get_obj
+M UIImageView              -setHighlightedAnimationImages:           v @   uiprop_m_set_obj
+M UIImageView              -animationDuration                        d -   uiprop_m_get_double
+M UIImageView              -setAnimationDuration:                    v d   uiprop_m_set_double
+M UIImageView              -animationRepeatCount                     i -   uiprop_m_get_int
+M UIImageView              -setAnimationRepeatCount:                 v i   uiprop_m_set_int
+M UIImageView              -isHighlighted                            c -   uiprop_m_get_bool
+M UIImageView              -setHighlighted:                          v c   uiprop_m_set_bool
+# UIScrollView
+M UIScrollView             -contentSize                              Z -   uiprop_m_get_size
+M UIScrollView             -setContentSize:                          v Z   uiprop_m_set_size
+M UIScrollView             -contentInset                             E -   uiprop_m_get_insets
+M UIScrollView             -setContentInset:                         v E   uiprop_m_set_insets
+M UIScrollView             -scrollIndicatorInsets                    E -   uiprop_m_get_insets
+M UIScrollView             -setScrollIndicatorInsets:                v E   uiprop_m_set_insets
+M UIScrollView             -isScrollEnabled                          c -   uiprop_m_get_bool
+M UIScrollView             -setScrollEnabled:                        v c   uiprop_m_set_bool
+M UIScrollView             -isPagingEnabled                          c -   uiprop_m_get_bool
+M UIScrollView             -setPagingEnabled:                        v c   uiprop_m_set_bool
+M UIScrollView             -bounces                                  c -   uiprop_m_get_bool
+M UIScrollView             -setBounces:                              v c   uiprop_m_set_bool
+M UIScrollView             -alwaysBounceVertical                     c -   uiprop_m_get_bool
+M UIScrollView             -setAlwaysBounceVertical:                 v c   uiprop_m_set_bool
+M UIScrollView             -alwaysBounceHorizontal                   c -   uiprop_m_get_bool
+M UIScrollView             -setAlwaysBounceHorizontal:               v c   uiprop_m_set_bool
+M UIScrollView             -showsHorizontalScrollIndicator           c -   uiprop_m_get_bool
+M UIScrollView             -setShowsHorizontalScrollIndicator:       v c   uiprop_m_set_bool
+M UIScrollView             -showsVerticalScrollIndicator             c -   uiprop_m_get_bool
+M UIScrollView             -setShowsVerticalScrollIndicator:         v c   uiprop_m_set_bool
+M UIScrollView             -isDirectionalLockEnabled                 c -   uiprop_m_get_bool
+M UIScrollView             -setDirectionalLockEnabled:               v c   uiprop_m_set_bool
+M UIScrollView             -delaysContentTouches                     c -   uiprop_m_get_bool
+M UIScrollView             -setDelaysContentTouches:                 v c   uiprop_m_set_bool
+M UIScrollView             -canCancelContentTouches                  c -   uiprop_m_get_bool
+M UIScrollView             -setCanCancelContentTouches:              v c   uiprop_m_set_bool
+M UIScrollView             -scrollsToTop                             c -   uiprop_m_get_bool
+M UIScrollView             -setScrollsToTop:                         v c   uiprop_m_set_bool
+M UIScrollView             -decelerationRate                         f -   uiprop_m_get_float
+M UIScrollView             -setDecelerationRate:                     v f   uiprop_m_set_float
+M UIScrollView             -zoomScale                                f -   uiprop_m_get_float
+M UIScrollView             -setZoomScale:                            v f   uiprop_m_set_float
+M UIScrollView             -minimumZoomScale                         f -   uiprop_m_get_float
+M UIScrollView             -setMinimumZoomScale:                     v f   uiprop_m_set_float
+M UIScrollView             -maximumZoomScale                         f -   uiprop_m_get_float
+M UIScrollView             -setMaximumZoomScale:                     v f   uiprop_m_set_float
+M UIScrollView             -bouncesZoom                              c -   uiprop_m_get_bool
+M UIScrollView             -setBouncesZoom:                          v c   uiprop_m_set_bool
+M UIScrollView             -indicatorStyle                           i -   uiprop_m_get_int
+M UIScrollView             -setIndicatorStyle:                       v i   uiprop_m_set_int
+M UIScrollView             -delegate                                 @ -   uiprop_m_get_obj
+M UIScrollView             -setDelegate:                             v @   uiprop_m_set_obj
+# UIActivityIndicatorView
+M UIActivityIndicatorView  -color                                    @ -   uiprop_m_get_obj
+M UIActivityIndicatorView  -setColor:                                v @   uiprop_m_set_obj
+# UIControl
+M UIControl                -isEnabled                                c -   uiprop_m_get_bool
+M UIControl                -setEnabled:                              v c   uiprop_m_set_bool
+M UIControl                -isSelected                               c -   uiprop_m_get_bool
+M UIControl                -setSelected:                             v c   uiprop_m_set_bool
+M UIControl                -isHighlighted                            c -   uiprop_m_get_bool
+M UIControl                -setHighlighted:                          v c   uiprop_m_set_bool
+M UIControl                -contentHorizontalAlignment               i -   uiprop_m_get_int
+M UIControl                -setContentHorizontalAlignment:           v i   uiprop_m_set_int
+M UIControl                -contentVerticalAlignment                 i -   uiprop_m_get_int
+M UIControl                -setContentVerticalAlignment:             v i   uiprop_m_set_int
+# UIButton
+M UIButton                 -contentEdgeInsets                        E -   uiprop_m_get_insets
+M UIButton                 -setContentEdgeInsets:                    v E   uiprop_m_set_insets
+M UIButton                 -showsTouchWhenHighlighted                c -   uiprop_m_get_bool
+M UIButton                 -setShowsTouchWhenHighlighted:            v c   uiprop_m_set_bool
+M UIButton                 -adjustsImageWhenHighlighted              c -   uiprop_m_get_bool
+M UIButton                 -setAdjustsImageWhenHighlighted:          v c   uiprop_m_set_bool
+# UILabel
+M UILabel                  -text                                     @ -   uiprop_m_get_obj
+M UILabel                  -setText:                                 v @   uiprop_m_set_obj
+M UILabel                  -font                                     @ -   uiprop_m_get_obj
+M UILabel                  -setFont:                                 v @   uiprop_m_set_obj
+M UILabel                  -textColor                                @ -   uiprop_m_get_obj
+M UILabel                  -setTextColor:                            v @   uiprop_m_set_obj
+M UILabel                  -shadowColor                              @ -   uiprop_m_get_obj
+M UILabel                  -setShadowColor:                          v @   uiprop_m_set_obj
+M UILabel                  -shadowOffset                             Z -   uiprop_m_get_size
+M UILabel                  -setShadowOffset:                         v Z   uiprop_m_set_size
+M UILabel                  -textAlignment                            i -   uiprop_m_get_int
+M UILabel                  -setTextAlignment:                        v i   uiprop_m_set_int
+M UILabel                  -lineBreakMode                            i -   uiprop_m_get_int
+M UILabel                  -setLineBreakMode:                        v i   uiprop_m_set_int
+M UILabel                  -numberOfLines                            i -   uiprop_m_get_int
+M UILabel                  -setNumberOfLines:                        v i   uiprop_m_set_int
+M UILabel                  -adjustsFontSizeToFitWidth                c -   uiprop_m_get_bool
+M UILabel                  -setAdjustsFontSizeToFitWidth:            v c   uiprop_m_set_bool
+M UILabel                  -minimumFontSize                          f -   uiprop_m_get_float
+M UILabel                  -setMinimumFontSize:                      v f   uiprop_m_set_float
+M UILabel                  -minimumScaleFactor                       f -   uiprop_m_get_float
+M UILabel                  -setMinimumScaleFactor:                   v f   uiprop_m_set_float
+M UILabel                  -highlightedTextColor                     @ -   uiprop_m_get_obj
+M UILabel                  -setHighlightedTextColor:                 v @   uiprop_m_set_obj
+M UILabel                  -isHighlighted                            c -   uiprop_m_get_bool
+M UILabel                  -setHighlighted:                          v c   uiprop_m_set_bool
+M UILabel                  -isEnabled                                c -   uiprop_m_get_bool
+M UILabel                  -setEnabled:                              v c   uiprop_m_set_bool
+M UILabel                  -attributedText                           @ -   uiprop_m_get_obj
+M UILabel                  -setAttributedText:                       v @   uiprop_m_set_obj
+M UILabel                  -baselineAdjustment                       i -   uiprop_m_get_int
+M UILabel                  -setBaselineAdjustment:                   v i   uiprop_m_set_int
+M UILabel                  -preferredMaxLayoutWidth                  f -   uiprop_m_get_float
+M UILabel                  -setPreferredMaxLayoutWidth:              v f   uiprop_m_set_float
+# UITextField
+M UITextField              -text                                     @ -   uiprop_m_get_obj
+M UITextField              -setText:                                 v @   uiprop_m_set_obj
+M UITextField              -font                                     @ -   uiprop_m_get_obj
+M UITextField              -setFont:                                 v @   uiprop_m_set_obj
+M UITextField              -textColor                                @ -   uiprop_m_get_obj
+M UITextField              -setTextColor:                            v @   uiprop_m_set_obj
+M UITextField              -textAlignment                            i -   uiprop_m_get_int
+M UITextField              -setTextAlignment:                        v i   uiprop_m_set_int
+M UITextField              -delegate                                 @ -   uiprop_m_get_obj
+M UITextField              -setDelegate:                             v @   uiprop_m_set_obj
+M UITextField              -placeholder                              @ -   uiprop_m_get_obj
+M UITextField              -setPlaceholder:                          v @   uiprop_m_set_obj
+M UITextField              -keyboardType                             i -   uiprop_m_get_int
+M UITextField              -setKeyboardType:                         v i   uiprop_m_set_int
+M UITextField              -returnKeyType                            i -   uiprop_m_get_int
+M UITextField              -setReturnKeyType:                        v i   uiprop_m_set_int
+M UITextField              -autocorrectionType                       i -   uiprop_m_get_int
+M UITextField              -setAutocorrectionType:                   v i   uiprop_m_set_int
+M UITextField              -autocapitalizationType                   i -   uiprop_m_get_int
+M UITextField              -setAutocapitalizationType:               v i   uiprop_m_set_int
+M UITextField              -isSecureTextEntry                        c -   uiprop_m_get_bool
+M UITextField              -setSecureTextEntry:                      v c   uiprop_m_set_bool
+M UITextField              -keyboardAppearance                       i -   uiprop_m_get_int
+M UITextField              -setKeyboardAppearance:                   v i   uiprop_m_set_int
+M UITextField              -clearButtonMode                          i -   uiprop_m_get_int
+M UITextField              -setClearButtonMode:                      v i   uiprop_m_set_int
+M UITextField              -borderStyle                              i -   uiprop_m_get_int
+M UITextField              -setBorderStyle:                          v i   uiprop_m_set_int
+M UITextField              -isEditable                               c -   uiprop_m_get_bool
+M UITextField              -setEditable:                             v c   uiprop_m_set_bool
+M UITextField              -inputAccessoryView                       @ -   uiprop_m_get_obj
+M UITextField              -setInputAccessoryView:                   v @   uiprop_m_set_obj
+M UITextField              -inputView                                @ -   uiprop_m_get_obj
+M UITextField              -setInputView:                            v @   uiprop_m_set_obj
+# UITextView
+M UITextView               -text                                     @ -   uiprop_m_get_obj
+M UITextView               -setText:                                 v @   uiprop_m_set_obj
+M UITextView               -font                                     @ -   uiprop_m_get_obj
+M UITextView               -setFont:                                 v @   uiprop_m_set_obj
+M UITextView               -textColor                                @ -   uiprop_m_get_obj
+M UITextView               -setTextColor:                            v @   uiprop_m_set_obj
+M UITextView               -textAlignment                            i -   uiprop_m_get_int
+M UITextView               -setTextAlignment:                        v i   uiprop_m_set_int
+M UITextView               -delegate                                 @ -   uiprop_m_get_obj
+M UITextView               -setDelegate:                             v @   uiprop_m_set_obj
+M UITextView               -placeholder                              @ -   uiprop_m_get_obj
+M UITextView               -setPlaceholder:                          v @   uiprop_m_set_obj
+M UITextView               -keyboardType                             i -   uiprop_m_get_int
+M UITextView               -setKeyboardType:                         v i   uiprop_m_set_int
+M UITextView               -returnKeyType                            i -   uiprop_m_get_int
+M UITextView               -setReturnKeyType:                        v i   uiprop_m_set_int
+M UITextView               -autocorrectionType                       i -   uiprop_m_get_int
+M UITextView               -setAutocorrectionType:                   v i   uiprop_m_set_int
+M UITextView               -autocapitalizationType                   i -   uiprop_m_get_int
+M UITextView               -setAutocapitalizationType:               v i   uiprop_m_set_int
+M UITextView               -isSecureTextEntry                        c -   uiprop_m_get_bool
+M UITextView               -setSecureTextEntry:                      v c   uiprop_m_set_bool
+M UITextView               -keyboardAppearance                       i -   uiprop_m_get_int
+M UITextView               -setKeyboardAppearance:                   v i   uiprop_m_set_int
+M UITextView               -clearButtonMode                          i -   uiprop_m_get_int
+M UITextView               -setClearButtonMode:                      v i   uiprop_m_set_int
+M UITextView               -borderStyle                              i -   uiprop_m_get_int
+M UITextView               -setBorderStyle:                          v i   uiprop_m_set_int
+M UITextView               -isEditable                               c -   uiprop_m_get_bool
+M UITextView               -setEditable:                             v c   uiprop_m_set_bool
+M UITextView               -inputAccessoryView                       @ -   uiprop_m_get_obj
+M UITextView               -setInputAccessoryView:                   v @   uiprop_m_set_obj
+M UITextView               -inputView                                @ -   uiprop_m_get_obj
+M UITextView               -setInputView:                            v @   uiprop_m_set_obj
+# UIWebView
+M UIWebView                -delegate                                 @ -   uiprop_m_get_obj
+M UIWebView                -setDelegate:                             v @   uiprop_m_set_obj
+M UIWebView                -scalesPageToFit                          c -   uiprop_m_get_bool
+M UIWebView                -setScalesPageToFit:                      v c   uiprop_m_set_bool
+M UIWebView                -dataDetectorTypes                        I -   uiprop_m_get_uint
+M UIWebView                -setDataDetectorTypes:                    v I   uiprop_m_set_uint
+# UIPageControl
+M UIPageControl            -numberOfPages                            i -   uiprop_m_get_int
+M UIPageControl            -setNumberOfPages:                        v i   uiprop_m_set_int
+M UIPageControl            -currentPage                              i -   uiprop_m_get_int
+M UIPageControl            -setCurrentPage:                          v i   uiprop_m_set_int
+M UIPageControl            -hidesForSinglePage                       c -   uiprop_m_get_bool
+M UIPageControl            -setHidesForSinglePage:                   v c   uiprop_m_set_bool
+# UISegmentedControl
+M UISegmentedControl       -selectedSegmentIndex                     i -   uiprop_m_get_int
+M UISegmentedControl       -setSelectedSegmentIndex:                 v i   uiprop_m_set_int
+M UISegmentedControl       -isMomentary                              c -   uiprop_m_get_bool
+M UISegmentedControl       -setMomentary:                            v c   uiprop_m_set_bool
+M UISegmentedControl       -segmentedControlStyle                    i -   uiprop_m_get_int
+M UISegmentedControl       -setSegmentedControlStyle:                v i   uiprop_m_set_int
+# UINavigationBar
+M UINavigationBar          -barStyle                                 i -   uiprop_m_get_int
+M UINavigationBar          -setBarStyle:                             v i   uiprop_m_set_int
+M UINavigationBar          -delegate                                 @ -   uiprop_m_get_obj
+M UINavigationBar          -setDelegate:                             v @   uiprop_m_set_obj
+M UINavigationBar          -isTranslucent                            c -   uiprop_m_get_bool
+M UINavigationBar          -setTranslucent:                          v c   uiprop_m_set_bool
+# UITableViewCell
+M UITableViewCell          -selectionStyle                           i -   uiprop_m_get_int
+M UITableViewCell          -setSelectionStyle:                       v i   uiprop_m_set_int
+M UITableViewCell          -accessoryType                            i -   uiprop_m_get_int
+M UITableViewCell          -setAccessoryType:                        v i   uiprop_m_set_int
+M UITableViewCell          -isSelected                               c -   uiprop_m_get_bool
+M UITableViewCell          -setSelected:                             v c   uiprop_m_set_bool
+# UITableView
+M UITableView              -dataSource                               @ -   uiprop_m_get_obj
+M UITableView              -setDataSource:                           v @   uiprop_m_set_obj
+M UITableView              -rowHeight                                f -   uiprop_m_get_float
+M UITableView              -setRowHeight:                            v f   uiprop_m_set_float
+M UITableView              -separatorStyle                           i -   uiprop_m_get_int
+M UITableView              -setSeparatorStyle:                       v i   uiprop_m_set_int
+M UITableView              -tableHeaderView                          @ -   uiprop_m_get_obj
+M UITableView              -setTableHeaderView:                      v @   uiprop_m_set_obj
+M UITableView              -tableFooterView                          @ -   uiprop_m_get_obj
+M UITableView              -setTableFooterView:                      v @   uiprop_m_set_obj
+# UINavigationController
+M UINavigationController   -isNavigationBarHidden                    c -   uiprop_m_get_bool
+M UINavigationController   -setNavigationBarHidden:                  v c   uiprop_m_set_bool
+M UINavigationController   -delegate                                 @ -   uiprop_m_get_obj
+M UINavigationController   -setDelegate:                             v @   uiprop_m_set_obj
+# UINavigationItem
+M UINavigationItem         -title                                    @ -   uiprop_m_get_obj
+M UINavigationItem         -setTitle:                                v @   uiprop_m_set_obj
+M UINavigationItem         -titleView                                @ -   uiprop_m_get_obj
+M UINavigationItem         -setTitleView:                            v @   uiprop_m_set_obj
+M UINavigationItem         -leftBarButtonItem                        @ -   uiprop_m_get_obj
+M UINavigationItem         -setLeftBarButtonItem:                    v @   uiprop_m_set_obj
+M UINavigationItem         -rightBarButtonItem                       @ -   uiprop_m_get_obj
+M UINavigationItem         -setRightBarButtonItem:                   v @   uiprop_m_set_obj
+M UINavigationItem         -backBarButtonItem                        @ -   uiprop_m_get_obj
+M UINavigationItem         -setBackBarButtonItem:                    v @   uiprop_m_set_obj
+M UINavigationItem         -prompt                                   @ -   uiprop_m_get_obj
+M UINavigationItem         -setPrompt:                               v @   uiprop_m_set_obj
+M UINavigationItem         -hidesBackButton                          c -   uiprop_m_get_bool
+M UINavigationItem         -setHidesBackButton:                      v c   uiprop_m_set_bool
+# UIBarItem
+M UIBarItem                -title                                    @ -   uiprop_m_get_obj
+M UIBarItem                -setTitle:                                v @   uiprop_m_set_obj
+M UIBarItem                -image                                    @ -   uiprop_m_get_obj
+M UIBarItem                -setImage:                                v @   uiprop_m_set_obj
+M UIBarItem                -isEnabled                                c -   uiprop_m_get_bool
+M UIBarItem                -setEnabled:                              v c   uiprop_m_set_bool
+M UIBarItem                -tag                                      i -   uiprop_m_get_int
+M UIBarItem                -setTag:                                  v i   uiprop_m_set_int
+# UIBarButtonItem
+M UIBarButtonItem          -style                                    i -   uiprop_m_get_int
+M UIBarButtonItem          -setStyle:                                v i   uiprop_m_set_int
+M UIBarButtonItem          -target                                   @ -   uiprop_m_get_obj
+M UIBarButtonItem          -setTarget:                               v @   uiprop_m_set_obj
+M UIBarButtonItem          -action                                   : -   uiprop_m_get_sel
+M UIBarButtonItem          -setAction:                               v :   uiprop_m_set_sel
+M UIBarButtonItem          -customView                               @ -   uiprop_m_get_obj
+M UIBarButtonItem          -setCustomView:                           v @   uiprop_m_set_obj
+M UIBarButtonItem          -width                                    f -   uiprop_m_get_float
+M UIBarButtonItem          -setWidth:                                v f   uiprop_m_set_float
+# UIGestureRecognizer
+M UIGestureRecognizer      -isEnabled                                c -   uiprop_m_get_bool
+M UIGestureRecognizer      -setEnabled:                              v c   uiprop_m_set_bool
+M UIGestureRecognizer      -cancelsTouchesInView                     c -   uiprop_m_get_bool
+M UIGestureRecognizer      -setCancelsTouchesInView:                 v c   uiprop_m_set_bool
+M UIGestureRecognizer      -delaysTouchesBegan                       c -   uiprop_m_get_bool
+M UIGestureRecognizer      -setDelaysTouchesBegan:                   v c   uiprop_m_set_bool
+M UIGestureRecognizer      -delaysTouchesEnded                       c -   uiprop_m_get_bool
+M UIGestureRecognizer      -setDelaysTouchesEnded:                   v c   uiprop_m_set_bool
+M UIGestureRecognizer      -delegate                                 @ -   uiprop_m_get_obj
+M UIGestureRecognizer      -setDelegate:                             v @   uiprop_m_set_obj
+# UITapGestureRecognizer
+M UITapGestureRecognizer   -numberOfTapsRequired                     I -   uiprop_m_get_uint
+M UITapGestureRecognizer   -setNumberOfTapsRequired:                 v I   uiprop_m_set_uint
+M UITapGestureRecognizer   -numberOfTouchesRequired                  I -   uiprop_m_get_uint
+M UITapGestureRecognizer   -setNumberOfTouchesRequired:              v I   uiprop_m_set_uint
+# UIPopoverController
+M UIPopoverController      -contentViewController                    @ -   uiprop_m_get_obj
+M UIPopoverController      -setContentViewController:                v @   uiprop_m_set_obj
+M UIPopoverController      -delegate                                 @ -   uiprop_m_get_obj
+M UIPopoverController      -setDelegate:                             v @   uiprop_m_set_obj
+M UIPopoverController      -popoverContentSize                       Z -   uiprop_m_get_size
+M UIPopoverController      -setPopoverContentSize:                   v Z   uiprop_m_set_size
+
+# UIButton sizing via -sizeThatFits: (view.c)
+M UIButton -sizeThatFits:                            Z Z      view_m_btn_size_that_fits
+M UIButton -sizeToFit                                v -      view_m_btn_size_to_fit
+M UIControl -touchesBegan:withEvent:                 v @@     view_m_ctl_touches_began
+M UIControl -touchesMoved:withEvent:                 v @@     view_m_ctl_touches_moved
+M UIControl -touchesEnded:withEvent:                 v @@     view_m_ctl_touches_ended
+M UIControl -touchesCancelled:withEvent:             v @@     view_m_ctl_touches_cancelled

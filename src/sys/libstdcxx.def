@@ -1,0 +1,100 @@
+# GCC 4.2 libstdc++.6.dylib / libgcc_s.1.dylib: sys/libstdcxx.c,
+# sys/typeinfo.c, sys/sjlj.c (cxxabi.h). operator new/delete, the guards,
+# __cxa_atexit and __cxa_pure_virtual stay in imports.def.
+
+# ---- SjLj unwinder and C++ exceptions (sjlj.c) ----
+F __Unwind_SjLj_Register      v  p     ios_cxx_sjlj_register    nolock
+F __Unwind_SjLj_Unregister    v  p     ios_cxx_sjlj_unregister  nolock
+F __Unwind_SjLj_Resume        v  p     ios_cxx_sjlj_resume
+F ___cxa_allocate_exception   p  L     ios_cxx_allocate_exception
+F ___cxa_throw                v  ppI   ios_cxx_throw
+F ___cxa_begin_catch          p  p     ios_cxx_begin_catch
+F ___cxa_end_catch            v  -     ios_cxx_end_catch
+F ___cxa_rethrow              v  -     ios_cxx_rethrow
+F ___cxa_call_unexpected      v  p     ios_cxx_call_unexpected
+# the frames only store its address: the unwinder runs its C version directly
+F ___gxx_personality_sj0      v  -     ios_cxx_personality_called
+
+# ---- RTTI (typeinfo.c) ----
+F ___dynamic_cast             p  pppi  ios_dynamic_cast
+X __ZTVN10__cxxabiv117__class_type_infoE      cxx_vt_class_type_info
+X __ZTVN10__cxxabiv120__si_class_type_infoE   cxx_vt_si_class_type_info
+X __ZTVN10__cxxabiv121__vmi_class_type_infoE  cxx_vt_vmi_class_type_info
+X __ZTVN10__cxxabiv116__enum_type_infoE       cxx_vt_enum_type_info
+
+# ---- COW std::string (Ss = basic_string<char>, m = size_t) ----
+X __ZNSs4_Rep20_S_empty_rep_storageE          cxx_empty_rep_storage
+F __ZNSs4_Rep10_M_destroyERKSaIcE    v  pp     ios_ss_rep_destroy
+F __ZNSs4_Rep9_S_createEmmRKSaIcE    p  LLp    ios_ss_rep_create
+F __ZNSsC1EPKcRKSaIcE                p  ppp    ios_ss_ctor_cstr
+F __ZNSsC1EPKcmRKSaIcE               p  ppLp   ios_ss_ctor_cstr_n
+F __ZNSsC1ERKSs                      p  pp     ios_ss_ctor_copy
+F __ZNSsC1ERKSsmm                    p  ppLL   ios_ss_ctor_sub
+F __ZNSsD1Ev                         p  p      ios_ss_dtor
+F __ZNSsD2Ev                         p  p      ios_ss_dtor
+F __ZNSs6assignERKSs                 p  pp     ios_ss_assign_str
+F __ZNSs6assignEPKcm                 p  ppL    ios_ss_assign_n
+F __ZNSs6assignERKSsmm               p  ppLL   ios_ss_assign_sub
+F __ZNSs6appendEPKcm                 p  ppL    ios_ss_append_n
+F __ZNSs6appendERKSs                 p  pp     ios_ss_append_str
+F __ZNSs7reserveEm                   v  pL     ios_ss_reserve
+F __ZNSs9_M_mutateEmmm               v  pLLL   ios_ss_mutate
+F __ZNSs9push_backEc                 v  pc     ios_ss_push_back
+F __ZNSs6insertEmPKc                 p  pLp    ios_ss_insert
+F __ZNSs12_M_leak_hardEv             v  p      ios_ss_leak_hard
+F __ZNSs5beginEv                     p  p      ios_ss_begin
+F __ZNSs3endEv                       p  p      ios_ss_end
+F __ZNSs4swapERSs                    v  pp     ios_ss_swap
+F __ZNKSs7compareEPKc                i  pp     ios_ss_compare_cstr
+F __ZNKSs7compareERKSs               i  pp     ios_ss_compare_str
+F __ZNKSs4findEPKcm                  I  ppL    ios_ss_find
+F __ZNKSs4findEPKcmm                 I  ppLL   ios_ss_find_n
+F __ZNKSs13find_first_ofEPKcm        I  ppL    ios_ss_find_first_of
+F __ZNKSs16find_last_not_ofEPKcm     I  ppL    ios_ss_find_last_not_of
+F __ZNKSs6substrEmm                  p  ppLL   ios_ss_substr
+F __ZNKSs4findEcm                    I  pcL    ios_ss_find_char
+F __ZNKSs5rfindEcm                   I  pcL    ios_ss_rfind_char
+F __ZNKSs12find_last_ofEPKcm         I  ppL    ios_ss_find_last_of
+F __ZNSs5eraseEmm                    p  pLL    ios_ss_erase
+F __ZNSs14_M_replace_auxEmmmc        p  pLLLc  ios_ss_replace_aux
+
+# ---- std::wstring (IAP glue only; wchar_t is 4 bytes) ----
+X __ZNSbIwSt11char_traitsIwESaIwEE4_Rep20_S_empty_rep_storageE  cxx_wempty_rep_storage
+F __ZNSbIwSt11char_traitsIwESaIwEE4_Rep10_M_destroyERKS1_  v  pp   ios_ws_rep_destroy
+F __ZNSbIwSt11char_traitsIwESaIwEE6assignERKS2_            p  pp   ios_ws_assign_str
+F __ZNSbIwSt11char_traitsIwESaIwEEC1EPKwRKS1_              p  ppp  ios_ws_ctor_cstr
+
+# ---- iostream pieces of the boot path (std::clog + null_streambuf) ----
+X __ZSt4clog                                       cxx_clog
+X __ZTVSt15basic_streambufIcSt11char_traitsIcEE    cxx_streambuf_vtable
+X __ZTISt15basic_streambufIcSt11char_traitsIcEE    cxx_streambuf_typeinfo
+F __ZNSt8ios_base4InitC1Ev                         p  p    ios_ios_init_ctor
+F __ZNSt8ios_base4InitD1Ev                         p  p    ios_ios_init_dtor
+F __ZNSt6localeC1Ev                                p  p    ios_locale_ctor
+F __ZNSt6localeD1Ev                                p  p    ios_locale_dtor
+F __ZNSt9basic_iosIcSt11char_traitsIcEE5rdbufEPSt15basic_streambufIcS1_E  p  pp  ios_rdbuf
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE4syncEv            i  p    ios_sb_sync
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE5imbueERKSt6locale  v  pp   ios_sb_imbue
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE5uflowEv           i  p    ios_sb_eof
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE9underflowEv       i  p    ios_sb_eof
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE8overflowEi        i  pi   ios_sb_eof1
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE9pbackfailEi       i  pi   ios_sb_eof1
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE6setbufEPci        p  ppi  ios_sb_setbuf
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE6xsgetnEPci        i  ppi  ios_sb_xsgetn
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE6xsputnEPKci       i  ppi  ios_sb_xsputn
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE9showmanycEv       i  p    ios_sb_showmanyc
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE7seekoffExSt12_Ios_SeekdirSt13_Ios_Openmode                 v  p  ios_sb_seek
+F __ZNSt15basic_streambufIcSt11char_traitsIcEE7seekposESt4fposI11__mbstate_tESt13_Ios_Openmode           v  p  ios_sb_seek
+
+# ---- containers ----
+F __ZSt18_Rb_tree_incrementPSt18_Rb_tree_node_base                     p  p     ios_rb_increment
+F __ZSt18_Rb_tree_decrementPSt18_Rb_tree_node_base                     p  p     ios_rb_decrement
+F __ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_   v  ippp  ios_rb_insert_rebalance
+F __ZNSt15_List_node_base4hookEPS_                                     v  pp    ios_list_hook
+F __ZNSt15_List_node_base6unhookEv                                     v  p     ios_list_unhook
+
+# ---- error paths ----
+F __ZSt17__throw_bad_allocv          v  -   ios_throw_bad_alloc
+F __ZSt19__throw_logic_errorPKc      v  p   ios_throw_logic_error
+F __ZSt20__throw_length_errorPKc     v  p   ios_throw_length_error
+F __ZSt20__throw_out_of_rangePKc     v  p   ios_throw_out_of_range

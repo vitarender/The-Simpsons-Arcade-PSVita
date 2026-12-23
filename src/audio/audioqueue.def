@@ -1,0 +1,38 @@
+# AudioToolbox.framework: AudioFile and AudioQueue (audio/audioqueue.c; syntax
+# in tools/gen_imports.py): The Simpsons Arcade's music player
+# (midp::PlayerIPhoneCoreAudio) and the data of its sound effects
+# (midp::SharedALBuffer). Every function returns an OSStatus. Booleans are
+# bytes ('C'); a SInt64 takes the next two words with no alignment (iOS:
+# AudioFileReadBytes' in r2:r3, AudioFileReadPackets' in the first two stack
+# words); AudioQueueSetParameter's Float32 is in r2. AudioFileOpenURL's
+# CFURLRef is an NSURL here.
+
+# ---- AudioFile ----
+F _AudioFileOpenURL                 i  @cIp     hle_AudioFileOpenURL
+F _AudioFileClose                   i  p        hle_AudioFileClose
+F _AudioFileGetPropertyInfo         i  pIpp     hle_AudioFileGetPropertyInfo
+F _AudioFileGetProperty             i  pIpp     hle_AudioFileGetProperty
+F _AudioFileReadBytes               i  pCqpp    hle_AudioFileReadBytes
+F _AudioFileReadPackets             i  pCppqpp  hle_AudioFileReadPackets
+
+# ---- AudioQueue (output queues) ----
+F _AudioQueueNewOutput              i  pppppIp  hle_AudioQueueNewOutput
+F _AudioQueueDispose                i  pC       hle_AudioQueueDispose
+F _AudioQueueAllocateBuffer         i  pIp      hle_AudioQueueAllocateBuffer
+F _AudioQueueAllocateBufferWithPacketDescriptions  i  pIIp  hle_AudioQueueAllocateBufferWithPacketDescriptions
+F _AudioQueueFreeBuffer             i  pp       hle_AudioQueueFreeBuffer
+F _AudioQueueEnqueueBuffer          i  ppIp     hle_AudioQueueEnqueueBuffer
+F _AudioQueuePrime                  i  pIp      hle_AudioQueuePrime
+F _AudioQueueStart                  i  pp       hle_AudioQueueStart
+F _AudioQueuePause                  i  p        hle_AudioQueuePause
+F _AudioQueueStop                   i  pC       hle_AudioQueueStop
+F _AudioQueueFlush                  i  p        hle_AudioQueueFlush
+F _AudioQueueGetParameter           i  pIp      hle_AudioQueueGetParameter
+F _AudioQueueSetParameter           i  pIf      hle_AudioQueueSetParameter
+F _AudioQueueGetProperty            i  pIpp     hle_AudioQueueGetProperty
+F _AudioQueueSetProperty            i  pIpI     hle_AudioQueueSetProperty
+F _AudioQueueAddPropertyListener    i  pIpp     hle_AudioQueueAddPropertyListener
+F _AudioQueueRemovePropertyListener i  pIpp     hle_AudioQueueRemovePropertyListener
+F _AudioQueueCreateTimeline         i  pp       hle_AudioQueueCreateTimeline
+F _AudioQueueDisposeTimeline        i  pp       hle_AudioQueueDisposeTimeline
+F _AudioQueueGetCurrentTime         i  pppp     hle_AudioQueueGetCurrentTime

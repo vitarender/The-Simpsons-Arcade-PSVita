@@ -1,0 +1,9 @@
+# NSPropertyListSerialization: XML, binary (bplist00) and OpenStep property
+# lists (foundation/plist.c; syntax in tools/gen_imports.py)
+
+C NSPropertyListSerialization NSObject
+M NSPropertyListSerialization +propertyListWithData:options:format:error:                      @ @Ipp  plist_m_read
+M NSPropertyListSerialization +propertyListFromData:mutabilityOption:format:errorDescription:  @ @Ipp  plist_m_read_old
+M NSPropertyListSerialization +dataWithPropertyList:format:options:error:                      @ @IIp  plist_m_write
+M NSPropertyListSerialization +dataFromPropertyList:format:errorDescription:                   @ @Ip   plist_m_write_old
+M NSPropertyListSerialization +propertyList:isValidForFormat:                                   c @I    plist_m_valid

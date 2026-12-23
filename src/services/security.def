@@ -1,0 +1,19 @@
+# Security.framework keychain, all 12 imports (services/security.c, port of
+# services/security.c; syntax in tools/gen_imports.py): an
+# empty keychain that refuses to store (errSecItemNotFound, -25300).
+
+F _SecItemAdd             i @p   hle_SecItemAdd
+F _SecItemCopyMatching    i @p   hle_SecItemCopyMatching
+F _SecItemUpdate          i @@   hle_SecItemUpdate
+F _SecItemDelete          i @    hle_SecItemDelete
+
+X _kSecClass                  hle_kSecClass
+X _kSecClassGenericPassword   hle_kSecClassGenericPassword
+X _kSecAttrAccount            hle_kSecAttrAccount
+X _kSecAttrService            hle_kSecAttrService
+X _kSecAttrLabel              hle_kSecAttrLabel
+X _kSecReturnData             hle_kSecReturnData
+X _kSecReturnAttributes       hle_kSecReturnAttributes
+X _kSecValueData              hle_kSecValueData
+
+I security_init

@@ -1,0 +1,54 @@
+# UIAlertView, UIActionSheet (uikit/alert.c; syntax in tools/gen_imports.py).
+# UIView is defined by the views module (view.c). The methods both classes
+# share use the same host functions.
+
+C UIAlertView    UIView
+C UIActionSheet  UIView
+
+# ---- UIAlertView ----
+M UIAlertView -initWithTitle:message:delegate:cancelButtonTitle:otherButtonTitles:  @ @@@@@.  alert_m_init
+M UIAlertView -title                                  @ -    alert_m_title
+M UIAlertView -setTitle:                              v @    alert_m_set_title
+M UIAlertView -message                                @ -    alert_m_message
+M UIAlertView -setMessage:                            v @    alert_m_set_message
+M UIAlertView -delegate                               @ -    alert_m_delegate
+M UIAlertView -setDelegate:                           v @    alert_m_set_delegate
+M UIAlertView -addButtonWithTitle:                    i @    alert_m_add_button
+M UIAlertView -buttonTitleAtIndex:                    @ i    alert_m_button_title
+M UIAlertView -numberOfButtons                        i -    alert_m_number_of_buttons
+M UIAlertView -cancelButtonIndex                      i -    alert_m_cancel_index
+M UIAlertView -setCancelButtonIndex:                  v i    alert_m_set_cancel_index
+M UIAlertView -firstOtherButtonIndex                  i -    alert_m_first_other
+M UIAlertView -isVisible                              c -    alert_m_is_visible
+M UIAlertView -show                                   v -    alert_m_show
+M UIAlertView -dismissWithClickedButtonIndex:animated:  v ic  alert_m_dismiss
+M UIAlertView -alertViewStyle                         i -    alert_m_style
+M UIAlertView -setAlertViewStyle:                     v i    alert_m_set_style
+M UIAlertView -textFieldAtIndex:                      @ i    alert_m_text_field
+M UIAlertView -dealloc                                v -    alert_m_dealloc
+
+# ---- UIActionSheet ----
+M UIActionSheet -initWithTitle:delegate:cancelButtonTitle:destructiveButtonTitle:otherButtonTitles:  @ @@@@@.  sheet_m_init
+M UIActionSheet -title                                @ -    alert_m_title
+M UIActionSheet -setTitle:                            v @    alert_m_set_title
+M UIActionSheet -delegate                             @ -    alert_m_delegate
+M UIActionSheet -setDelegate:                         v @    alert_m_set_delegate
+M UIActionSheet -addButtonWithTitle:                  i @    alert_m_add_button
+M UIActionSheet -buttonTitleAtIndex:                  @ i    alert_m_button_title
+M UIActionSheet -numberOfButtons                      i -    alert_m_number_of_buttons
+M UIActionSheet -cancelButtonIndex                    i -    alert_m_cancel_index
+M UIActionSheet -setCancelButtonIndex:                v i    alert_m_set_cancel_index
+M UIActionSheet -firstOtherButtonIndex                i -    alert_m_first_other
+M UIActionSheet -isVisible                            c -    alert_m_is_visible
+M UIActionSheet -show                                 v -    alert_m_show
+M UIActionSheet -dismissWithClickedButtonIndex:animated:  v ic  alert_m_dismiss
+M UIActionSheet -destructiveButtonIndex               i -    sheet_m_destructive_index
+M UIActionSheet -setDestructiveButtonIndex:           v i    sheet_m_set_destructive_index
+M UIActionSheet -actionSheetStyle                     i -    alert_m_style
+M UIActionSheet -setActionSheetStyle:                 v i    alert_m_set_style
+M UIActionSheet -showInView:                          v @    sheet_m_show_in
+M UIActionSheet -showFromTabBar:                      v @    sheet_m_show_in
+M UIActionSheet -showFromToolbar:                     v @    sheet_m_show_in
+M UIActionSheet -showFromBarButtonItem:animated:      v @c   sheet_m_show_from_item
+M UIActionSheet -showFromRect:inView:animated:        v R@c  sheet_m_show_from_rect
+M UIActionSheet -dealloc                              v -    sheet_m_dealloc

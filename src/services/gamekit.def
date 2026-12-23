@@ -1,0 +1,40 @@
+# GameKit: Game Center without a network (services/gamekit.c; syntax in
+# tools/gen_imports.py).
+
+C GKPlayer                        NSObject
+C GKLocalPlayer                   GKPlayer
+C GKAchievement                   NSObject
+C GKScore                         NSObject
+C GKLeaderboard                   NSObject
+C GKAchievementViewController     UIViewController
+C GKLeaderboardViewController     UIViewController
+
+M GKLocalPlayer +localPlayer                                    @ -    gk_m_local_player
+M GKLocalPlayer -authenticateWithCompletionHandler:             v @    gk_m_authenticate
+M GKLocalPlayer -isAuthenticated                                c -    gk_m_yes
+M GKPlayer -playerID                                            @ -    gk_m_player_id
+M GKPlayer -alias                                               @ -    gk_m_alias
+M GKPlayer +loadPlayersForIdentifiers:withCompletionHandler:    v @@   gk_m_load_players
+
+M GKAchievement -initWithIdentifier:                            @ @    gk_m_ach_init_id
+M GKAchievement -identifier                                     @ -    gk_m_ach_identifier
+M GKAchievement -percentComplete                                d -    gk_m_ach_percent
+M GKAchievement -setPercentComplete:                            v d    gk_m_ach_set_percent
+M GKAchievement -isCompleted                                    c -    gk_m_ach_completed
+M GKAchievement -reportAchievementWithCompletionHandler:        v @    gk_m_report
+M GKAchievement +loadAchievementsWithCompletionHandler:         v @    gk_m_load_none
+M GKAchievement +resetAchievementsWithCompletionHandler:        v @    gk_m_report
+
+M GKScore -initWithCategory:                                    @ @    gk_m_init_category
+M GKScore -setValue:                                            v q    gk_m_set_int64
+M GKScore -reportScoreWithCompletionHandler:                    v @    gk_m_report
+
+M GKLeaderboard -setCategory:                                   v @    gk_m_set_obj
+M GKLeaderboard -setTimeScope:                                  v i    gk_m_set_int
+M GKLeaderboard -setRange:                                      v N    gk_m_set_range
+M GKLeaderboard -loadScoresWithCompletionHandler:               v @    gk_m_load_none
+
+M GKAchievementViewController -setAchievementDelegate:          v @    gk_m_set_ach_delegate
+M GKLeaderboardViewController -setLeaderboardDelegate:          v @    gk_m_set_lb_delegate
+M GKLeaderboardViewController -setCategory:                     v @    gk_m_set_obj
+M GKLeaderboardViewController -setTimeScope:                    v i    gk_m_set_int

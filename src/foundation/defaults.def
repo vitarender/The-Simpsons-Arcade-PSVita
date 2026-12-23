@@ -1,0 +1,34 @@
+# NSUserDefaults (foundation/defaults.c; syntax in tools/gen_imports.py)
+
+C NSUserDefaults NSObject
+M NSUserDefaults +standardUserDefaults                 @ -     ud_m_standard
+M NSUserDefaults +resetStandardUserDefaults            v -     ud_m_reset
+M NSUserDefaults -init                                 @ -     ud_m_init
+M NSUserDefaults -initWithUser:                        @ @     ud_m_init_arg
+M NSUserDefaults -initWithSuiteName:                   @ @     ud_m_init_arg
+M NSUserDefaults -objectForKey:                        @ @     ud_m_object
+M NSUserDefaults -valueForKey:                         @ @     ud_m_object
+M NSUserDefaults -setObject:forKey:                    v @@    ud_m_set_object
+M NSUserDefaults -setValue:forKey:                     v @@    ud_m_set_object
+M NSUserDefaults -removeObjectForKey:                  v @     ud_m_remove
+M NSUserDefaults -stringForKey:                        @ @     ud_m_string
+M NSUserDefaults -arrayForKey:                         @ @     ud_m_array
+M NSUserDefaults -dictionaryForKey:                    @ @     ud_m_dictionary
+M NSUserDefaults -dataForKey:                          @ @     ud_m_data
+M NSUserDefaults -stringArrayForKey:                   @ @     ud_m_string_array
+M NSUserDefaults -integerForKey:                       i @     ud_m_integer
+M NSUserDefaults -floatForKey:                         f @     ud_m_float
+M NSUserDefaults -doubleForKey:                        d @     ud_m_double
+M NSUserDefaults -boolForKey:                          c @     ud_m_bool
+M NSUserDefaults -setInteger:forKey:                   v i@    ud_m_set_integer
+M NSUserDefaults -setFloat:forKey:                     v f@    ud_m_set_float
+M NSUserDefaults -setDouble:forKey:                    v d@    ud_m_set_double
+M NSUserDefaults -setBool:forKey:                      v c@    ud_m_set_bool
+M NSUserDefaults -registerDefaults:                    v @     ud_m_register
+M NSUserDefaults -dictionaryRepresentation             @ -     ud_m_dictionary_representation
+M NSUserDefaults -synchronize                          c -     ud_m_synchronize
+M NSUserDefaults -persistentDomainForName:             @ @     ud_m_persistent_domain
+M NSUserDefaults -setPersistentDomain:forName:         v @@    ud_m_set_persistent_domain
+M NSUserDefaults -removePersistentDomainForName:       v @     ud_m_remove_persistent_domain
+M NSUserDefaults -objectIsForcedForKey:                c @     ud_m_forced
+M NSUserDefaults -volatileDomainNames                  @ -     ud_m_volatile_domains

@@ -1,0 +1,154 @@
+# QuartzCore: CALayer, CAEAGLLayer, CADisplayLink (uikit/quartz.c; syntax in
+# tools/gen_imports.py). The stored properties at the end use the generic
+# uiprop_m_* accessors (quartz.c), with their specs in its layer_props table.
+# -[CALayer transform] and -sublayerTransform (CATransform3D results) are not
+# declared: gen_imports.py has no type letter for a 64-byte struct; the setters
+# take the struct as its 16 float words.
+
+C CALayer        NSObject
+C CAEAGLLayer    CALayer
+C CADisplayLink  NSObject
+
+I quartz_init
+
+# ---- CALayer ----
+M CALayer +layer                              @ -       layer_m_layer
+M CALayer +defaultValueForKey:                @ @       layer_m_nil_obj
+M CALayer +needsDisplayForKey:                c @       layer_m_no_obj
+M CALayer -init                               @ -       layer_m_init
+M CALayer -initWithLayer:                     @ @       layer_m_init_with_layer
+M CALayer -dealloc                            v -       layer_m_dealloc
+M CALayer -bounds                             R -       layer_m_bounds
+M CALayer -setBounds:                         v R       layer_m_set_bounds
+M CALayer -position                           P -       layer_m_position
+M CALayer -setPosition:                       v P       layer_m_set_position
+M CALayer -anchorPoint                        P -       layer_m_anchor
+M CALayer -setAnchorPoint:                    v P       layer_m_set_anchor
+M CALayer -frame                              R -       layer_m_frame
+M CALayer -setFrame:                          v R       layer_m_set_frame
+M CALayer -setTransform:                      v ffffffffffffffff   layer_m_set_transform3d
+M CALayer -setSublayerTransform:              v ffffffffffffffff   layer_m_set_sublayer_transform
+M CALayer -affineTransform                    T -       layer_m_affine
+M CALayer -setAffineTransform:                v T       layer_m_set_affine
+M CALayer -contentsScale                      f -       layer_m_contents_scale
+M CALayer -setContentsScale:                  v f       layer_m_set_contents_scale
+M CALayer -isOpaque                           c -       layer_m_opaque
+M CALayer -opaque                             c -       layer_m_opaque
+M CALayer -setOpaque:                         v c       layer_m_set_opaque
+M CALayer -isHidden                           c -       layer_m_hidden
+M CALayer -hidden                             c -       layer_m_hidden
+M CALayer -setHidden:                         v c       layer_m_set_hidden
+M CALayer -opacity                            f -       layer_m_opacity
+M CALayer -setOpacity:                        v f       layer_m_set_opacity
+M CALayer -masksToBounds                      c -       layer_m_masks
+M CALayer -setMasksToBounds:                  v c       layer_m_set_masks
+M CALayer -delegate                           @ -       layer_m_delegate
+M CALayer -setDelegate:                       v @       layer_m_set_delegate
+M CALayer -superlayer                         @ -       layer_m_superlayer
+M CALayer -sublayers                          @ -       layer_m_sublayers
+M CALayer -addSublayer:                       v @       layer_m_add_sublayer
+M CALayer -insertSublayer:atIndex:            v @I      layer_m_insert_at
+M CALayer -insertSublayer:below:              v @@      layer_m_insert_below
+M CALayer -insertSublayer:above:              v @@      layer_m_insert_above
+M CALayer -replaceSublayer:with:              v @@      layer_m_replace
+M CALayer -removeFromSuperlayer               v -       layer_m_remove_from_superlayer
+M CALayer -convertPoint:toLayer:              P P@      layer_m_convert_to
+M CALayer -convertPoint:fromLayer:            P P@      layer_m_convert_from
+M CALayer -containsPoint:                     c P       layer_m_contains
+M CALayer -hitTest:                           @ P       layer_m_hit_test
+# display and layout (nothing is drawn here: the game draws with GL)
+M CALayer -setNeedsDisplay                    v -       layer_m_set_needs_display
+M CALayer -setNeedsDisplayInRect:             v R       layer_m_set_needs_display_in
+M CALayer -needsDisplay                       c -       layer_m_needs_display
+M CALayer -displayIfNeeded                    v -       layer_m_display
+M CALayer -display                            v -       layer_m_display
+M CALayer -drawInContext:                     v p       layer_m_draw_in
+M CALayer -renderInContext:                   v p       layer_m_render_in
+M CALayer -setNeedsLayout                     v -       layer_m_set_needs_layout
+M CALayer -needsLayout                        c -       layer_m_needs_layout
+M CALayer -layoutIfNeeded                     v -       layer_m_layout_if_needed
+M CALayer -layoutSublayers                    v -       layer_m_nop
+# animations are not run: properties take their final values at once
+M CALayer -addAnimation:forKey:               v @@      layer_m_add_animation
+M CALayer -removeAnimationForKey:             v @       layer_m_nop_obj
+M CALayer -removeAllAnimations                v -       layer_m_nop
+M CALayer -animationForKey:                   @ @       layer_m_nil_obj
+M CALayer -animationKeys                      @ -       layer_m_nil
+M CALayer -presentationLayer                  @ -       layer_m_self
+M CALayer -modelLayer                         @ -       layer_m_self
+
+# ---- CAEAGLLayer ----
+M CAEAGLLayer -drawableProperties             @ -       layer_m_drawable_props
+M CAEAGLLayer -setDrawableProperties:         v @       layer_m_set_drawable_props
+M CAEAGLLayer -presentsWithTransaction        c -       layer_m_presents_tx
+M CAEAGLLayer -setPresentsWithTransaction:    v c       layer_m_set_presents_tx
+
+# ---- CADisplayLink ----
+M CADisplayLink +displayLinkWithTarget:selector:   @ @:     dlink_m_with_target
+M CADisplayLink -addToRunLoop:forMode:             v @@     dlink_m_add
+M CADisplayLink -removeFromRunLoop:forMode:        v @@     dlink_m_remove
+M CADisplayLink -invalidate                        v -      dlink_m_invalidate
+M CADisplayLink -isPaused                          c -      dlink_m_paused
+M CADisplayLink -paused                            c -      dlink_m_paused
+M CADisplayLink -setPaused:                        v c      dlink_m_set_paused
+M CADisplayLink -frameInterval                     i -      dlink_m_frame_interval
+M CADisplayLink -setFrameInterval:                 v i      dlink_m_set_frame_interval
+M CADisplayLink -timestamp                         d -      dlink_m_timestamp
+M CADisplayLink -duration                          d -      dlink_m_duration
+M CADisplayLink -dealloc                           v -      dlink_m_dealloc
+
+# ---- stored properties (layer_props in quartz.c) ----
+M CALayer                  -zPosition                                f -   uiprop_m_get_float
+M CALayer                  -setZPosition:                            v f   uiprop_m_set_float
+M CALayer                  -anchorPointZ                             f -   uiprop_m_get_float
+M CALayer                  -setAnchorPointZ:                         v f   uiprop_m_set_float
+M CALayer                  -cornerRadius                             f -   uiprop_m_get_float
+M CALayer                  -setCornerRadius:                         v f   uiprop_m_set_float
+M CALayer                  -borderWidth                              f -   uiprop_m_get_float
+M CALayer                  -setBorderWidth:                          v f   uiprop_m_set_float
+M CALayer                  -shadowOpacity                            f -   uiprop_m_get_float
+M CALayer                  -setShadowOpacity:                        v f   uiprop_m_set_float
+M CALayer                  -shadowRadius                             f -   uiprop_m_get_float
+M CALayer                  -setShadowRadius:                         v f   uiprop_m_set_float
+M CALayer                  -shadowOffset                             Z -   uiprop_m_get_size
+M CALayer                  -setShadowOffset:                         v Z   uiprop_m_set_size
+M CALayer                  -rasterizationScale                       f -   uiprop_m_get_float
+M CALayer                  -setRasterizationScale:                   v f   uiprop_m_set_float
+M CALayer                  -shouldRasterize                          c -   uiprop_m_get_bool
+M CALayer                  -setShouldRasterize:                      v c   uiprop_m_set_bool
+M CALayer                  -isDoubleSided                            c -   uiprop_m_get_bool
+M CALayer                  -setDoubleSided:                          v c   uiprop_m_set_bool
+M CALayer                  -isGeometryFlipped                        c -   uiprop_m_get_bool
+M CALayer                  -setGeometryFlipped:                      v c   uiprop_m_set_bool
+M CALayer                  -needsDisplayOnBoundsChange               c -   uiprop_m_get_bool
+M CALayer                  -setNeedsDisplayOnBoundsChange:           v c   uiprop_m_set_bool
+M CALayer                  -edgeAntialiasingMask                     I -   uiprop_m_get_uint
+M CALayer                  -setEdgeAntialiasingMask:                 v I   uiprop_m_set_uint
+M CALayer                  -contentsRect                             R -   uiprop_m_get_rect
+M CALayer                  -setContentsRect:                         v R   uiprop_m_set_rect
+M CALayer                  -contentsCenter                           R -   uiprop_m_get_rect
+M CALayer                  -setContentsCenter:                       v R   uiprop_m_set_rect
+M CALayer                  -backgroundColor                          p -   uiprop_m_get_ptr
+M CALayer                  -setBackgroundColor:                      v p   uiprop_m_set_ptr
+M CALayer                  -borderColor                              p -   uiprop_m_get_ptr
+M CALayer                  -setBorderColor:                          v p   uiprop_m_set_ptr
+M CALayer                  -shadowColor                              p -   uiprop_m_get_ptr
+M CALayer                  -setShadowColor:                          v p   uiprop_m_set_ptr
+M CALayer                  -shadowPath                               p -   uiprop_m_get_ptr
+M CALayer                  -setShadowPath:                           v p   uiprop_m_set_ptr
+M CALayer                  -contents                                 @ -   uiprop_m_get_obj
+M CALayer                  -setContents:                             v @   uiprop_m_set_obj
+M CALayer                  -mask                                     @ -   uiprop_m_get_obj
+M CALayer                  -setMask:                                 v @   uiprop_m_set_obj
+M CALayer                  -name                                     @ -   uiprop_m_get_obj
+M CALayer                  -setName:                                 v @   uiprop_m_set_obj
+M CALayer                  -contentsGravity                          @ -   uiprop_m_get_obj
+M CALayer                  -setContentsGravity:                      v @   uiprop_m_set_obj
+M CALayer                  -minificationFilter                       @ -   uiprop_m_get_obj
+M CALayer                  -setMinificationFilter:                   v @   uiprop_m_set_obj
+M CALayer                  -magnificationFilter                      @ -   uiprop_m_get_obj
+M CALayer                  -setMagnificationFilter:                  v @   uiprop_m_set_obj
+M CALayer                  -style                                    @ -   uiprop_m_get_obj
+M CALayer                  -setStyle:                                v @   uiprop_m_set_obj
+M CALayer                  -actions                                  @ -   uiprop_m_get_obj
+M CALayer                  -setActions:                              v @   uiprop_m_set_obj

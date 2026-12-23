@@ -1,0 +1,27 @@
+# AVFoundation.framework: AVAudioPlayer (audio/avaudioplayer.c; syntax in
+# tools/gen_imports.py): AVAudioPlayer selectors.
+# plus the usual accessors.
+
+C AVAudioPlayer NSObject
+M AVAudioPlayer -initWithData:error:       @ @p   avp_m_init_with_data
+M AVAudioPlayer -initWithContentsOfURL:error:  @ @p   avp_m_init_with_url
+M AVAudioPlayer -prepareToPlay             c -    avp_m_prepare
+M AVAudioPlayer -play                      c -    avp_m_play
+M AVAudioPlayer -pause                     v -    avp_m_pause
+M AVAudioPlayer -stop                      v -    avp_m_stop
+M AVAudioPlayer -isPlaying                 c -    avp_m_is_playing
+M AVAudioPlayer -currentTime               d -    avp_m_current_time
+M AVAudioPlayer -setCurrentTime:           v d    avp_m_set_current_time
+M AVAudioPlayer -duration                  d -    avp_m_duration
+M AVAudioPlayer -numberOfLoops             i -    avp_m_number_of_loops
+M AVAudioPlayer -setNumberOfLoops:         v i    avp_m_set_number_of_loops
+M AVAudioPlayer -volume                    f -    avp_m_volume
+M AVAudioPlayer -setVolume:                v f    avp_m_set_volume
+M AVAudioPlayer -pan                       f -    avp_m_pan
+M AVAudioPlayer -setPan:                   v f    avp_m_set_pan
+M AVAudioPlayer -numberOfChannels          I -    avp_m_number_of_channels
+M AVAudioPlayer -delegate                  @ -    avp_m_delegate
+M AVAudioPlayer -setDelegate:              v @    avp_m_set_delegate
+M AVAudioPlayer -data                      @ -    avp_m_data
+M AVAudioPlayer -url                       @ -    avp_m_url
+M AVAudioPlayer -dealloc                   v -    avp_m_dealloc

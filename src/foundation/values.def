@@ -1,0 +1,50 @@
+# NSValue, NSNull and __NSAutoBuffer (values.c).
+# Syntax in tools/gen_imports.py.
+
+# ---- classes ----
+C NSValue          NSObject   NSCopying,NSSecureCoding,NSCoding
+C NSNull           NSObject   NSCopying,NSSecureCoding,NSCoding
+C __NSAutoBuffer   NSObject
+
+# ---- NSValue ----
+M NSValue +valueWithBytes:objCType:        @ pp   nsval_m_with_bytes
+M NSValue +value:withObjCType:             @ pp   nsval_m_with_bytes
+M NSValue -initWithBytes:objCType:         @ pp   nsval_m_init_bytes
+M NSValue +valueWithPointer:               @ p    nsval_m_with_pointer
+M NSValue +valueWithNonretainedObject:     @ @    nsval_m_with_object
+M NSValue +valueWithRange:                 @ N    nsval_m_with_range
+M NSValue +valueWithCGPoint:               @ P    nsval_m_with_point
+M NSValue +valueWithCGSize:                @ Z    nsval_m_with_size
+M NSValue +valueWithCGRect:                @ R    nsval_m_with_rect
+M NSValue +valueWithCGAffineTransform:     @ T    nsval_m_with_transform
+M NSValue +valueWithUIEdgeInsets:          @ E    nsval_m_with_insets
+M NSValue -getValue:                       v p    nsval_m_get_value
+M NSValue -objCType                        p -    nsval_m_objc_type
+M NSValue -pointerValue                    p -    nsval_m_pointer_value
+M NSValue -nonretainedObjectValue          @ -    nsval_m_object_value
+M NSValue -rangeValue                      N -    nsval_m_range_value
+M NSValue -CGPointValue                    P -    nsval_m_point_value
+M NSValue -CGSizeValue                     Z -    nsval_m_size_value
+M NSValue -CGRectValue                     R -    nsval_m_rect_value
+M NSValue -CGAffineTransformValue          T -    nsval_m_transform_value
+M NSValue -UIEdgeInsetsValue               E -    nsval_m_insets_value
+M NSValue -isEqualToValue:                 c @    nsval_m_is_equal_to_value
+M NSValue -isEqual:                        c @    nsval_m_is_equal
+M NSValue -hash                            I -    nsval_m_hash
+M NSValue -copyWithZone:                   @ p    nsval_m_copy
+M NSValue -description                     @ -    nsval_m_description
+
+# ---- NSNull (one immortal instance: retain / release are no-ops through its header) ----
+M NSNull +null                             @ -    nsnull_m_null
+M NSNull +alloc                            @ -    nsnull_m_null
+M NSNull +allocWithZone:                   @ p    nsnull_m_null_zone
+M NSNull -init                             @ -    nsnull_m_self
+M NSNull -description                      @ -    nsnull_m_description
+M NSNull -debugDescription                 @ -    nsnull_m_description
+M NSNull -copyWithZone:                    @ p    nsnull_m_copy
+
+# ---- __NSAutoBuffer (a malloc'ed [isa | bytes] block freed when its pool drains) ----
+M __NSAutoBuffer -release                  v -    nsautobuf_m_free
+M __NSAutoBuffer -dealloc                  v -    nsautobuf_m_free
+M __NSAutoBuffer -retain                   @ -    nsautobuf_m_self
+M __NSAutoBuffer -autorelease              @ -    nsautobuf_m_self

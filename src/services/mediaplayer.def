@@ -1,0 +1,66 @@
+# MediaPlayer.framework: the title menu's promo movie (services/mediaplayer.c;
+# syntax in tools/gen_imports.py). The movie is not played: playback ends at
+# once. MPMoviePlayerViewController is subclassed by the game
+# (SideMoviePlayerViewController32/40): its state is in a side table.
+
+C MPMoviePlayerController      NSObject
+C MPMoviePlayerViewController  UIViewController
+
+# ---- MPMoviePlayerController ----
+M MPMoviePlayerController -init                             @ -    mpc_m_init
+M MPMoviePlayerController -initWithContentURL:              @ @    mpc_m_init_with_url
+M MPMoviePlayerController -dealloc                          v -    mpc_m_dealloc
+M MPMoviePlayerController -contentURL                       @ -    mpc_m_content_url
+M MPMoviePlayerController -setContentURL:                   v @    mpc_m_set_content_url
+M MPMoviePlayerController -play                             v -    mpc_m_play
+M MPMoviePlayerController -pause                            v -    mpc_m_pause
+M MPMoviePlayerController -stop                             v -    mpc_m_stop
+M MPMoviePlayerController -prepareToPlay                    v -    mpc_m_prepare
+M MPMoviePlayerController -isPreparedToPlay                 c -    mpc_m_is_prepared
+M MPMoviePlayerController -playbackState                    i -    mpc_m_playback_state
+M MPMoviePlayerController -loadState                        I -    mpc_m_load_state
+M MPMoviePlayerController -view                             @ -    mpc_m_view
+M MPMoviePlayerController -backgroundView                   @ -    mpc_m_view
+M MPMoviePlayerController -shouldAutoplay                   c -    mpc_m_should_autoplay
+M MPMoviePlayerController -setShouldAutoplay:               v c    mpc_m_set_should_autoplay
+M MPMoviePlayerController -isFullscreen                     c -    mpc_m_is_fullscreen
+M MPMoviePlayerController -setFullscreen:                   v c    mpc_m_set_fullscreen
+M MPMoviePlayerController -setFullscreen:animated:          v cc   mpc_m_set_fullscreen_animated
+M MPMoviePlayerController -controlStyle                     i -    mpc_m_control_style
+M MPMoviePlayerController -setControlStyle:                 v i    mpc_m_set_control_style
+M MPMoviePlayerController -scalingMode                      i -    mpc_m_scaling_mode
+M MPMoviePlayerController -setScalingMode:                  v i    mpc_m_set_scaling_mode
+M MPMoviePlayerController -movieControlMode                 i -    mpc_m_movie_control_mode
+M MPMoviePlayerController -setMovieControlMode:             v i    mpc_m_set_movie_control_mode
+M MPMoviePlayerController -repeatMode                       i -    mpc_m_repeat_mode
+M MPMoviePlayerController -setRepeatMode:                   v i    mpc_m_set_repeat_mode
+M MPMoviePlayerController -backgroundColor                  @ -    mpc_m_background_color
+M MPMoviePlayerController -setBackgroundColor:              v @    mpc_m_set_background_color
+M MPMoviePlayerController -useApplicationAudioSession       c -    mpc_m_use_app_session
+M MPMoviePlayerController -setUseApplicationAudioSession:   v c    mpc_m_set_use_app_session
+M MPMoviePlayerController -duration                         d -    mpc_m_duration
+M MPMoviePlayerController -currentPlaybackTime              d -    mpc_m_current_time
+M MPMoviePlayerController -setCurrentPlaybackTime:          v d    mpc_m_set_current_time
+M MPMoviePlayerController -initialPlaybackTime              d -    mpc_m_initial_time
+M MPMoviePlayerController -setInitialPlaybackTime:          v d    mpc_m_set_initial_time
+
+# ---- MPMoviePlayerViewController ----
+M MPMoviePlayerViewController -initWithContentURL:          @ @    mpvc_m_init_with_url
+M MPMoviePlayerViewController -moviePlayer                  @ -    mpvc_m_movie_player
+M MPMoviePlayerViewController -shouldAutorotateToInterfaceOrientation:  c i  mpvc_m_should_rotate
+M MPMoviePlayerViewController -dealloc                      v -    mpvc_m_dealloc
+
+# ---- UIViewController (MPMoviePlayerViewController): MediaPlayer's category ----
+M UIViewController -presentMoviePlayerViewControllerAnimated:  v @  mpvc_m_present
+M UIViewController -dismissMoviePlayerViewControllerAnimated   v -  mpvc_m_dismiss
+
+X _MPMoviePlayerPlaybackDidFinishNotification          hle_MPMoviePlayerPlaybackDidFinishNotification
+X _MPMoviePlayerDidExitFullscreenNotification         hle_MPMoviePlayerDidExitFullscreenNotification
+X _MPMoviePlayerContentPreloadDidFinishNotification    hle_MPMoviePlayerContentPreloadDidFinishNotification
+X _MPMoviePlayerPlaybackDidFinishReasonUserInfoKey    hle_MPMoviePlayerPlaybackDidFinishReasonUserInfoKey
+
+I mediaplayer_init
+
+# Additional MPMoviePlayerController selectors
+M MPMoviePlayerController -setMovieSourceType:          v i    view_m_nop_int
+M MPMoviePlayerController -setCurrentPlaybackRate:      v f    view_m_nop_float

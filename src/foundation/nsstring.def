@@ -1,0 +1,170 @@
+# NSString / NSMutableString beyond the runtime's core, and NSLog
+# (foundation/nsstring.c; syntax in tools/gen_imports.py). The classes and the
+# core methods (length, characterAtIndex:, description, copy, isEqual:, hash)
+# are in src/objc/objc.def.
+
+# ---- NSString: class side ----
+M NSString +string                                          @ -      nsstring_c_string
+M NSString +stringWithString:                               @ @      nsstring_c_with_string
+M NSString +stringWithFormat:                               @ @.     nsstring_c_with_format
+M NSString +localizedStringWithFormat:                      @ @.     nsstring_c_localized_with_format
+M NSString +stringWithUTF8String:                           @ p      nsstring_c_with_utf8
+M NSString +stringWithCString:encoding:                     @ pI     nsstring_c_with_cstring_enc
+M NSString +stringWithCString:                              @ p      nsstring_c_with_cstring
+M NSString +stringWithCString:length:                       @ pI     nsstring_c_with_cstring_len
+M NSString +stringWithCharacters:length:                    @ pI     nsstring_c_with_chars
+M NSString +stringWithContentsOfFile:encoding:error:        @ @Ip    nsstring_c_contents_file_enc
+M NSString +stringWithContentsOfFile:usedEncoding:error:    @ @pp    nsstring_c_contents_file_used
+M NSString +stringWithContentsOfFile:                       @ @      nsstring_c_contents_file
+M NSString +stringWithContentsOfURL:encoding:error:         @ @Ip    nsstring_c_contents_url_enc
+M NSString +stringWithContentsOfURL:usedEncoding:error:     @ @pp    nsstring_c_contents_url_used
+M NSString +stringWithCapacity:                             @ I      nsstring_c_with_capacity
+M NSString +pathWithComponents:                             @ @      nsstring_c_path_with_components
+M NSString +defaultCStringEncoding                          I -      nsstring_c_default_cstring_encoding
+M NSString +availableStringEncodings                        p -      nsstring_c_available_encodings
+M NSString +localizedNameOfStringEncoding:                  @ I      nsstring_c_encoding_name
+
+# ---- NSString: initializers ----
+M NSString -init                                            @ -      nsstring_m_init
+M NSString -initWithString:                                 @ @      nsstring_m_init_with_string
+M NSString -initWithFormat:                                 @ @.     nsstring_m_init_with_format
+M NSString -initWithFormat:arguments:                       @ @p     nsstring_m_init_with_format_args
+M NSString -initWithFormat:locale:                          @ @@.    nsstring_m_init_with_format_locale
+M NSString -initWithFormat:locale:arguments:                @ @@p    nsstring_m_init_with_format_locale_args
+M NSString -initWithUTF8String:                             @ p      nsstring_m_init_with_utf8
+M NSString -initWithCString:encoding:                       @ pI     nsstring_m_init_with_cstring_enc
+M NSString -initWithCString:                                @ p      nsstring_m_init_with_cstring
+M NSString -initWithCString:length:                         @ pI     nsstring_m_init_with_cstring_len
+M NSString -initWithCharacters:length:                      @ pI     nsstring_m_init_with_chars
+M NSString -initWithCharactersNoCopy:length:freeWhenDone:   @ pIc    nsstring_m_init_with_chars_nocopy
+M NSString -initWithBytes:length:encoding:                  @ pII    nsstring_m_init_with_bytes
+M NSString -initWithBytesNoCopy:length:encoding:freeWhenDone: @ pIIc nsstring_m_init_with_bytes_nocopy
+M NSString -initWithData:encoding:                          @ @I     nsstring_m_init_with_data
+M NSString -initWithContentsOfFile:encoding:error:          @ @Ip    nsstring_m_init_contents_file_enc
+M NSString -initWithContentsOfFile:usedEncoding:error:      @ @pp    nsstring_m_init_contents_file_used
+M NSString -initWithContentsOfFile:                         @ @      nsstring_m_init_contents_file
+M NSString -initWithContentsOfURL:encoding:error:           @ @Ip    nsstring_m_init_contents_url_enc
+M NSString -initWithCapacity:                               @ I      nsstring_m_init_with_capacity
+
+# ---- C strings and bytes ----
+M NSString -UTF8String                                      p -      nsstring_m_utf8_string
+M NSString -cStringUsingEncoding:                           p I      nsstring_m_cstring_using_encoding
+M NSString -cString                                         p -      nsstring_m_cstring
+M NSString -lossyCString                                    p -      nsstring_m_lossy_cstring
+M NSString -cStringLength                                   I -      nsstring_m_cstring_length
+M NSString -fileSystemRepresentation                        p -      nsstring_m_file_system_representation
+M NSString -getFileSystemRepresentation:maxLength:          c pI     nsstring_m_get_fs_representation
+M NSString -getCString:maxLength:encoding:                  c pII    nsstring_m_get_cstring_max_enc
+M NSString -getCString:maxLength:                           v pI     nsstring_m_get_cstring_max
+M NSString -getCString:                                     v p      nsstring_m_get_cstring
+M NSString -lengthOfBytesUsingEncoding:                     I I      nsstring_m_length_of_bytes
+M NSString -maximumLengthOfBytesUsingEncoding:              I I      nsstring_m_max_length_of_bytes
+M NSString -canBeConvertedToEncoding:                       c I      nsstring_m_can_be_converted
+M NSString -fastestEncoding                                 I -      nsstring_m_fastest_encoding
+M NSString -smallestEncoding                                I -      nsstring_m_fastest_encoding
+M NSString -dataUsingEncoding:                              @ I      nsstring_m_data_using_encoding
+M NSString -dataUsingEncoding:allowLossyConversion:         @ Ic     nsstring_m_data_using_encoding_lossy
+M NSString -getCharacters:                                  v p      nsstring_m_get_characters
+M NSString -getCharacters:range:                            v pN     nsstring_m_get_characters_range
+
+# ---- numeric values ----
+M NSString -intValue                                        i -      nsstring_m_int_value
+M NSString -integerValue                                    i -      nsstring_m_int_value
+M NSString -longLongValue                                   q -      nsstring_m_long_long_value
+M NSString -doubleValue                                     d -      nsstring_m_double_value
+M NSString -floatValue                                      f -      nsstring_m_float_value
+M NSString -boolValue                                       c -      nsstring_m_bool_value
+
+# ---- substrings ----
+M NSString -substringFromIndex:                             @ I      nsstring_m_substring_from
+M NSString -substringToIndex:                               @ I      nsstring_m_substring_to
+M NSString -substringWithRange:                             @ N      nsstring_m_substring_range
+
+# ---- comparison ----
+M NSString -compare:                                        i @      nsstring_m_compare
+M NSString -compare:options:                                i @I     nsstring_m_compare_options
+M NSString -compare:options:range:                          i @IN    nsstring_m_compare_options_range
+M NSString -compare:options:range:locale:                   i @IN@   nsstring_m_compare_options_range_locale
+M NSString -caseInsensitiveCompare:                         i @      nsstring_m_case_insensitive_compare
+M NSString -localizedCompare:                               i @      nsstring_m_localized_compare
+M NSString -localizedCaseInsensitiveCompare:                i @      nsstring_m_localized_ci_compare
+M NSString -localizedStandardCompare:                       i @      nsstring_m_localized_standard_compare
+M NSString -hasPrefix:                                      c @      nsstring_m_has_prefix
+M NSString -hasSuffix:                                      c @      nsstring_m_has_suffix
+M NSString -commonPrefixWithString:options:                 @ @I     nsstring_m_common_prefix
+
+# ---- search (NSRange results go through objc_msgSend_stret) ----
+M NSString -rangeOfString:                                  N @      nsstring_m_range_of_string
+M NSString -rangeOfString:options:                          N @I     nsstring_m_range_of_string_options
+M NSString -rangeOfString:options:range:                    N @IN    nsstring_m_range_of_string_options_range
+M NSString -rangeOfString:options:range:locale:             N @IN@   nsstring_m_range_of_string_options_range_locale
+M NSString -containsString:                                 c @      nsstring_m_contains_string
+M NSString -rangeOfCharacterFromSet:                        N @      nsstring_m_range_of_char
+M NSString -rangeOfCharacterFromSet:options:                N @I     nsstring_m_range_of_char_options
+M NSString -rangeOfCharacterFromSet:options:range:          N @IN    nsstring_m_range_of_char_options_range
+M NSString -rangeOfComposedCharacterSequenceAtIndex:        N I      nsstring_m_composed_range
+
+# ---- derived strings ----
+M NSString -stringByAppendingString:                        @ @      nsstring_m_by_appending_string
+M NSString -stringByAppendingFormat:                        @ @.     nsstring_m_by_appending_format
+M NSString -stringByPaddingToLength:withString:startingAtIndex: @ I@I nsstring_m_by_padding
+M NSString -stringByReplacingOccurrencesOfString:withString: @ @@    nsstring_m_by_replacing
+M NSString -stringByReplacingOccurrencesOfString:withString:options:range: @ @@IN nsstring_m_by_replacing_options_range
+M NSString -stringByReplacingCharactersInRange:withString:  @ N@     nsstring_m_by_replacing_range
+M NSString -stringByTrimmingCharactersInSet:                @ @      nsstring_m_by_trimming
+M NSString -componentsSeparatedByString:                    @ @      nsstring_m_components_by_string
+M NSString -componentsSeparatedByCharactersInSet:           @ @      nsstring_m_components_by_set
+M NSString -uppercaseString                                 @ -      nsstring_m_uppercase
+M NSString -lowercaseString                                 @ -      nsstring_m_lowercase
+M NSString -capitalizedString                               @ -      nsstring_m_capitalized
+M NSString -uppercaseStringWithLocale:                      @ @      nsstring_m_uppercase_locale
+M NSString -lowercaseStringWithLocale:                      @ @      nsstring_m_lowercase_locale
+M NSString -capitalizedStringWithLocale:                    @ @      nsstring_m_capitalized_locale
+M NSString -precomposedStringWithCanonicalMapping           @ -      nsstring_m_precomposed
+M NSString -decomposedStringWithCanonicalMapping            @ -      nsstring_m_decomposed
+M NSString -precomposedStringWithCompatibilityMapping       @ -      nsstring_m_precomposed_compat
+M NSString -decomposedStringWithCompatibilityMapping        @ -      nsstring_m_decomposed_compat
+M NSString -stringByFoldingWithOptions:locale:              @ I@     nsstring_m_by_folding
+M NSString -stringByAddingPercentEscapesUsingEncoding:      @ I      nsstring_m_adding_percent_escapes
+M NSString -stringByReplacingPercentEscapesUsingEncoding:   @ I      nsstring_m_replacing_percent_escapes
+M NSString -stringByAddingPercentEncodingWithAllowedCharacters: @ @  nsstring_m_adding_percent_encoding
+M NSString -stringByRemovingPercentEncoding                 @ -      nsstring_m_removing_percent_encoding
+
+# ---- lines ----
+M NSString -lineRangeForRange:                              N N      nsstring_m_line_range
+M NSString -getLineStart:end:contentsEnd:forRange:          v pppN   nsstring_m_get_line_start
+M NSString -paragraphRangeForRange:                         N N      nsstring_m_paragraph_range
+
+# ---- paths ----
+M NSString -pathComponents                                  @ -      nsstring_m_path_components
+M NSString -isAbsolutePath                                  c -      nsstring_m_is_absolute_path
+M NSString -lastPathComponent                               @ -      nsstring_m_last_path_component
+M NSString -pathExtension                                   @ -      nsstring_m_path_extension
+M NSString -stringByAppendingPathComponent:                 @ @      nsstring_m_by_appending_path_component
+M NSString -stringByAppendingPathExtension:                 @ @      nsstring_m_by_appending_path_extension
+M NSString -stringByDeletingLastPathComponent               @ -      nsstring_m_by_deleting_last_path_component
+M NSString -stringByDeletingPathExtension                   @ -      nsstring_m_by_deleting_path_extension
+M NSString -stringByStandardizingPath                       @ -      nsstring_m_by_standardizing_path
+M NSString -stringByExpandingTildeInPath                    @ -      nsstring_m_by_expanding_tilde
+M NSString -stringByAbbreviatingWithTildeInPath             @ -      nsstring_m_by_abbreviating_tilde
+M NSString -stringByResolvingSymlinksInPath                 @ -      nsstring_m_by_standardizing_path
+M NSString -stringsByAppendingPaths:                        @ @      nsstring_m_strings_by_appending_paths
+
+# ---- writing ----
+M NSString -writeToFile:atomically:encoding:error:          c @cIp   nsstring_m_write_to_file_enc
+M NSString -writeToURL:atomically:encoding:error:           c @cIp   nsstring_m_write_to_url_enc
+M NSString -writeToFile:atomically:                         c @c     nsstring_m_write_to_file
+M NSString -descriptionWithLocale:                          @ @      nsstring_m_description_with_locale
+
+# ---- NSMutableString ----
+M NSMutableString -appendString:                            v @      nsmstring_m_append_string
+M NSMutableString -appendFormat:                            v @.     nsmstring_m_append_format
+M NSMutableString -setString:                               v @      nsmstring_m_set_string
+M NSMutableString -insertString:atIndex:                    v @I     nsmstring_m_insert_string
+M NSMutableString -deleteCharactersInRange:                 v N      nsmstring_m_delete_range
+M NSMutableString -replaceCharactersInRange:withString:     v N@     nsmstring_m_replace_range
+M NSMutableString -replaceOccurrencesOfString:withString:options:range: I @@IN nsmstring_m_replace_occurrences
+
+# ---- NSLog ----
+F _NSLog     v @.   hle_NSLog
+F _NSLogv    v @p   hle_NSLogv

@@ -1,0 +1,133 @@
+# NSURL, NSURLRequest / NSMutableURLRequest, NSURLResponse / NSHTTPURLResponse,
+# NSURLConnection (offline: file:// only) and the URL constants
+# (foundation/url.c; syntax in tools/gen_imports.py)
+
+C NSURL                 NSObject        NSSecureCoding,NSCopying
+C NSURLRequest          NSObject        NSCopying,NSMutableCopying,NSSecureCoding
+C NSMutableURLRequest   NSURLRequest
+C NSURLResponse         NSObject        NSCopying,NSSecureCoding
+C NSHTTPURLResponse     NSURLResponse
+C NSURLConnection       NSObject
+
+# ---- NSURL ----
+M NSURL +URLWithString:                           @ @     url_m_with_string
+M NSURL +URLWithString:relativeToURL:             @ @@    url_m_with_string_relative
+M NSURL -initWithString:                          @ @     url_m_init_string
+M NSURL -initWithString:relativeToURL:            @ @@    url_m_init_string_relative
+M NSURL +fileURLWithPath:                         @ @     url_m_file_url
+M NSURL +fileURLWithPath:isDirectory:             @ @c    url_m_file_url_dir
+M NSURL -initFileURLWithPath:                     @ @     url_m_init_file
+M NSURL -initFileURLWithPath:isDirectory:         @ @c    url_m_init_file_dir
+M NSURL +fileURLWithPathComponents:               @ @     url_m_file_url_components
+M NSURL -absoluteString                           @ -     url_m_absolute_string
+M NSURL -relativeString                           @ -     url_m_relative_string
+M NSURL -baseURL                                  @ -     url_m_base_url
+M NSURL -absoluteURL                              @ -     url_m_absolute_url
+M NSURL -scheme                                   @ -     url_m_scheme
+M NSURL -resourceSpecifier                        @ -     url_m_resource_specifier
+M NSURL -host                                     @ -     url_m_host
+M NSURL -port                                     @ -     url_m_port
+M NSURL -user                                     @ -     url_m_user
+M NSURL -password                                 @ -     url_m_password
+M NSURL -path                                     @ -     url_m_path
+M NSURL -relativePath                             @ -     url_m_relative_path
+M NSURL -parameterString                          @ -     url_m_parameter_string
+M NSURL -query                                    @ -     url_m_query
+M NSURL -fragment                                 @ -     url_m_fragment
+M NSURL -lastPathComponent                        @ -     url_m_last_path_component
+M NSURL -pathExtension                            @ -     url_m_path_extension
+M NSURL -pathComponents                           @ -     url_m_path_components
+M NSURL -isFileURL                                c -     url_m_is_file_url
+M NSURL -isFileReferenceURL                       c -     url_m_no
+M NSURL -standardizedURL                          @ -     url_m_standardized
+M NSURL -URLByStandardizingPath                   @ -     url_m_standardized
+M NSURL -URLByAppendingPathComponent:             @ @     url_m_append_component
+M NSURL -URLByAppendingPathComponent:isDirectory: @ @c    url_m_append_component_dir
+M NSURL -URLByDeletingLastPathComponent           @ -     url_m_delete_last_component
+M NSURL -URLByAppendingPathExtension:             @ @     url_m_append_extension
+M NSURL -URLByDeletingPathExtension               @ -     url_m_delete_extension
+M NSURL -fileSystemRepresentation                 p -     url_m_file_system_representation
+M NSURL -getFileSystemRepresentation:maxLength:   c pI    url_m_get_file_system_representation
+M NSURL -checkResourceIsReachableAndReturnError:  c p     url_m_check_reachable
+M NSURL -isEqual:                                 c @     url_m_is_equal
+M NSURL -hash                                     I -     url_m_hash
+M NSURL -copyWithZone:                            @ p     url_m_copy
+M NSURL -description                              @ -     url_m_description
+M NSURL -dealloc                                  v -     url_m_dealloc
+
+# ---- NSURLRequest ----
+M NSURLRequest +requestWithURL:                               @ @     url_m_req_with_url
+M NSURLRequest +requestWithURL:cachePolicy:timeoutInterval:   @ @Id   url_m_req_with_url_policy
+M NSURLRequest -init                                          @ -     url_m_req_init
+M NSURLRequest -initWithURL:                                  @ @     url_m_req_init_url
+M NSURLRequest -initWithURL:cachePolicy:timeoutInterval:      @ @Id   url_m_req_init_url_policy
+M NSURLRequest -URL                                           @ -     url_m_req_url
+M NSURLRequest -cachePolicy                                   I -     url_m_req_cache_policy
+M NSURLRequest -timeoutInterval                               d -     url_m_req_timeout
+M NSURLRequest -mainDocumentURL                               @ -     url_m_req_main_doc
+M NSURLRequest -networkServiceType                            I -     url_m_req_service
+M NSURLRequest -allowsCellularAccess                          c -     url_m_req_cellular
+M NSURLRequest -HTTPMethod                                    @ -     url_m_req_method
+M NSURLRequest -HTTPBody                                      @ -     url_m_req_body
+M NSURLRequest -HTTPBodyStream                                @ -     url_m_nil
+M NSURLRequest -HTTPShouldHandleCookies                       c -     url_m_req_cookies
+M NSURLRequest -HTTPShouldUsePipelining                       c -     url_m_req_pipelining
+M NSURLRequest -allHTTPHeaderFields                           @ -     url_m_req_all_headers
+M NSURLRequest -valueForHTTPHeaderField:                      @ @     url_m_req_header
+M NSURLRequest -copyWithZone:                                 @ p     url_m_req_copy
+M NSURLRequest -mutableCopyWithZone:                          @ p     url_m_req_mutable_copy
+M NSURLRequest -description                                   @ -     url_m_req_description
+M NSURLRequest -dealloc                                       v -     url_m_req_dealloc
+
+# ---- NSMutableURLRequest ----
+M NSMutableURLRequest -setURL:                          v @     url_m_req_set_url
+M NSMutableURLRequest -setCachePolicy:                  v I     url_m_req_set_cache_policy
+M NSMutableURLRequest -setTimeoutInterval:              v d     url_m_req_set_timeout
+M NSMutableURLRequest -setMainDocumentURL:              v @     url_m_req_set_main_doc
+M NSMutableURLRequest -setNetworkServiceType:           v I     url_m_req_set_service
+M NSMutableURLRequest -setAllowsCellularAccess:         v c     url_m_req_set_cellular
+M NSMutableURLRequest -setHTTPMethod:                   v @     url_m_req_set_method
+M NSMutableURLRequest -setHTTPBody:                     v @     url_m_req_set_body
+M NSMutableURLRequest -setHTTPBodyStream:               v @     url_m_ignore_obj
+M NSMutableURLRequest -setHTTPShouldHandleCookies:      v c     url_m_req_set_cookies
+M NSMutableURLRequest -setHTTPShouldUsePipelining:      v c     url_m_req_set_pipelining
+M NSMutableURLRequest -setValue:forHTTPHeaderField:     v @@    url_m_req_set_header
+M NSMutableURLRequest -addValue:forHTTPHeaderField:     v @@    url_m_req_add_header
+M NSMutableURLRequest -setAllHTTPHeaderFields:          v @     url_m_req_set_all_headers
+
+# ---- NSURLResponse / NSHTTPURLResponse ----
+M NSURLResponse -initWithURL:MIMEType:expectedContentLength:textEncodingName:   @ @@i@  url_m_resp_init
+M NSURLResponse -URL                                  @ -     url_m_resp_url
+M NSURLResponse -MIMEType                             @ -     url_m_resp_mime
+M NSURLResponse -expectedContentLength                q -     url_m_resp_length
+M NSURLResponse -textEncodingName                     @ -     url_m_resp_encoding
+M NSURLResponse -suggestedFilename                    @ -     url_m_resp_suggested_filename
+M NSURLResponse -copyWithZone:                        @ p     url_m_resp_copy
+M NSURLResponse -dealloc                              v -     url_m_resp_dealloc
+M NSHTTPURLResponse -initWithURL:statusCode:HTTPVersion:headerFields:   @ @i@@  url_m_http_resp_init
+M NSHTTPURLResponse -statusCode                       i -     url_m_http_status
+M NSHTTPURLResponse -allHeaderFields                  @ -     url_m_http_all_headers
+M NSHTTPURLResponse +localizedStringForStatusCode:    @ i     url_m_http_status_text
+
+# ---- NSURLConnection ----
+M NSURLConnection +connectionWithRequest:delegate:                    @ @@     url_m_conn_with_request
+M NSURLConnection -initWithRequest:delegate:                          @ @@     url_m_conn_init
+M NSURLConnection -initWithRequest:delegate:startImmediately:         @ @@c    url_m_conn_init_start
+M NSURLConnection +canHandleRequest:                                  c @      url_m_conn_can_handle
+M NSURLConnection +sendSynchronousRequest:returningResponse:error:    @ @pp    url_m_conn_send_sync
+M NSURLConnection -start                                              v -      url_m_conn_start
+M NSURLConnection -cancel                                             v -      url_m_conn_cancel
+M NSURLConnection -scheduleInRunLoop:forMode:                         v @@     url_m_ignore_obj2
+M NSURLConnection -unscheduleFromRunLoop:forMode:                     v @@     url_m_ignore_obj2
+M NSURLConnection -setDelegateQueue:                                  v @      url_m_ignore_obj
+M NSURLConnection -originalRequest                                    @ -      url_m_conn_request
+M NSURLConnection -currentRequest                                     @ -      url_m_conn_request
+M NSURLConnection -dealloc                                            v -      url_m_conn_dealloc
+
+# ---- constants ----
+X _NSURLAuthenticationMethodDefault       hle_NSURLAuthenticationMethodDefault
+X _NSURLAuthenticationMethodServerTrust   hle_NSURLAuthenticationMethodServerTrust
+X _NSURLErrorFailingURLStringErrorKey     hle_NSURLErrorFailingURLStringErrorKey
+X _NSURLProtectionSpaceHTTPProxy          hle_NSURLProtectionSpaceHTTPProxy
+
+I url_init

@@ -1,0 +1,15 @@
+# zlib (libz.1.dylib) bound to the VitaSDK's zlib through sys/zlib_glue.c
+# (syntax in tools/gen_imports.py). uLong / uInt are 32-bit on both sides.
+
+F _compress         i  pppI       hle_compress
+F _compressBound    I  I          hle_compressBound
+F _crc32            I  IpI        hle_crc32
+F _deflate          i  pi         hle_deflate
+F _deflateEnd       i  p          hle_deflateEnd
+F _deflateInit2_    i  piiiiipi   hle_deflateInit2_
+F _get_crc_table    p  -          hle_get_crc_table
+F _inflate          i  pi         hle_inflate
+F _inflateEnd       i  p          hle_inflateEnd
+F _inflateInit2_    i  pipi       hle_inflateInit2_
+F _inflateInit_     i  ppi        hle_inflateInit_
+F _uncompress       i  pppI       hle_uncompress

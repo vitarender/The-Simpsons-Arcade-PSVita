@@ -1,0 +1,31 @@
+# CoreTelephony, MessageUI and MobileCoreServices (services/misc.c, port of
+# services/misc.c; syntax in tools/gen_imports.py). Only
+# the SDKs reach them, apart from kUTTypeImage / kUTTypeMovie (the game's
+# image picker media types).
+
+# ---- CoreTelephony (weak dylib): no carrier ----
+C CTTelephonyNetworkInfo   NSObject
+M CTTelephonyNetworkInfo -subscriberCellularProvider                       @ -   svc_m_nil
+M CTTelephonyNetworkInfo -currentRadioAccessTechnology                     @ -   svc_m_nil
+M CTTelephonyNetworkInfo -subscriberCellularProviderDidUpdateNotifier      @ -   svc_m_nil
+M CTTelephonyNetworkInfo -setSubscriberCellularProviderDidUpdateNotifier:  v @   svc_m_nop_obj
+
+# ---- MessageUI: no mail account, no SMS ----
+# misc_init makes the two classes (no C line): their superclass is the first
+# of UINavigationController (as on iOS), UIViewController and NSObject that
+# exists. Their methods are applied with the
+# image's classes, after misc_init has run.
+M MFMailComposeViewController    +canSendMail          c -   misc_m_can_send_mail
+M MFMessageComposeViewController +canSendText          c -   misc_m_can_send_text
+M MFMessageComposeViewController +canSendSubject       c -   svc_m_no
+M MFMessageComposeViewController +canSendAttachments   c -   svc_m_no
+
+# ---- MobileCoreServices: the UTI constants; no UTI database ----
+F _UTTypeCopyPreferredTagWithClass         @ @@    hle_UTTypeCopyPreferredTagWithClass
+F _UTTypeCreatePreferredIdentifierForTag   @ @@@   hle_UTTypeCreatePreferredIdentifierForTag
+X _kUTTypeImage                    hle_kUTTypeImage
+X _kUTTypeMovie                    hle_kUTTypeMovie
+X _kUTTagClassFilenameExtension    hle_kUTTagClassFilenameExtension
+X _kUTTagClassMIMEType             hle_kUTTagClassMIMEType
+
+I misc_init

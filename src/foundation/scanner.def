@@ -1,0 +1,83 @@
+# NSCharacterSet, NSMutableCharacterSet and NSScanner (foundation/scanner.c;
+# syntax in tools/gen_imports.py)
+
+C NSCharacterSet          NSObject          NSCopying,NSMutableCopying,NSSecureCoding
+C NSMutableCharacterSet   NSCharacterSet
+C NSScanner               NSObject          NSCopying
+
+# ---- NSCharacterSet: the standard sets (one IMP, told apart by _cmd) ----
+M NSCharacterSet +whitespaceCharacterSet               @ -    nscset_c_standard
+M NSCharacterSet +whitespaceAndNewlineCharacterSet     @ -    nscset_c_standard
+M NSCharacterSet +newlineCharacterSet                  @ -    nscset_c_standard
+M NSCharacterSet +decimalDigitCharacterSet             @ -    nscset_c_standard
+M NSCharacterSet +letterCharacterSet                   @ -    nscset_c_standard
+M NSCharacterSet +lowercaseLetterCharacterSet          @ -    nscset_c_standard
+M NSCharacterSet +uppercaseLetterCharacterSet          @ -    nscset_c_standard
+M NSCharacterSet +capitalizedLetterCharacterSet        @ -    nscset_c_standard
+M NSCharacterSet +alphanumericCharacterSet             @ -    nscset_c_standard
+M NSCharacterSet +punctuationCharacterSet              @ -    nscset_c_standard
+M NSCharacterSet +symbolCharacterSet                   @ -    nscset_c_standard
+M NSCharacterSet +controlCharacterSet                  @ -    nscset_c_standard
+M NSCharacterSet +nonBaseCharacterSet                  @ -    nscset_c_standard
+M NSCharacterSet +illegalCharacterSet                  @ -    nscset_c_standard
+M NSCharacterSet +decomposableCharacterSet             @ -    nscset_c_standard
+M NSCharacterSet +URLQueryAllowedCharacterSet          @ -    nscset_c_standard
+M NSCharacterSet +URLFragmentAllowedCharacterSet       @ -    nscset_c_standard
+M NSCharacterSet +URLPathAllowedCharacterSet           @ -    nscset_c_standard
+M NSCharacterSet +URLHostAllowedCharacterSet           @ -    nscset_c_standard
+M NSCharacterSet +URLUserAllowedCharacterSet           @ -    nscset_c_standard
+M NSCharacterSet +URLPasswordAllowedCharacterSet       @ -    nscset_c_standard
+
+# ---- NSCharacterSet ----
+M NSCharacterSet +characterSetWithCharactersInString:  @ @    nscset_c_with_characters
+M NSCharacterSet +characterSetWithRange:               @ N    nscset_c_with_range
+M NSCharacterSet +characterSetWithBitmapRepresentation: @ @   nscset_c_with_bitmap
+M NSCharacterSet -init                                 @ -    nscset_m_init
+M NSCharacterSet -characterIsMember:                   c S    nscset_m_character_is_member
+M NSCharacterSet -longCharacterIsMember:               c I    nscset_m_long_character_is_member
+M NSCharacterSet -invertedSet                          @ -    nscset_m_inverted_set
+M NSCharacterSet -isSupersetOfSet:                     c @    nscset_m_is_superset
+M NSCharacterSet -hasMemberInPlane:                    c C    nscset_m_has_member_in_plane
+M NSCharacterSet -bitmapRepresentation                 @ -    nscset_m_bitmap_representation
+M NSCharacterSet -copyWithZone:                        @ p    nscset_m_copy_with_zone
+M NSCharacterSet -mutableCopyWithZone:                 @ p    nscset_m_mutable_copy_with_zone
+
+# ---- NSMutableCharacterSet ----
+M NSMutableCharacterSet -addCharactersInRange:         v N    nsmcset_m_add_range
+M NSMutableCharacterSet -removeCharactersInRange:      v N    nsmcset_m_remove_range
+M NSMutableCharacterSet -addCharactersInString:        v @    nsmcset_m_add_string
+M NSMutableCharacterSet -removeCharactersInString:     v @    nsmcset_m_remove_string
+M NSMutableCharacterSet -formUnionWithCharacterSet:    v @    nsmcset_m_form_union
+M NSMutableCharacterSet -formIntersectionWithCharacterSet: v @ nsmcset_m_form_intersection
+M NSMutableCharacterSet -invert                        v -    nsmcset_m_invert
+
+# ---- NSScanner ----
+M NSScanner +scannerWithString:                        @ @    nsscanner_c_scanner_with_string
+M NSScanner +localizedScannerWithString:               @ @    nsscanner_c_localized_scanner_with_string
+M NSScanner -initWithString:                           @ @    nsscanner_m_init_with_string
+M NSScanner -dealloc                                   v -    nsscanner_m_dealloc
+M NSScanner -string                                    @ -    nsscanner_m_string
+M NSScanner -scanLocation                              I -    nsscanner_m_scan_location
+M NSScanner -setScanLocation:                          v I    nsscanner_m_set_scan_location
+M NSScanner -charactersToBeSkipped                     @ -    nsscanner_m_characters_to_be_skipped
+M NSScanner -setCharactersToBeSkipped:                 v @    nsscanner_m_set_characters_to_be_skipped
+M NSScanner -caseSensitive                             c -    nsscanner_m_case_sensitive
+M NSScanner -setCaseSensitive:                         v c    nsscanner_m_set_case_sensitive
+M NSScanner -locale                                    @ -    nsscanner_m_locale
+M NSScanner -setLocale:                                v @    nsscanner_m_set_locale
+M NSScanner -isAtEnd                                   c -    nsscanner_m_is_at_end
+M NSScanner -scanInt:                                  c p    nsscanner_m_scan_int
+M NSScanner -scanInteger:                              c p    nsscanner_m_scan_int
+M NSScanner -scanLongLong:                             c p    nsscanner_m_scan_long_long
+M NSScanner -scanUnsignedLongLong:                     c p    nsscanner_m_scan_unsigned_long_long
+M NSScanner -scanHexInt:                               c p    nsscanner_m_scan_hex_int
+M NSScanner -scanHexLongLong:                          c p    nsscanner_m_scan_hex_long_long
+M NSScanner -scanFloat:                                c p    nsscanner_m_scan_float
+M NSScanner -scanDouble:                               c p    nsscanner_m_scan_double
+M NSScanner -scanHexFloat:                             c p    nsscanner_m_scan_hex_float
+M NSScanner -scanHexDouble:                            c p    nsscanner_m_scan_hex_double
+M NSScanner -scanString:intoString:                    c @p   nsscanner_m_scan_string
+M NSScanner -scanCharactersFromSet:intoString:         c @p   nsscanner_m_scan_characters_from_set
+M NSScanner -scanUpToString:intoString:                c @p   nsscanner_m_scan_up_to_string
+M NSScanner -scanUpToCharactersFromSet:intoString:     c @p   nsscanner_m_scan_up_to_characters_from_set
+M NSScanner -copyWithZone:                             @ p    nsscanner_m_copy_with_zone

@@ -1,0 +1,45 @@
+# NSFileManager over the VFS and the path functions (foundation/filemanager.c;
+# syntax in tools/gen_imports.py)
+
+C NSFileManager NSObject
+M NSFileManager +defaultManager                                                  @ -      fm_m_default
+M NSFileManager -fileExistsAtPath:                                               c @      fm_m_exists
+M NSFileManager -fileExistsAtPath:isDirectory:                                   c @p     fm_m_exists_dir
+M NSFileManager -isReadableFileAtPath:                                           c @      fm_m_readable
+M NSFileManager -isWritableFileAtPath:                                           c @      fm_m_writable
+M NSFileManager -isDeletableFileAtPath:                                          c @      fm_m_deletable
+M NSFileManager -isExecutableFileAtPath:                                         c @      fm_m_executable
+M NSFileManager -contentsOfDirectoryAtPath:error:                                @ @p     fm_m_contents_dir
+M NSFileManager -directoryContentsAtPath:                                        @ @      fm_m_directory_contents
+M NSFileManager -subpathsOfDirectoryAtPath:error:                                @ @p     fm_m_subpaths_error
+M NSFileManager -subpathsAtPath:                                                 @ @      fm_m_subpaths
+M NSFileManager -createDirectoryAtPath:withIntermediateDirectories:attributes:error:  c @c@p  fm_m_create_dir
+M NSFileManager -createDirectoryAtPath:attributes:                               c @@     fm_m_create_dir_old
+M NSFileManager -createFileAtPath:contents:attributes:                           c @@@    fm_m_create_file
+M NSFileManager -contentsAtPath:                                                 @ @      fm_m_contents_at
+M NSFileManager -contentsEqualAtPath:andPath:                                    c @@     fm_m_contents_equal
+M NSFileManager -copyItemAtPath:toPath:error:                                    c @@p    fm_m_copy
+M NSFileManager -moveItemAtPath:toPath:error:                                    c @@p    fm_m_move
+M NSFileManager -removeItemAtPath:error:                                         c @p     fm_m_remove
+M NSFileManager -attributesOfItemAtPath:error:                                   @ @p     fm_m_attributes
+M NSFileManager -fileAttributesAtPath:traverseLink:                              @ @c     fm_m_file_attributes
+M NSFileManager -attributesOfFileSystemForPath:error:                            @ @p     fm_m_fs_attributes
+M NSFileManager -setAttributes:ofItemAtPath:error:                               c @@p    fm_m_set_attributes
+M NSFileManager -currentDirectoryPath                                            @ -      fm_m_cwd
+M NSFileManager -changeCurrentDirectoryPath:                                     c @      fm_m_chdir
+M NSFileManager -displayNameAtPath:                                              @ @      fm_m_display_name
+M NSFileManager -fileSystemRepresentationWithPath:                               p @      fm_m_fs_representation
+M NSFileManager -URLsForDirectory:inDomains:                                     @ II     fm_m_urls
+M NSFileManager -delegate                                                        @ -      fm_m_delegate
+M NSFileManager -setDelegate:                                                    v @      fm_m_set_delegate
+
+# ---- NSPathUtilities ----
+F _NSHomeDirectory                       @  -     hle_NSHomeDirectory
+F _NSTemporaryDirectory                  @  -     hle_NSTemporaryDirectory
+F _NSSearchPathForDirectoriesInDomains   @  IIc   hle_NSSearchPathForDirectoriesInDomains
+
+# NSString *const NSFileModificationDate: a cell filled by fm_init
+X _NSFileModificationDate  fm_modification_date
+X _NSFileSystemSize        hle_NSFileSystemSize
+X _NSFileSystemFreeSize    hle_NSFileSystemFreeSize
+I fm_init

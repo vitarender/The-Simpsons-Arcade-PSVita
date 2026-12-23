@@ -1,0 +1,153 @@
+# Objective-C runtime: root classes, their methods and libobjc's functions
+# (objc.h; syntax in tools/gen_imports.py). Foundation adds the rest of
+# NSString in its own .def; a method must be defined in one file only.
+
+# ---- classes ----
+C NSObject              -          NSObject
+C Protocol              NSObject
+C NSString              NSObject   NSCopying,NSMutableCopying,NSSecureCoding,NSCoding
+C NSMutableString       NSString
+C __NSCFConstantString  NSString
+C NSAutoreleasePool     NSObject
+C NSBlock               NSObject   NSCopying
+C __NSStackBlock__      NSBlock
+C __NSMallocBlock__     NSBlock
+C __NSGlobalBlock__     NSBlock
+
+# ---- NSObject: creation and destruction ----
+M NSObject +alloc                     @ -    objc_m_alloc
+M NSObject +allocWithZone:            @ p    objc_m_alloc_with_zone
+M NSObject +new                       @ -    objc_m_new
+M NSObject -init                      @ -    objc_m_self
+M NSObject -dealloc                   v -    objc_m_dealloc
+M NSObject +initialize                v -    objc_m_nop
+M NSObject +load                      v -    objc_m_nop
+
+# ---- NSObject: reference counting (objects without a header are immortal) ----
+M NSObject -retain                    @ -    objc_m_retain
+M NSObject -release                   v -    objc_m_release
+M NSObject -autorelease               @ -    objc_m_autorelease
+M NSObject -retainCount               I -    objc_m_retain_count
+M NSObject +retain                    @ -    objc_m_self
+M NSObject +release                   v -    objc_m_nop
+M NSObject +autorelease               @ -    objc_m_self
+M NSObject +retainCount               I -    objc_m_uint_max
+
+# ---- NSObject: identity and introspection ----
+M NSObject -class                     @ -    objc_m_class
+M NSObject +class                     @ -    objc_m_self
+M NSObject -self                      @ -    objc_m_self
+M NSObject +self                      @ -    objc_m_self
+M NSObject -superclass                @ -    objc_m_superclass_i
+M NSObject +superclass                @ -    objc_m_superclass_c
+M NSObject -isKindOfClass:            c @    objc_m_is_kind
+M NSObject +isKindOfClass:            c @    objc_m_is_kind
+M NSObject -isMemberOfClass:          c @    objc_m_is_member
+M NSObject +isMemberOfClass:          c @    objc_m_is_member
+M NSObject +isSubclassOfClass:        c @    objc_m_is_subclass
+M NSObject -respondsToSelector:       c :    objc_m_responds
+M NSObject +respondsToSelector:       c :    objc_m_responds
+M NSObject +instancesRespondToSelector: c :  objc_m_instances_respond
+M NSObject -conformsToProtocol:       c @    objc_m_conforms
+M NSObject +conformsToProtocol:       c @    objc_m_conforms_c
+M NSObject -methodForSelector:        p :    objc_m_method_for
+M NSObject +methodForSelector:        p :    objc_m_method_for
+M NSObject +instanceMethodForSelector: p :   objc_m_instance_method_for
+M NSObject -isProxy                   c -    objc_m_no
+M NSObject +isProxy                   c -    objc_m_no
+M NSObject -zone                      p -    objc_m_zone
+M NSObject +zone                      p -    objc_m_zone
+M NSObject -hash                      I -    objc_m_hash
+M NSObject +hash                      I -    objc_m_hash
+M NSObject -isEqual:                  c @    objc_m_is_equal
+M NSObject +isEqual:                  c @    objc_m_is_equal
+M NSObject -description               @ -    objc_m_description
+M NSObject +description               @ -    objc_m_class_description
+M NSObject -debugDescription          @ -    objc_m_debug_description
+M NSObject +debugDescription          @ -    objc_m_debug_description
+
+# ---- NSObject: copying (a class copies to itself) ----
+M NSObject -copy                      @ -    objc_m_copy
+M NSObject -mutableCopy               @ -    objc_m_mutable_copy
+M NSObject +copy                      @ -    objc_m_self
+M NSObject +mutableCopy               @ -    objc_m_self
+M NSObject +copyWithZone:             @ p    objc_m_self_p
+M NSObject +mutableCopyWithZone:      @ p    objc_m_self_p
+
+# ---- NSObject: performSelector and failures ----
+M NSObject -performSelector:                          @ :    objc_m_perform0
+M NSObject -performSelector:withObject:               @ :@   objc_m_perform1
+M NSObject -performSelector:withObject:withObject:    @ :@@  objc_m_perform2
+M NSObject +performSelector:                          @ :    objc_m_perform0
+M NSObject +performSelector:withObject:               @ :@   objc_m_perform1
+M NSObject +performSelector:withObject:withObject:    @ :@@  objc_m_perform2
+M NSObject -doesNotRecognizeSelector:                 v :    objc_m_not_recognized
+M NSObject +doesNotRecognizeSelector:                 v :    objc_m_not_recognized
+M NSObject -forwardingTargetForSelector:              @ :    objc_m_nil_sel
+
+# ---- NSString core (Foundation adds the rest) ----
+M NSString -length                    I -    nsstr_m_length
+M NSString -characterAtIndex:         S I    nsstr_m_char_at
+M NSString -description               @ -    objc_m_self
+M NSString -copyWithZone:             @ p    nsstr_m_copy
+M NSString -mutableCopyWithZone:      @ p    nsstr_m_mutable_copy
+M NSString -isEqual:                  c @    nsstr_m_is_equal
+M NSString -isEqualToString:          c @    nsstr_m_is_equal
+M NSString -hash                      I -    nsstr_m_hash
+
+# ---- NSAutoreleasePool ----
+M NSAutoreleasePool -init             @ -    pool_m_init
+M NSAutoreleasePool -drain            v -    pool_m_drain
+M NSAutoreleasePool -release          v -    pool_m_drain
+M NSAutoreleasePool -dealloc          v -    pool_m_drain
+M NSAutoreleasePool -retain           @ -    pool_m_cannot
+M NSAutoreleasePool -autorelease      @ -    pool_m_cannot
+M NSAutoreleasePool -addObject:       v @    objc_m_pool_add
+M NSAutoreleasePool +addObject:       v @    objc_m_pool_add
+M NSAutoreleasePool +showPools        v -    objc_m_nop
+
+# ---- blocks ----
+M NSBlock -copy                       @ -    block_m_copy
+M NSBlock -copyWithZone:              @ p    block_m_copy_zone
+M NSBlock -invoke                     v -    block_m_invoke
+M __NSStackBlock__ -retain            @ -    objc_m_self
+M __NSStackBlock__ -release           v -    objc_m_nop
+M __NSStackBlock__ -autorelease       @ -    objc_m_self
+M __NSStackBlock__ -retainCount       I -    block_m_one
+M __NSMallocBlock__ -retain           @ -    mblock_m_retain
+M __NSMallocBlock__ -release          v -    mblock_m_release
+M __NSMallocBlock__ -retainCount      I -    mblock_m_retain_count
+M __NSGlobalBlock__ -retain           @ -    objc_m_self
+M __NSGlobalBlock__ -release          v -    objc_m_nop
+M __NSGlobalBlock__ -autorelease      @ -    objc_m_self
+M __NSGlobalBlock__ -copy             @ -    objc_m_self
+M __NSGlobalBlock__ -copyWithZone:    @ p    objc_m_self_p
+M __NSGlobalBlock__ -retainCount      I -    objc_m_uint_max
+
+# ---- libobjc ----
+X _objc_msgSend                       objc_msgSend_asm
+X _objc_msgSend_stret                 objc_msgSend_stret_asm
+X _objc_msgSendSuper2                 objc_msgSendSuper2_asm
+F _objc_getProperty                   @ @:ic      hle_objc_getProperty
+F _objc_setProperty                   v @:i@cc    hle_objc_setProperty
+F _objc_setProperty_atomic            v @:@i      hle_objc_setProperty_retain
+F _objc_setProperty_nonatomic         v @:@i      hle_objc_setProperty_retain
+F _objc_setProperty_atomic_copy       v @:@i      hle_objc_setProperty_copy
+F _objc_setProperty_nonatomic_copy    v @:@i      hle_objc_setProperty_copy
+F _objc_copyStruct                    v ppicc     hle_objc_copyStruct
+F _objc_enumerationMutation           v @         hle_objc_enumerationMutation
+F _objc_sync_enter                    i @         hle_objc_sync
+F _objc_sync_exit                     i @         hle_objc_sync
+F _objc_exception_throw               v @         hle_objc_exception_throw
+F _objc_exception_rethrow             v -         hle_objc_exception_rethrow
+F _objc_begin_catch                   p p         hle_objc_begin_catch
+F _objc_end_catch                     v -         hle_objc_end_catch
+F ___objc_personality_v0              v -         hle_objc_personality
+F __Block_object_assign               v ppi       hle_Block_object_assign
+F __Block_object_dispose              v pi        hle_Block_object_dispose
+
+# ---- Foundation functions about classes and selectors ----
+F _NSStringFromClass                  @ K         hle_NSStringFromClass
+F _NSStringFromSelector               @ :         hle_NSStringFromSelector
+F _NSClassFromString                  K @         hle_NSClassFromString
+F _NSSelectorFromString               : @         hle_NSSelectorFromString

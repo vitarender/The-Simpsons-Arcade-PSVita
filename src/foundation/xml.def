@@ -1,0 +1,34 @@
+# NSXMLParser and the libxml2 subset (foundation/xml.c; syntax in tools/gen_imports.py)
+
+C NSXMLParser NSObject
+M NSXMLParser -initWithData:                        @ @    xml_m_init_data
+M NSXMLParser -initWithContentsOfURL:               @ @    xml_m_init_url
+M NSXMLParser -initWithStream:                      @ @    xml_m_init_stream
+M NSXMLParser -dealloc                              v -    xml_m_dealloc
+M NSXMLParser -delegate                             @ -    xml_m_delegate
+M NSXMLParser -setDelegate:                         v @    xml_m_set_delegate
+M NSXMLParser -shouldProcessNamespaces              c -    xml_m_ns
+M NSXMLParser -setShouldProcessNamespaces:          v c    xml_m_set_ns
+M NSXMLParser -shouldReportNamespacePrefixes        c -    xml_m_prefixes
+M NSXMLParser -setShouldReportNamespacePrefixes:    v c    xml_m_set_prefixes
+M NSXMLParser -shouldResolveExternalEntities        c -    xml_m_external
+M NSXMLParser -setShouldResolveExternalEntities:    v c    xml_m_set_external
+M NSXMLParser -parse                                c -    xml_m_parse
+M NSXMLParser -abortParsing                         v -    xml_m_abort
+M NSXMLParser -parserError                          @ -    xml_m_error
+M NSXMLParser -lineNumber                           i -    xml_m_line
+M NSXMLParser -columnNumber                         i -    xml_m_column
+M NSXMLParser -publicID                             @ -    xml_m_nil
+M NSXMLParser -systemID                             @ -    xml_m_nil
+
+# ---- libxml2 (PNT_MGTwitterLibXMLParser, SDK only): no reader can be created ----
+F _xmlReaderForMemory            p  pippi  hle_xmlReaderForMemory
+F _xmlTextReaderRead             i  p      hle_xmlTextReaderRead
+F _xmlTextReaderNodeType         i  p      hle_xmlTextReaderNodeType
+F _xmlTextReaderConstName        p  p      hle_xmlTextReaderConstName
+F _xmlTextReaderValue            p  p      hle_xmlTextReaderValue
+F _xmlTextReaderIsEmptyElement   i  p      hle_xmlTextReaderIsEmptyElement
+F _xmlStrEqual                   i  pp     hle_xmlStrEqual
+# xmlFreeFunc xmlFree: a variable holding a free() the game calls
+X _xmlFree                       xml_free_cell
+I xml_init

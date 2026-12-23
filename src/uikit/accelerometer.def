@@ -1,0 +1,8 @@
+# UIAccelerometer (uikit/accelerometer.c): a shared object that never reports.
+
+C UIAccelerometer  NSObject
+M UIAccelerometer +sharedAccelerometer   @ -   acc_m_shared
+M UIAccelerometer -delegate              @ -   acc_m_delegate
+M UIAccelerometer -setDelegate:          v @   acc_m_set_delegate
+M UIAccelerometer -updateInterval        d -   acc_m_interval
+M UIAccelerometer -setUpdateInterval:    v d   acc_m_set_interval

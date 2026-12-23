@@ -1,0 +1,32 @@
+# OpenAL.framework imports (audio/openal.c; syntax in
+# tools/gen_imports.py). ALCboolean is a char; ALuint names are unsigned.
+
+# ---- alc ----
+F _alcOpenDevice          p  p       hle_alcOpenDevice
+F _alcCloseDevice         c  p       hle_alcCloseDevice
+F _alcCreateContext       p  pp      hle_alcCreateContext
+F _alcDestroyContext      v  p       hle_alcDestroyContext
+F _alcMakeContextCurrent  c  p       hle_alcMakeContextCurrent
+F _alcSuspendContext      v  p       hle_alcSuspendContext
+F _alcProcessContext      v  p       hle_alcProcessContext
+F _alcGetCurrentContext   p  -       hle_alcGetCurrentContext
+F _alcGetError            i  p       hle_alcGetError
+
+# ---- al ----
+F _alGetError             i  -       hle_alGetError
+F _alGenBuffers           v  ip      hle_alGenBuffers
+F _alDeleteBuffers        v  ip      hle_alDeleteBuffers
+F _alBufferData           v  Iipii   hle_alBufferData
+F _alGetBufferi           v  Iip     hle_alGetBufferi
+F _alGenSources           v  ip      hle_alGenSources
+F _alDeleteSources        v  ip      hle_alDeleteSources
+F _alSourcei              v  Iii     hle_alSourcei
+F _alSourcef              v  Iif     hle_alSourcef
+F _alSource3f             v  Iifff   hle_alSource3f
+F _alGetSourcei           v  Iip     hle_alGetSourcei
+F _alGetSourcef           v  Iip     hle_alGetSourcef
+F _alSourcePlay           v  I       hle_alSourcePlay
+F _alSourceStop           v  I       hle_alSourceStop
+F _alSourcePause          v  I       hle_alSourcePause
+F _alSourceQueueBuffers   v  Iip     hle_alSourceQueueBuffers
+F _alSourceUnqueueBuffers v  Iip     hle_alSourceUnqueueBuffers

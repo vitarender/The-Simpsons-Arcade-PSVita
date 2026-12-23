@@ -1,0 +1,10 @@
+# UIGraphics context stack (uikit/graphics.c;
+# syntax in tools/gen_imports.py). UIGraphicsBeginImageContextWithOptions is
+# C API helper: uigraphics_begin_image_context in cg/cg.h.
+
+F _UIGraphicsPushContext                       v @    hle_UIGraphicsPushContext
+F _UIGraphicsPopContext                        v -    hle_UIGraphicsPopContext
+F _UIGraphicsGetCurrentContext                 @ -    hle_UIGraphicsGetCurrentContext
+F _UIGraphicsBeginImageContext                 v Z    hle_UIGraphicsBeginImageContext
+F _UIGraphicsGetImageFromCurrentImageContext   @ -    hle_UIGraphicsGetImageFromCurrentImageContext
+F _UIGraphicsEndImageContext                   v -    hle_UIGraphicsEndImageContext

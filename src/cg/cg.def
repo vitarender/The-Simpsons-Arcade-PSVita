@@ -1,0 +1,118 @@
+# CoreGraphics HLE (cg/cg.c; syntax in tools/gen_imports.py).
+# CoreGraphics imports: _CGAffineTransformIdentity is in
+# src/imports.def, the other 44 are here. CF objects are objects of the HLE
+# classes below (CFRelease / CGContextRelease are -release). The companions
+# additional helpers (CGBitmapContextCreateImage, CGContextRetain, image
+# pixels...) are the C API of cg/cg.h.
+
+C CGColorSpace   NSObject
+C CGImage        NSObject
+C CGContext      NSObject
+C CGDataProvider NSObject
+C CGColor        NSObject
+
+M CGContext     -dealloc        v -   cg_m_context_dealloc
+M CGContext     -description    @ -   cg_m_context_description
+M CGImage       -description    @ -   cg_m_image_description
+M CGColorSpace  -description    @ -   cg_m_space_description
+
+# ---- data ----
+D _CGRectZero    16   0 0 0 0
+
+# ---- CGAffineTransform ----
+F _CGAffineTransformMakeRotation   T f       hle_CGAffineTransformMakeRotation
+F _CGAffineTransformRotate         T Tf      hle_CGAffineTransformRotate
+F _CGAffineTransformScale          T Tff     hle_CGAffineTransformScale
+
+# ---- CGRect ----
+F _CGRectContainsPoint             c RP      hle_CGRectContainsPoint
+F _CGRectGetHeight                 f R       hle_CGRectGetHeight
+F _CGRectGetMinX                   f R       hle_CGRectGetMinX
+F _CGRectGetMinY                   f R       hle_CGRectGetMinY
+F _CGRectGetWidth                  f R       hle_CGRectGetWidth
+F _CGRectInset                     R Rff     hle_CGRectInset
+F _CGRectIntersection              R RR      hle_CGRectIntersection
+F _CGRectIntersectsRect            c RR      hle_CGRectIntersectsRect
+F _CGRectIsNull                    c R       hle_CGRectIsNull
+F _CGRectOffset                    R Rff     hle_CGRectOffset
+
+# ---- color spaces, images, bitmap contexts ----
+F _CGColorSpaceCreateDeviceGray    @ -       hle_CGColorSpaceCreateDeviceGray
+F _CGColorSpaceCreateDeviceRGB     @ -       hle_CGColorSpaceCreateDeviceRGB
+F _CGColorSpaceRelease             v @       hle_CGColorSpaceRelease
+F _CGImageGetHeight                L @       hle_CGImageGetHeight
+F _CGImageGetWidth                 L @       hle_CGImageGetWidth
+F _CGBitmapContextCreate           @ pLLLL@I hle_CGBitmapContextCreate
+F _CGContextRelease                v @       hle_CGContextRelease
+
+# ---- graphics state ----
+F _CGContextSaveGState             v @       hle_CGContextSaveGState
+F _CGContextRestoreGState          v @       hle_CGContextRestoreGState
+F _CGContextTranslateCTM           v @ff     hle_CGContextTranslateCTM
+F _CGContextScaleCTM               v @ff     hle_CGContextScaleCTM
+F _CGContextSetBlendMode           v @i      hle_CGContextSetBlendMode
+F _CGContextSetLineWidth           v @f      hle_CGContextSetLineWidth
+
+# ---- colors ----
+F _CGContextSetFillColor           v @p      hle_CGContextSetFillColor
+F _CGContextSetGrayFillColor       v @ff     hle_CGContextSetGrayFillColor
+F _CGContextSetRGBStrokeColor      v @ffff   hle_CGContextSetRGBStrokeColor
+F _CGContextSetStrokeColor         v @p      hle_CGContextSetStrokeColor
+F _CGContextSetStrokeColorSpace    v @@      hle_CGContextSetStrokeColorSpace
+
+# ---- paths and drawing ----
+F _CGContextBeginPath              v @       hle_CGContextBeginPath
+F _CGContextMoveToPoint            v @ff     hle_CGContextMoveToPoint
+F _CGContextAddLineToPoint         v @ff     hle_CGContextAddLineToPoint
+F _CGContextAddRect                v @R      hle_CGContextAddRect
+F _CGContextAddArcToPoint          v @fffff  hle_CGContextAddArcToPoint
+F _CGContextClosePath              v @       hle_CGContextClosePath
+F _CGContextFillPath               v @       hle_CGContextFillPath
+F _CGContextStrokePath             v @       hle_CGContextStrokePath
+F _CGContextStrokeLineSegments     v @pL     hle_CGContextStrokeLineSegments
+F _CGContextFillRect               v @R      hle_CGContextFillRect
+F _CGContextClearRect              v @R      hle_CGContextClearRect
+F _CGContextDrawImage              v @R@     hle_CGContextDrawImage
+
+# ---- Foundation geometry helpers ----
+F _NSStringFromCGRect              @ R       hle_NSStringFromCGRect
+
+# ---- PNG files through CGDataProvider ----
+M CGDataProvider -dealloc          v -       cg_m_provider_dealloc
+F _CGAffineTransformTranslate      T Tff     hle_CGAffineTransformTranslate
+F _CGDataProviderCreateWithURL     @ @       hle_CGDataProviderCreateWithURL
+F _CGDataProviderRelease           v @       hle_CGDataProviderRelease
+F _CGImageCreateWithPNGDataProvider  @ @pci  hle_CGImageCreateWithPNGDataProvider
+F _CGImageGetAlphaInfo             I @       hle_CGImageGetAlphaInfo
+F _CGImageGetColorSpace            @ @       hle_CGImageGetColorSpace
+F _CGImageRelease                  v @       hle_CGImageRelease
+
+# ---- Additional CoreGraphics functions ----
+F _CGRectGetMaxX                   f R       hle_CGRectGetMaxX
+F _CGRectGetMidX                   f R       hle_CGRectGetMidX
+F _CGRectGetMidY                   f R       hle_CGRectGetMidY
+F _CGRectIsEmpty                   c R       hle_CGRectIsEmpty
+F _CGRectIntegral                  R R       hle_CGRectIntegral
+F _CGAffineTransformMakeScale      T ff      hle_CGAffineTransformMakeScale
+F _CGDataProviderCreateWithCFData  @ @       hle_CGDataProviderCreateWithCFData
+F _CGImageCreate                   @ LLLLL@I@pci  hle_CGImageCreate
+F _CGContextAddArc                 v @fffffi hle_CGContextAddArc
+F _CGContextDrawPath               v @i      hle_CGContextDrawPath
+F _CGContextSetAllowsAntialiasing  v @c      hle_CGContextSetAllowsAntialiasing
+D _CGRectNull    16   f:inf f:inf 0 0
+D _CGSizeZero    8    0 0
+
+# ---- The Simpsons Arcade: midp::GraphicsIPhoneCG, ImageIPhone, Font (the
+# CGFont and text functions are in cg/cgfont.def) ----
+F _CGAffineTransformMakeTranslation   T ff       hle_CGAffineTransformMakeTranslation
+F _CGBitmapContextCreateImage         @ @        hle_CGBitmapContextCreateImage
+F _CGColorCreateGenericRGB            @ ffff     hle_CGColorCreateGenericRGB
+F _CGContextAddCurveToPoint           v @ffffff  hle_CGContextAddCurveToPoint
+F _CGContextClipToRect                v @R       hle_CGContextClipToRect
+F _CGContextRetain                    @ @        hle_CGContextRetain
+F _CGContextSetInterpolationQuality   v @i       hle_CGContextSetInterpolationQuality
+F _CGContextSetShadowWithColor        v @Zf@     hle_CGContextSetShadowWithColor
+F _CGContextStrokeRect                v @R       hle_CGContextStrokeRect
+F _CGDataProviderCreateSequential     @ pp       hle_CGDataProviderCreateSequential
+F _CGImageCreateWithImageInRect       @ @R       hle_CGImageCreateWithImageInRect
+F _CGImageRetain                      @ @        hle_CGImageRetain

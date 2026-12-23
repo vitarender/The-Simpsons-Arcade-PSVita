@@ -1,0 +1,30 @@
+# UITouch, UIEvent, UITouchesEvent and touch delivery (uikit/touch.c; syntax
+# in tools/gen_imports.py). The frame-loop hook uikit_input_frame (uikit.h) is
+# a plain C function of touch.c.
+
+C UITouch          NSObject
+C UIEvent          NSObject
+C UITouchesEvent   UIEvent
+
+# ---- UIEvent ----
+M UIEvent -allTouches                       @ -    ev_m_all_touches
+M UIEvent -touchesForView:                  @ @    ev_m_touches_for_view
+M UIEvent -touchesForWindow:                @ @    ev_m_touches_for_window
+M UIEvent -touchesForGestureRecognizer:     @ @    ev_m_touches_for_gesture
+M UIEvent -timestamp                        d -    ev_m_timestamp
+M UIEvent -type                             i -    ev_m_zero
+M UIEvent -subtype                          i -    ev_m_zero
+# HLE-private: -[UIWindow sendEvent:] (window) and -[UIApplication sendEvent:] (nil)
+# send it to redeliver the live touches
+M UIEvent -hleSendTouchesToWindow:          v @    ev_m_send_to_window
+
+# ---- UITouch ----
+M UITouch -locationInView:                  P @    touch_m_location
+M UITouch -previousLocationInView:          P @    touch_m_prev_location
+M UITouch -phase                            i -    touch_m_phase
+M UITouch -timestamp                        d -    touch_m_timestamp
+M UITouch -tapCount                         I -    touch_m_tap_count
+M UITouch -view                             @ -    touch_m_view
+M UITouch -window                           @ -    touch_m_window
+M UITouch -gestureRecognizers               @ -    touch_m_nil
+M UITouch -dealloc                          v -    touch_m_dealloc

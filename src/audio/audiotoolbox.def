@@ -1,0 +1,48 @@
+# AudioToolbox.framework (audio/audiotoolbox.c, audio/audiounit.c; syntax in
+# tools/gen_imports.py): RemoteIO AudioUnit, AudioSession, ExtAudioFile,
+# AudioUnit of its sound effect mixer and the AudioSession. The ExtAudioFile
+# and AudioFileStream definitions (unused lines are skipped by
+# generator (not imported by this game); AudioFile and AudioQueue are in
+# audioqueue.def. Every function returns an OSStatus but
+# AudioServicesPlaySystemSound and AudioComponentFindNext.
+# ExtAudioFileSeek's SInt64 is in r1:r2.
+
+# ---- AudioComponent / AudioUnit: the RemoteIO output unit (audiounit.c) ----
+F _AudioComponentFindNext         p  pp      hle_AudioComponentFindNext
+F _AudioComponentInstanceNew      i  pp      hle_AudioComponentInstanceNew
+F _AudioComponentInstanceDispose  i  p       hle_AudioComponentInstanceDispose
+F _AudioUnitInitialize            i  p       hle_AudioUnitInitialize
+F _AudioUnitUninitialize          i  p       hle_AudioUnitUninitialize
+F _AudioUnitSetProperty           i  pIIIpI  hle_AudioUnitSetProperty
+F _AudioUnitGetProperty           i  pIIIpp  hle_AudioUnitGetProperty
+F _AudioOutputUnitStart           i  p       hle_AudioOutputUnitStart
+F _AudioOutputUnitStop            i  p       hle_AudioOutputUnitStop
+
+# ---- ExtAudioFile ----
+F _ExtAudioFileOpenURL            i  @p     hle_ExtAudioFileOpenURL
+F _ExtAudioFileDispose            i  p      hle_ExtAudioFileDispose
+F _ExtAudioFileGetProperty        i  pIpp   hle_ExtAudioFileGetProperty
+F _ExtAudioFileSetProperty        i  pIIp   hle_ExtAudioFileSetProperty
+F _ExtAudioFileSeek               i  pq     hle_ExtAudioFileSeek
+F _ExtAudioFileRead               i  ppp    hle_ExtAudioFileRead
+
+# ---- AudioSession, system sounds ----
+F _AudioSessionInitialize         i  pppp   hle_AudioSessionInitialize
+F _AudioSessionGetProperty        i  Ipp    hle_AudioSessionGetProperty
+F _AudioSessionSetProperty        i  IIp    hle_AudioSessionSetProperty
+F _AudioSessionSetActive          i  I      hle_AudioSessionSetActive
+F _AudioServicesPlaySystemSound   v  I      hle_AudioServicesPlaySystemSound
+F _AudioServicesCreateSystemSoundID       i  @p     hle_AudioServicesCreateSystemSoundID
+F _AudioServicesDisposeSystemSoundID      i  I      hle_AudioServicesDisposeSystemSoundID
+F _AudioServicesAddSystemSoundCompletion  i  IppII  hle_AudioServicesAddSystemSoundCompletion
+F _AudioServicesRemoveSystemSoundCompletion  v  I   hle_AudioServicesRemoveSystemSoundCompletion
+F _AudioSessionAddPropertyListener        i  III    hle_AudioSessionAddPropertyListener
+
+# ---- AudioFileStream (stubs) ----
+# (AudioFile and AudioQueue: audioqueue.def)
+F _AudioFileStreamClose           i  -      hle_AudioFileStreamClose
+F _AudioFileStreamGetProperty     i  -      hle_AudioFileStreamGetProperty
+F _AudioFileStreamGetPropertyInfo i  -      hle_AudioFileStreamGetPropertyInfo
+F _AudioFileStreamOpen            i  -      hle_AudioFileStreamOpen
+F _AudioFileStreamParseBytes      i  -      hle_AudioFileStreamParseBytes
+F _AudioFileStreamSeek            i  -      hle_AudioFileStreamSeek

@@ -1,0 +1,16 @@
+# NSFileHandle (foundation/filehandle.c): CT_File's game data, saves and
+# their offsets.
+
+C NSFileHandle  NSObject
+M NSFileHandle +fileHandleForReadingAtPath:    @ @   fh_m_for_reading
+M NSFileHandle +fileHandleForWritingAtPath:    @ @   fh_m_for_writing
+M NSFileHandle +fileHandleForUpdatingAtPath:   @ @   fh_m_for_updating
+M NSFileHandle -readDataOfLength:              @ I   fh_m_read_length
+M NSFileHandle -readDataToEndOfFile            @ -   fh_m_read_to_end
+M NSFileHandle -writeData:                     v @   fh_m_write
+M NSFileHandle -seekToFileOffset:              v Q   fh_m_seek
+M NSFileHandle -seekToEndOfFile                Q -   fh_m_seek_end
+M NSFileHandle -offsetInFile                   Q -   fh_m_offset
+M NSFileHandle -truncateFileAtOffset:          v Q   fh_m_truncate
+M NSFileHandle -closeFile                      v -   fh_m_close
+M NSFileHandle -synchronizeFile                v -   fh_m_sync

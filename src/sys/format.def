@@ -1,0 +1,10 @@
+# The printf family of libSystem (sys/format.c; syntax in tools/gen_imports.py).
+# Varargs come as the rest of the iOS argument words ('.'); vsprintf's
+# va_list is a pointer to such words ('p').
+
+F _printf      i  p.     hle_printf
+F _puts        i  p      hle_puts
+F _sprintf     i  pp.    hle_sprintf
+F _snprintf    i  pLp.   hle_snprintf
+F _vsprintf    i  ppp    hle_vsprintf
+F _sscanf      i  pp.    hle_sscanf

@@ -1,0 +1,90 @@
+# Host implementations of guest imports (tools/gen_imports.py).
+# Every import not listed here still gets a stub: functions log themselves as
+# missing and return 0, data symbols get a zeroed 64-byte block.
+#
+#   F <name> <ret> <args> <host>     type letters: v i I c C s S p L q Q f d, '.' = variadic rest
+#   D <name> <bytes> [words]         words: integers or f:<float>
+#   X <name> <host-symbol>
+
+# ---- memory (operator new never returns NULL: ios_new aborts with a log line) ----
+F __Znwm                 p  L     ios_new
+F __Znam                 p  L     ios_new
+F __ZdlPv                v  p     ios_free
+F __ZdaPv                v  p     ios_free
+F _malloc                p  L     ios_malloc
+F _calloc                p  LL    calloc
+F _realloc               p  pL    realloc
+F _free                  v  p     ios_free
+
+# ---- strings and memory blocks (same semantics as newlib) ----
+F _memcpy                p  ppL   memmove nolock      # Apple's memcpy is overlap-safe
+F _memmove               p  ppL   memmove nolock
+F _memset                p  piL   memset nolock
+F _memcmp                i  ppL   memcmp nolock
+F _strlen                L  p     strlen nolock
+F _strcmp                i  pp    strcmp nolock
+F _strncmp               i  ppL   strncmp nolock
+F _strcpy                p  pp    strcpy nolock
+F _strncpy               p  ppL   strncpy nolock
+F _strchr                p  pi    strchr nolock
+F _strncasecmp           i  ppL   strncasecmp
+F _atoi                  i  p     atoi
+F _atof                  d  p     atof
+F ___tolower             i  i     ios_tolower
+F ___toupper             i  i     ios_toupper nolock
+
+# ---- math (softfp on both sides) ----
+F _sinf                  f  f     sinf nolock
+F _floor                 d  d     floor nolock
+F _floorf                f  f     floorf nolock
+F _ceil                  d  d     ceil nolock
+F _ceilf                 f  f     ceilf nolock
+F _powf                  f  ff    powf nolock
+F _rand                  i  -     rand
+F _srand                 v  I     srand
+F _random                i  -     ios_random
+F _srandom               v  I     ios_srandom
+
+# ---- process ----
+F _abort                 v  -     ios_abort
+F _exit                  v  i     ios_exit
+F _time                  i  p     ios_time
+
+# ---- C++ runtime (the rest is in sys/libstdcxx.def) ----
+F ___cxa_atexit          i  ppp   ios_cxa_atexit
+F ___cxa_guard_acquire   i  p     ios_guard_acquire
+F ___cxa_guard_release   v  p     ios_guard_release
+F ___cxa_guard_abort     v  p     ios_guard_abort
+F ___cxa_pure_virtual    v  -     ios_pure_virtual
+F ___stack_chk_fail      v  -     ios_stack_chk_fail
+
+# ---- compiler-rt (sys/libsystem.c): 64-bit values take two words, unaligned ----
+F ___divsi3        i  ii   ios_divsi3 nolock
+F ___modsi3        i  ii   ios_modsi3 nolock
+F ___udivsi3       I  II   ios_udivsi3 nolock
+F ___umodsi3       I  II   ios_umodsi3 nolock
+F ___divdi3        q  qq   ios_divdi3 nolock
+F ___udivdi3       Q  QQ   ios_udivdi3 nolock
+F ___umoddi3       Q  QQ   ios_umoddi3 nolock
+F ___fixdfdi       q  d    ios_fixdfdi nolock
+F ___floatdidf     d  q    ios_floatdidf nolock
+F ___floatundidf   d  Q    ios_floatundidf nolock
+F ___floatundisf   f  Q    ios_floatundisf nolock
+F ___sincos_stret  v  pd   ios_sincos_stret nolock
+F _log10           d  d    log10 nolock
+
+# ---- libSystem misc (sys/libsystem.c) ----
+F ___maskrune               I  iI    ios_maskrune
+F _memset_pattern16         v  ppL   ios_memset_pattern16 nolock
+F _strcspn                  L  pp    strcspn
+F _strnstr                  p  ppL   ios_strnstr
+F ___assert_rtn             v  ppip  ios_assert_rtn
+F _if_nametoindex           i  -     ios_zero
+# pthreads: sys/threads.def
+F _dispatch_once            v  pp    ios_dispatch_once
+F _CFAbsoluteTimeGetCurrent d  -     ios_cfabsolute_time
+
+# ---- data ----
+D ___stack_chk_guard           4   0x5ad8f2c1
+D _CGAffineTransformIdentity   24  f:1 f:0 f:0 f:1 f:0 f:0
+X __DefaultRuneLocale          ios_rune_locale

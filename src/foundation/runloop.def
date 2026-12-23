@@ -1,0 +1,28 @@
+# NSRunLoop and CFRunLoop (foundation/runloop.c)
+
+C NSRunLoop NSObject
+M NSRunLoop +currentRunLoop                  @ -    rl_m_main
+M NSRunLoop +mainRunLoop                     @ -    rl_m_main
+M NSRunLoop -currentMode                     @ -    rl_m_current_mode
+M NSRunLoop -addTimer:forMode:               v @@   rl_m_add_timer
+M NSRunLoop -limitDateForMode:               @ @    rl_m_limit_date
+M NSRunLoop -run                             v -    rl_m_run
+M NSRunLoop -runUntilDate:                   v @    rl_m_nop1
+M NSRunLoop -runMode:beforeDate:             c @@   rl_m_run_mode
+M NSRunLoop -acceptInputForMode:beforeDate:  v @@   rl_m_nop2
+M NSRunLoop -addPort:forMode:                v @@   rl_m_nop2
+M NSRunLoop -removePort:forMode:             v @@   rl_m_nop2
+M NSRunLoop -description                     @ -    rl_m_description
+
+X _NSDefaultRunLoopMode     hle_NSDefaultRunLoopMode
+X _kCFRunLoopDefaultMode    hle_kCFRunLoopDefaultMode
+X _kCFRunLoopCommonModes    hle_kCFRunLoopCommonModes
+
+F _CFRunLoopGetCurrent      @ -     hle_CFRunLoopGetCurrent
+F _CFRunLoopRun             v -     hle_CFRunLoopRun
+F _CFRunLoopRunInMode       i @dc   hle_CFRunLoopRunInMode
+F _CFRunLoopStop            v @     hle_CFRunLoopStop
+F _CFRunLoopAddSource       v @@@   hle_CFRunLoopAddSource
+F _CFRunLoopSourceCreate    @ pip   hle_CFRunLoopSourceCreate
+
+I runloop_init

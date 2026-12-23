@@ -1,0 +1,124 @@
+# UIKit core: UIResponder, UIApplication, UIApplicationMain, MainWindow.nib
+# (uikit/application.c, uikit/nib.c; syntax in tools/gen_imports.py)
+
+C UIResponder      NSObject
+C UIApplication    UIResponder
+C UINibDecoder     NSObject
+
+# ---- UIResponder: the end of every responder chain ----
+M UIResponder -nextResponder                  @ -     resp_m_nil
+M UIResponder -isFirstResponder               c -     resp_m_no
+M UIResponder -canBecomeFirstResponder        c -     resp_m_no
+M UIResponder -becomeFirstResponder           c -     resp_m_no
+M UIResponder -canResignFirstResponder        c -     resp_m_yes
+M UIResponder -resignFirstResponder           c -     resp_m_yes
+M UIResponder -touchesBegan:withEvent:        v @@    resp_m_touches
+M UIResponder -touchesMoved:withEvent:        v @@    resp_m_touches
+M UIResponder -touchesEnded:withEvent:        v @@    resp_m_touches
+M UIResponder -touchesCancelled:withEvent:    v @@    resp_m_touches
+M UIResponder -motionBegan:withEvent:         v i@    resp_m_motion
+M UIResponder -motionEnded:withEvent:         v i@    resp_m_motion
+M UIResponder -motionCancelled:withEvent:     v i@    resp_m_motion
+M UIResponder -remoteControlReceivedWithEvent:  v @   resp_m_remote
+M UIResponder -canPerformAction:withSender:   c :@    resp_m_can_perform
+M UIResponder -inputView                      @ -     resp_m_nil
+M UIResponder -inputAccessoryView             @ -     resp_m_nil
+M UIResponder -undoManager                    @ -     resp_m_nil
+
+# ---- UIApplication ----
+M UIApplication +sharedApplication                        @ -     app_m_shared
+M UIApplication -init                                     @ -     app_m_init
+M UIApplication -delegate                                 @ -     app_m_delegate
+M UIApplication -setDelegate:                             v @     app_m_set_delegate
+M UIApplication -keyWindow                                @ -     app_m_key_window
+M UIApplication -windows                                  @ -     app_m_windows
+M UIApplication -nextResponder                            @ -     app_m_next_responder
+M UIApplication -applicationState                         i -     app_m_state
+M UIApplication -supportedInterfaceOrientationsForWindow: I @     app_m_orientations_for
+M UIApplication -isStatusBarHidden                        c -     app_m_status_hidden
+M UIApplication -setStatusBarHidden:                      v c     app_m_set_status_hidden
+M UIApplication -setStatusBarHidden:animated:             v cc    app_m_set_status_hidden_anim
+M UIApplication -setStatusBarHidden:withAnimation:        v ci    app_m_set_status_hidden_with
+M UIApplication -statusBarFrame                           R -     app_m_status_frame
+M UIApplication -statusBarOrientation                     i -     app_m_status_orientation
+M UIApplication -setStatusBarOrientation:                 v i     app_m_set_status_orientation
+M UIApplication -setStatusBarOrientation:animated:        v ic    app_m_set_status_orientation_anim
+M UIApplication -statusBarOrientationAnimationDuration    d -     app_m_status_anim_duration
+M UIApplication -statusBarStyle                           i -     app_m_status_style
+M UIApplication -setStatusBarStyle:                       v i     app_m_set_status_style
+M UIApplication -setStatusBarStyle:animated:              v ic    app_m_set_status_style_anim
+M UIApplication -isIdleTimerDisabled                      c -     app_m_idle_disabled
+M UIApplication -setIdleTimerDisabled:                    v c     app_m_set_idle_disabled
+M UIApplication -isNetworkActivityIndicatorVisible        c -     app_m_net_visible
+M UIApplication -setNetworkActivityIndicatorVisible:      v c     app_m_set_net_visible
+M UIApplication -registerForRemoteNotificationTypes:      v I     app_m_register_remote
+M UIApplication -unregisterForRemoteNotifications         v -     app_m_nop
+M UIApplication -enabledRemoteNotificationTypes           I -     app_m_zero
+M UIApplication -applicationIconBadgeNumber               i -     app_m_badge
+M UIApplication -setApplicationIconBadgeNumber:           v i     app_m_set_badge
+M UIApplication -scheduleLocalNotification:               v @     app_m_local_note
+M UIApplication -presentLocalNotificationNow:             v @     app_m_local_note
+M UIApplication -cancelLocalNotification:                 v @     app_m_nop_obj
+M UIApplication -cancelAllLocalNotifications              v -     app_m_nop
+M UIApplication -scheduledLocalNotifications              @ -     app_m_nil
+M UIApplication -canOpenURL:                              c @     app_m_can_open
+M UIApplication -openURL:                                 c @     app_m_open
+M UIApplication -beginBackgroundTaskWithExpirationHandler:      I @    app_m_begin_bg
+M UIApplication -beginBackgroundTaskWithName:expirationHandler: I @@   app_m_begin_bg_name
+M UIApplication -endBackgroundTask:                       v I     app_m_end_bg
+M UIApplication -backgroundTimeRemaining                  d -     app_m_bg_remaining
+M UIApplication -setKeepAliveTimeout:handler:             c d@    app_m_keep_alive
+M UIApplication -setMinimumBackgroundFetchInterval:       v d     app_m_fetch_interval
+M UIApplication -beginReceivingRemoteControlEvents        v -     app_m_nop
+M UIApplication -endReceivingRemoteControlEvents          v -     app_m_nop
+M UIApplication -beginIgnoringInteractionEvents           v -     app_m_begin_ignoring
+M UIApplication -endIgnoringInteractionEvents             v -     app_m_end_ignoring
+M UIApplication -isIgnoringInteractionEvents              c -     app_m_is_ignoring
+M UIApplication -sendEvent:                               v @     app_m_send_event
+M UIApplication -sendAction:to:from:forEvent:             c :@@@  app_m_send_action
+M UIApplication -isProtectedDataAvailable                 c -     resp_m_yes
+M UIApplication -userInterfaceLayoutDirection             i -     app_m_layout_direction
+M UIApplication -preferredContentSizeCategory             @ -     app_m_content_size
+
+# ---- UINibDecoder ----
+M UINibDecoder -allowsKeyedCoding                 c -     nib_m_yes
+M UINibDecoder -requiresSecureCoding              c -     nib_m_no
+M UINibDecoder -systemVersion                     I -     nib_m_system_version
+M UINibDecoder -containsValueForKey:              c @     nib_m_contains
+M UINibDecoder -decodeObjectForKey:               @ @     nib_m_object
+M UINibDecoder -decodeObjectOfClass:forKey:       @ K@    nib_m_object_of_class
+M UINibDecoder -decodeObject                      @ -     nib_m_decode_object
+M UINibDecoder -decodeBoolForKey:                 c @     nib_m_bool
+M UINibDecoder -decodeIntForKey:                  i @     nib_m_int
+M UINibDecoder -decodeIntegerForKey:              i @     nib_m_int
+M UINibDecoder -decodeInt32ForKey:                i @     nib_m_int
+M UINibDecoder -decodeInt64ForKey:                q @     nib_m_int64
+M UINibDecoder -decodeFloatForKey:                f @     nib_m_float
+M UINibDecoder -decodeDoubleForKey:               d @     nib_m_double
+M UINibDecoder -decodeCGRectForKey:               R @     nib_m_rect
+M UINibDecoder -decodeCGPointForKey:              P @     nib_m_point
+M UINibDecoder -decodeCGSizeForKey:               Z @     nib_m_size
+M UINibDecoder -decodeCGAffineTransformForKey:    T @     nib_m_affine
+M UINibDecoder -decodeUIEdgeInsetsForKey:         E @     nib_m_insets
+M UINibDecoder -decodeBytesForKey:returnedLength: p @p    nib_m_bytes
+M NSObject -awakeFromNib                          v -     nib_m_awake
+
+# ---- functions and constants ----
+F _UIApplicationMain   i ip@@   hle_UIApplicationMain
+X _UIApplicationDidBecomeActiveNotification    hle_UIApplicationDidBecomeActiveNotification
+X _UIDeviceOrientationDidChangeNotification    hle_UIDeviceOrientationDidChangeNotification
+X _UIImagePickerControllerEditedImage          hle_UIImagePickerControllerEditedImage
+X _UIImagePickerControllerMediaType            hle_UIImagePickerControllerMediaType
+X _UIImagePickerControllerOriginalImage        hle_UIImagePickerControllerOriginalImage
+X _UIKeyboardAnimationCurveUserInfoKey         hle_UIKeyboardAnimationCurveUserInfoKey
+X _UIKeyboardAnimationDurationUserInfoKey      hle_UIKeyboardAnimationDurationUserInfoKey
+X _UIKeyboardBoundsUserInfoKey                 hle_UIKeyboardBoundsUserInfoKey
+X _UIKeyboardDidHideNotification               hle_UIKeyboardDidHideNotification
+X _UIKeyboardDidShowNotification               hle_UIKeyboardDidShowNotification
+X _UIKeyboardFrameEndUserInfoKey               hle_UIKeyboardFrameEndUserInfoKey
+X _UIKeyboardWillHideNotification              hle_UIKeyboardWillHideNotification
+X _UIKeyboardWillShowNotification              hle_UIKeyboardWillShowNotification
+D _UIBackgroundTaskInvalid   4    0
+D _UIEdgeInsetsZero          16   0 0 0 0
+
+I application_init

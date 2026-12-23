@@ -1,0 +1,48 @@
+# Additional Darwin libc imports (sys/libc_dr.c; syntax
+# in tools/gen_imports.py).
+
+# ---- libgcc VFP helpers ----
+F ___addsf3vfp           f  ff     ios_addsf3vfp      nolock
+F ___subsf3vfp           f  ff     ios_subsf3vfp      nolock
+F ___mulsf3vfp           f  ff     ios_mulsf3vfp      nolock
+F ___divsf3vfp           f  ff     ios_divsf3vfp      nolock
+F ___divdf3vfp           d  dd     ios_divdf3vfp      nolock
+F ___eqsf2vfp            i  ff     ios_eqsf2vfp       nolock
+F ___extendsfdf2vfp      d  f      ios_extendsfdf2vfp nolock
+F ___truncdfsf2vfp       f  d      ios_truncdfsf2vfp  nolock
+
+# ---- libc ----
+F _sqrtf                 f  f      ios_sqrtf          nolock
+F _strncat               p  ppL    ios_strncat        nolock
+F _strtol                i  ppi    ios_strtol         nolock
+F _pthread_getschedparam i  Ipp    ios_pthread_getschedparam
+F _pthread_setschedparam i  Iip    ios_pthread_setschedparam
+
+# ---- sqlite3 stubs ----
+F _sqlite3_open          i  pp     ios_sqlite3_open
+F _sqlite3_close         i  -      ios_sqlite3_zero
+F _sqlite3_exec          i  -      ios_sqlite3_error
+F _sqlite3_prepare_v2    i  -      ios_sqlite3_error
+F _sqlite3_step          i  -      ios_sqlite3_error
+F _sqlite3_reset         i  -      ios_sqlite3_zero
+F _sqlite3_finalize      i  -      ios_sqlite3_zero
+F _sqlite3_bind_int      i  -      ios_sqlite3_error
+F _sqlite3_bind_text     i  -      ios_sqlite3_error
+F _sqlite3_column_int    i  -      ios_sqlite3_zero
+F _sqlite3_column_double d  -      ios_sqlite3_zero
+F _sqlite3_column_text   p  -      ios_sqlite3_zero
+F _sqlite3_errmsg        p  -      ios_sqlite3_errmsg
+
+# ---- CommonCrypto, C++ ----
+F _CCCrypt               i  -      ios_CCCrypt
+F ___cxa_bad_typeid      v  -      ios_cxa_bad_typeid
+
+# ---- CoreFoundation, CoreGraphics, QuartzCore, UIKit ----
+F _CFArrayRemoveAllValues    v  @      ios_CFArrayRemoveAllValues
+F _CGContextSetRGBFillColor  v  @ffff  ios_CGContextSetRGBFillColor
+F _CGRectGetMaxY             f  R      ios_CGRectGetMaxY
+F _CACurrentMediaTime        d  -      ios_CACurrentMediaTime
+F _UIRectFill                v  R      ios_UIRectFill
+X _NSHTTPCookieValue         hle_NSHTTPCookieValue
+
+I libc_dr_init

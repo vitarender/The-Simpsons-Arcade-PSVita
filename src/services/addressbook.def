@@ -1,0 +1,90 @@
+# AddressBook.framework, all 73 imports (services/addressbook.c, port of the
+# services/addressbook.c; syntax in tools/gen_imports.py):
+# access denied, every call fails.
+
+# ---- address books ----
+F _ABAddressBookCreate                            @ -      hle_ABAddressBookCreate
+F _ABAddressBookCreateWithOptions                 @ @p     hle_ABAddressBookCreateWithOptions
+F _ABAddressBookRequestAccessWithCompletion       v @@     hle_ABAddressBookRequestAccessWithCompletion
+F _ABAddressBookAddRecord                         c @@p    hle_ABAddressBookAddRecord
+F _ABAddressBookRemoveRecord                      c @@p    hle_ABAddressBookRemoveRecord
+F _ABAddressBookSave                              c @p     hle_ABAddressBookSave
+F _ABAddressBookRevert                            v @      hle_ABAddressBookRevert
+F _ABAddressBookCopyArrayOfAllGroups              @ @      hle_ABAddressBookCopyArrayOfAllGroups
+F _ABAddressBookCopyArrayOfAllPeople              @ @      hle_ABAddressBookCopyArrayOfAllPeople
+F _ABAddressBookGetGroupWithRecordID              @ @i     hle_ABAddressBookGetGroupWithRecordID
+F _ABAddressBookGetPersonCount                    i @      hle_ABAddressBookGetPersonCount
+F _ABAddressBookGetPersonWithRecordID             @ @i     hle_ABAddressBookGetPersonWithRecordID
+F _ABAddressBookRegisterExternalChangeCallback    v @pp    hle_ABAddressBookRegisterExternalChangeCallback
+F _ABAddressBookUnregisterExternalChangeCallback  v @pp    hle_ABAddressBookUnregisterExternalChangeCallback
+
+# ---- groups ----
+F _ABGroupCreate                                  @ -      hle_ABGroupCreate
+F _ABGroupAddMember                               c @@p    hle_ABGroupAddMember
+F _ABGroupRemoveMember                            c @@p    hle_ABGroupRemoveMember
+F _ABGroupCopyArrayOfAllMembers                   @ @      hle_ABGroupCopyArrayOfAllMembers
+F _ABGroupCopyArrayOfAllMembersWithSortOrdering   @ @I     hle_ABGroupCopyArrayOfAllMembersWithSortOrdering
+
+# ---- multi-values ----
+F _ABMultiValueCreateMutable                      @ I      hle_ABMultiValueCreateMutable
+F _ABMultiValueAddValueAndLabel                   c @@@p   hle_ABMultiValueAddValueAndLabel
+F _ABMultiValueCopyArrayOfAllValues               @ @      hle_ABMultiValueCopyArrayOfAllValues
+F _ABMultiValueCopyLabelAtIndex                   @ @i     hle_ABMultiValueCopyLabelAtIndex
+F _ABMultiValueCopyValueAtIndex                   @ @i     hle_ABMultiValueCopyValueAtIndex
+F _ABMultiValueGetCount                           i @      hle_ABMultiValueGetCount
+
+# ---- people and records ----
+F _ABPersonCreate                                 @ -      hle_ABPersonCreate
+F _ABPersonCopyImageData                          @ @      hle_ABPersonCopyImageData
+F _ABPersonCopyLocalizedPropertyName              @ i      hle_ABPersonCopyLocalizedPropertyName
+F _ABPersonGetCompositeNameFormat                 I -      hle_ABPersonGetCompositeNameFormat
+F _ABPersonGetTypeOfProperty                      I i      hle_ABPersonGetTypeOfProperty
+F _ABPersonHasImageData                           c @      hle_ABPersonHasImageData
+F _ABPersonRemoveImageData                        c @p     hle_ABPersonRemoveImageData
+F _ABPersonSetImageData                           c @@p    hle_ABPersonSetImageData
+F _ABRecordCopyCompositeName                      @ @      hle_ABRecordCopyCompositeName
+F _ABRecordCopyValue                              @ @i     hle_ABRecordCopyValue
+F _ABRecordGetRecordID                            i @      hle_ABRecordGetRecordID
+F _ABRecordGetRecordType                          I @      hle_ABRecordGetRecordType
+F _ABRecordSetValue                               c @i@p   hle_ABRecordSetValue
+
+# ---- ABPropertyID constants (const int32_t): iOS's values ----
+D _kABPersonFirstNameProperty            4  0
+D _kABPersonLastNameProperty             4  1
+D _kABPersonPhoneProperty                4  3
+D _kABPersonEmailProperty                4  4
+D _kABPersonAddressProperty              4  5
+D _kABPersonMiddleNameProperty           4  6
+D _kABPersonFirstNamePhoneticProperty    4  7
+D _kABPersonLastNamePhoneticProperty     4  8
+D _kABPersonMiddleNamePhoneticProperty   4  9
+D _kABPersonOrganizationProperty         4  10
+D _kABPersonDepartmentProperty           4  11
+D _kABPersonDateProperty                 4  12
+D _kABPersonInstantMessageProperty       4  13
+D _kABPersonNoteProperty                 4  14
+D _kABPersonKindProperty                 4  16
+D _kABPersonBirthdayProperty             4  17
+D _kABPersonJobTitleProperty             4  18
+D _kABPersonNicknameProperty             4  19
+D _kABPersonPrefixProperty               4  20
+D _kABPersonSuffixProperty               4  21
+D _kABPersonURLProperty                  4  22
+D _kABPersonRelatedNamesProperty         4  23
+D _kABPersonCreationDateProperty         4  27
+D _kABPersonModificationDateProperty     4  28
+D _kABGroupNameProperty                  4  1
+
+# ---- dictionary keys and labels: NSString cells made by addressbook_init ----
+X _kABPersonAddressStreetKey             hle_kABPersonAddressStreetKey
+X _kABPersonAddressCityKey               hle_kABPersonAddressCityKey
+X _kABPersonAddressStateKey              hle_kABPersonAddressStateKey
+X _kABPersonAddressZIPKey                hle_kABPersonAddressZIPKey
+X _kABPersonAddressCountryKey            hle_kABPersonAddressCountryKey
+X _kABPersonAddressCountryCodeKey        hle_kABPersonAddressCountryCodeKey
+X _kABPersonInstantMessageServiceKey     hle_kABPersonInstantMessageServiceKey
+X _kABPersonInstantMessageUsernameKey    hle_kABPersonInstantMessageUsernameKey
+X _kABPersonPhoneMobileLabel             hle_kABPersonPhoneMobileLabel
+X _kABPersonPhoneIPhoneLabel             hle_kABPersonPhoneIPhoneLabel
+
+I addressbook_init

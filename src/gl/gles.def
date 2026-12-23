@@ -1,0 +1,116 @@
+# OpenGL ES 1.1 (gl/gles.c, matrix palette blending in gl/skin.c):
+# OpenGLES.framework exports including OES_framebuffer_object and
+# OES_matrix_palette. Syntax in tools/gen_imports.py.
+# GLenum/GLuint/GLbitfield: I, GLint/GLsizei/GLintptr/GLsizeiptr: i,
+# GLboolean: C, GLfloat: f, pointers: p.
+
+# ---- capabilities, client arrays ----
+F _glEnable                       v I        hle_glEnable
+F _glDisable                      v I        hle_glDisable
+F _glEnableClientState            v I        hle_glEnableClientState
+F _glDisableClientState           v I        hle_glDisableClientState
+F _glClientActiveTexture          v I        hle_glClientActiveTexture
+F _glVertexPointer                v iIip     hle_glVertexPointer
+F _glNormalPointer                v Iip      hle_glNormalPointer
+F _glColorPointer                 v iIip     hle_glColorPointer
+F _glTexCoordPointer              v iIip     hle_glTexCoordPointer
+F _glWeightPointerOES             v iIip     hle_glWeightPointerOES
+F _glMatrixIndexPointerOES        v iIip     hle_glMatrixIndexPointerOES
+
+# ---- buffer objects (a CPU copy kept for skinning) ----
+F _glGenBuffers                   v ip       hle_glGenBuffers
+F _glBindBuffer                   v II       hle_glBindBuffer
+F _glBufferData                   v IipI     hle_glBufferData
+F _glBufferSubData                v Iiip     hle_glBufferSubData
+F _glDeleteBuffers                v ip       hle_glDeleteBuffers
+
+# ---- drawing ----
+F _glDrawArrays                   v Iii      hle_glDrawArrays
+F _glDrawElements                 v IiIp     hle_glDrawElements
+F _glFlush                        v -        hle_glFlush
+
+# ---- matrices (computed on CPU, uploaded as shader uniforms) ----
+F _glMatrixMode                   v I        hle_glMatrixMode
+F _glLoadIdentity                 v -        hle_glLoadIdentity
+F _glLoadMatrixf                  v p        hle_glLoadMatrixf
+F _glMultMatrixf                  v p        hle_glMultMatrixf
+F _glRotatef                      v ffff     hle_glRotatef
+F _glScalef                       v fff      hle_glScalef
+F _glTranslatef                   v fff      hle_glTranslatef
+F _glPushMatrix                   v -        hle_glPushMatrix
+F _glPopMatrix                    v -        hle_glPopMatrix
+F _glCurrentPaletteMatrixOES      v I        hle_glCurrentPaletteMatrixOES
+F _glLoadPaletteFromModelViewMatrixOES  v -  hle_glLoadPaletteFromModelViewMatrixOES
+
+# ---- per-fragment and raster state ----
+F _glBlendFunc                    v II       hle_glBlendFunc
+F _glAlphaFunc                    v If       hle_glAlphaFunc
+F _glDepthFunc                    v I        hle_glDepthFunc
+F _glDepthMask                    v C        hle_glDepthMask
+F _glColorMask                    v CCCC     hle_glColorMask
+F _glCullFace                     v I        hle_glCullFace
+F _glFrontFace                    v I        hle_glFrontFace
+F _glShadeModel                   v I        hle_glShadeModel
+F _glPolygonOffset                v ff       hle_glPolygonOffset
+F _glScissor                      v iiii     hle_glScissor
+F _glColor4f                      v ffff     hle_glColor4f
+F _glHint                         v II       hle_glHint
+F _glPixelStorei                  v Ii       hle_glPixelStorei
+
+# ---- lighting, materials, fog, texture environment ----
+F _glLightf                       v IIf      hle_glLightf
+F _glLightfv                      v IIp      hle_glLightfv
+F _glLightModelf                  v If       hle_glLightModelf
+F _glLightModelfv                 v Ip       hle_glLightModelfv
+F _glMaterialf                    v IIf      hle_glMaterialf
+F _glMaterialfv                   v IIp      hle_glMaterialfv
+F _glFogf                         v If       hle_glFogf
+F _glFogfv                        v Ip       hle_glFogfv
+F _glTexEnvf                      v IIf      hle_glTexEnvf
+F _glTexEnvfv                     v IIp      hle_glTexEnvfv
+
+# ---- clear, viewport, queries ----
+F _glClear                        v I        hle_glClear
+F _glClearColor                   v ffff     hle_glClearColor
+F _glViewport                     v iiii     hle_glViewport
+F _glGetIntegerv                  v Ip       hle_glGetIntegerv
+F _glGetError                     I -        hle_glGetError
+
+# ---- textures ----
+F _glGenTextures                  v ip       hle_glGenTextures
+F _glDeleteTextures               v ip       hle_glDeleteTextures
+F _glBindTexture                  v II       hle_glBindTexture
+F _glActiveTexture                v I        hle_glActiveTexture
+F _glTexParameteri                v IIi      hle_glTexParameteri
+F _glTexParameterf                v IIf      hle_glTexParameterf
+F _glTexImage2D                   v IiiiiiIIp  hle_glTexImage2D
+F _glTexSubImage2D                v IiiiiiIIp  hle_glTexSubImage2D
+F _glCompressedTexImage2D         v IiIiiiip   hle_glCompressedTexImage2D
+
+# ---- framebuffers and renderbuffers (OES_framebuffer_object) ----
+F _glGenFramebuffersOES           v ip       hle_glGenFramebuffers
+F _glGenRenderbuffersOES          v ip       hle_glGenRenderbuffers
+F _glDeleteFramebuffersOES        v ip       hle_glDeleteFramebuffers
+F _glDeleteRenderbuffersOES       v ip       hle_glDeleteRenderbuffers
+F _glBindFramebufferOES           v II       hle_glBindFramebuffer
+F _glBindRenderbufferOES          v II       hle_glBindRenderbuffer
+F _glRenderbufferStorageOES       v IIii     hle_glRenderbufferStorage
+F _glFramebufferRenderbufferOES   v IIII     hle_glFramebufferRenderbuffer
+F _glFramebufferTexture2DOES      v IIIIi    hle_glFramebufferTexture2D
+F _glCheckFramebufferStatusOES    I I        hle_glCheckFramebufferStatus
+F _glGetRenderbufferParameterivOES  v IIp    hle_glGetRenderbufferParameteriv
+
+# GL initial state (synced to VitaRender from -[EAGLContext initWithAPI:])
+I gles_init
+
+# Additional OpenGL ES 1.1 entry points
+F _glClearDepthf                  v f        hle_glClearDepthf
+F _glOrthof                       v ffffff   hle_glOrthof
+F _glTexEnvi                      v IIi      hle_glTexEnvi
+F _glGetBooleanv                  v Ip       hle_glGetBooleanv
+F _glGetFloatv                    v Ip       hle_glGetFloatv
+F _glIsEnabled                    C I        hle_glIsEnabled
+F _glGetString                    p I        hle_glGetString
+F _glTexParameterx                v IIi      hle_glTexParameterx
+F _glColor4ub                     v CCCC     hle_glColor4ub
+F _glBlendEquationOES             v I        hle_glBlendEquationOES

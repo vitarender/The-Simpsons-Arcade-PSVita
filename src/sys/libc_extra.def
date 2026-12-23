@@ -1,0 +1,75 @@
+# libSystem part 2 (sys/libc_extra.c): errno, mach time, POSIX files on the
+# VFS, the network turned off, string/math binds, qsort, vsnprintf.
+
+F ___error                p  -       ios_errno_ptr_import
+F _mach_absolute_time     Q  -       ios_mach_absolute_time nolock
+F _mach_timebase_info     i  p       ios_mach_timebase_info nolock
+F _gettimeofday           i  pp      ios_gettimeofday nolock
+F _gmtime_r               p  pp      ios_gmtime_r
+F _localtime_r            p  pp      ios_localtime_r
+
+F _open                   i  pi.     ios_open
+F _read                   i  ipL     ios_read
+F _write                  i  ipL     ios_write
+F _close                  i  i       ios_close
+F _fstat                  i  ip      ios_fstat
+
+F _socket                 i  iii     ios_socket
+F _connect                i  ipI     ios_connect
+F _bind                   i  ipI     ios_bind
+F _getsockname            i  ipp     ios_getsockname
+F _getsockopt             i  iiipp   ios_getsockopt
+F _setsockopt             i  iiipI   ios_setsockopt
+F _recv                   i  ipLi    ios_recv
+F _recvmsg                i  ipi     ios_recvmsg
+F _sendmsg                i  ipi     ios_sendmsg
+F _shutdown               i  ii      ios_shutdown
+F _ioctl                  i  iI.     ios_ioctl
+F _select                 i  ipppp   ios_select
+F _getaddrinfo            i  pppp    ios_getaddrinfo
+F _freeaddrinfo           v  p       ios_freeaddrinfo
+F _inet_aton              i  pp      ios_inet_aton
+F _inet_pton              i  ipp     ios_inet_pton
+F _inet_ntop              p  ippI    ios_inet_ntop
+F _gethostname            i  pL      ios_gethostname
+
+F ___memcpy_chk           p  ppLL    ios_memcpy_chk nolock
+F ___memset_chk           p  piLL    ios_memset_chk nolock
+F ___strcat_chk           p  ppL     ios_strcat_chk nolock
+F _bzero                  v  pL      ios_bzero nolock
+F _memchr                 p  piL     ios_memchr nolock
+F _strstr                 p  pp      ios_strstr nolock
+F _strtoul                I  ppi     ios_strtoul
+F _strcasecmp             i  pp      ios_strcasecmp
+F _fmod                   d  dd      ios_fmod nolock
+F _sin                    d  d       ios_sin nolock
+F _getenv                 p  p       ios_getenv
+F _getpid                 i  -       ios_getpid
+F _getuid                 I  -       ios_getuid
+F _sigaction              i  ipp     ios_sigaction
+F _tcgetattr              i  ip      ios_tcgetattr
+F _tcsetattr              i  iip     ios_tcsetattr
+F _setlocale              p  ip      ios_setlocale
+F ___fixunssfdi           Q  f       ios_fixunssfdi nolock
+F _strerror               p  i       ios_strerror
+F _vsnprintf              i  pLpp    ios_vsnprintf
+F _mbstowcs               L  ppL     ios_mbstowcs
+F _wcsrtombs              L  pppp    ios_wcsrtombs
+F _qsort                  v  pLLp    ios_qsort
+
+# a dispatch queue object (only libVSMatching posts to it)
+D __dispatch_main_q       64
+
+# Fortified _chk variants
+F ___sprintf_chk          i  piLp.   ios_sprintf_chk
+F ___vsprintf_chk         i  piLpp   ios_vsprintf_chk
+F ___strcpy_chk           p  ppL     ios_strcpy_chk nolock
+F _strdup                 p  p       ios_strdup
+F _atan2                  d  dd      atan2 nolock
+F _atan2f                 f  ff      atan2f nolock
+F _atanf                  f  f       atanf nolock
+F _cos                    d  d       cos nolock
+F _cosf                   f  f       cosf nolock
+F _tanf                   f  f       tanf nolock
+F _pow                    d  dd      pow nolock
+F _roundf                 f  f       roundf nolock

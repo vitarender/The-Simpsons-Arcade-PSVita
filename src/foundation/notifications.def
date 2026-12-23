@@ -1,0 +1,27 @@
+# NSNotification, NSNotificationCenter (foundation/notifications.c)
+
+C NSNotification          NSObject   NSCopying,NSCoding
+C __NSObserver            NSObject
+C NSNotificationCenter    NSObject
+
+M NSNotification +notificationWithName:object:            @ @@    note_m_with_name
+M NSNotification +notificationWithName:object:userInfo:   @ @@@   note_m_with_name_info
+M NSNotification -initWithName:object:userInfo:           @ @@@   note_m_init
+M NSNotification -name                                    @ -     note_m_name
+M NSNotification -object                                  @ -     note_m_object
+M NSNotification -userInfo                                @ -     note_m_user_info
+M NSNotification -copyWithZone:                           @ p     note_m_copy
+M NSNotification -dealloc                                 v -     note_m_dealloc
+M NSNotification -description                             @ -     note_m_description
+
+M NSNotificationCenter +defaultCenter                           @ -       nc_m_default
+M NSNotificationCenter -init                                    @ -       nc_m_init
+M NSNotificationCenter -addObserver:selector:name:object:       v @:@@    nc_m_add
+M NSNotificationCenter -addObserverForName:object:queue:usingBlock:  @ @@@@  nc_m_add_block
+M NSNotificationCenter -removeObserver:                         v @       nc_m_remove
+M NSNotificationCenter -removeObserver:name:object:             v @@@     nc_m_remove_name
+M NSNotificationCenter -postNotification:                       v @       nc_m_post
+M NSNotificationCenter -postNotificationName:object:            v @@      nc_m_post_name
+M NSNotificationCenter -postNotificationName:object:userInfo:   v @@@     nc_m_post_name_info
+
+I notifications_init

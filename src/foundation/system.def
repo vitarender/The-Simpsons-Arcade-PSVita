@@ -1,0 +1,36 @@
+# libSystem / CommonCrypto / CFReadStream imports of the data area
+# (foundation/system.c; syntax in tools/gen_imports.py)
+
+# ---- CommonCrypto ----
+F _CC_MD5                            p  pIp      hle_CC_MD5
+F _CC_SHA1                           p  pIp      hle_CC_SHA1
+F _CCHmac                            v  IpLpLp   hle_CCHmac
+
+# ---- time (struct tm: 44 bytes, 32-bit time_t; local time is UTC) ----
+F _gmtime                            p  p        hle_gmtime
+F _timegm                            i  p        hle_timegm
+F _strptime                          p  ppp      hle_strptime
+
+# ---- sysctl: iPhone5,2 / iOS 7.1.2 ----
+F _sysctl                            i  pIpppL   hle_sysctl
+F _sysctlbyname                      i  ppppL    hle_sysctlbyname
+
+# ---- CFReadStream: no network streams, every call fails ----
+F _CFReadStreamOpen                  C  @        hle_CFReadStreamOpen
+F _CFReadStreamRead                  i  @pi      hle_CFReadStreamRead
+F _CFReadStreamHasBytesAvailable     C  @        hle_CFReadStreamHasBytesAvailable
+F _CFReadStreamClose                 v  @        hle_CFReadStreamClose
+F _CFReadStreamCopyError             @  @        hle_CFReadStreamCopyError
+F _CFReadStreamCopyProperty          @  @@       hle_CFReadStreamCopyProperty
+F _CFReadStreamSetProperty           C  @@@      hle_CFReadStreamSetProperty
+F _CFReadStreamSetClient             C  @Ipp     hle_CFReadStreamSetClient
+F _CFReadStreamScheduleWithRunLoop   v  @@@      hle_CFReadStreamScheduleWithRunLoop
+
+# ---- constants ----
+D _kCFAllocatorDefault                          4   0
+X _kCFStreamPropertySOCKSProxy                  hle_kCFStreamPropertySOCKSProxy
+X _kCFStreamPropertySOCKSProxyHost              hle_kCFStreamPropertySOCKSProxyHost
+X _kCFStreamPropertySOCKSProxyPort              hle_kCFStreamPropertySOCKSProxyPort
+X _kCFStreamSocketSecurityLevelNegotiatedSSL    hle_kCFStreamSocketSecurityLevelNegotiatedSSL
+
+I system_imports_init

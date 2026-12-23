@@ -1,0 +1,51 @@
+# NSBundle over the VFS (foundation/bundle.c; syntax in tools/gen_imports.py)
+
+C NSBundle NSObject
+M NSBundle +mainBundle                                              @ -      bundle_m_main
+M NSBundle +bundleWithPath:                                         @ @      bundle_m_with_path
+M NSBundle +bundleWithURL:                                          @ @      bundle_m_with_url
+M NSBundle -initWithPath:                                           @ @      bundle_m_init_path
+M NSBundle +bundleForClass:                                         @ K      bundle_m_for_class
+M NSBundle +bundleWithIdentifier:                                   @ @      bundle_m_with_identifier
+M NSBundle +allBundles                                              @ -      bundle_m_all
+M NSBundle +allFrameworks                                           @ -      bundle_m_frameworks
+M NSBundle +pathForResource:ofType:inDirectory:                     @ @@@    bundle_m_class_path_for
+M NSBundle -bundlePath                                              @ -      bundle_m_path
+M NSBundle -resourcePath                                            @ -      bundle_m_path
+M NSBundle -executablePath                                          @ -      bundle_m_executable_path
+M NSBundle -privateFrameworksPath                                   @ -      bundle_m_frameworks_path
+M NSBundle -sharedFrameworksPath                                    @ -      bundle_m_shared_frameworks_path
+M NSBundle -sharedSupportPath                                       @ -      bundle_m_shared_support_path
+M NSBundle -builtInPlugInsPath                                      @ -      bundle_m_plugins_path
+M NSBundle -bundleURL                                               @ -      bundle_m_url
+M NSBundle -resourceURL                                             @ -      bundle_m_url
+M NSBundle -executableURL                                           @ -      bundle_m_executable_url
+M NSBundle -bundleIdentifier                                        @ -      bundle_m_identifier
+M NSBundle -infoDictionary                                          @ -      bundle_m_info
+M NSBundle -localizedInfoDictionary                                 @ -      bundle_m_info
+M NSBundle -objectForInfoDictionaryKey:                             @ @      bundle_m_info_object
+M NSBundle -pathForResource:ofType:                                 @ @@     bundle_m_path_for
+M NSBundle -pathForResource:ofType:inDirectory:                     @ @@@    bundle_m_path_for_dir
+M NSBundle -pathForResource:ofType:inDirectory:forLocalization:     @ @@@@   bundle_m_path_for_loc
+M NSBundle -pathsForResourcesOfType:inDirectory:                    @ @@     bundle_m_paths_for
+M NSBundle -URLForResource:withExtension:                           @ @@     bundle_m_url_for
+M NSBundle -URLForResource:withExtension:subdirectory:              @ @@@    bundle_m_url_for_dir
+M NSBundle -localizedStringForKey:value:table:                      @ @@@    bundle_m_localized_string
+M NSBundle -localizations                                           @ -      bundle_m_localizations
+M NSBundle -preferredLocalizations                                  @ -      bundle_m_preferred_localizations
+M NSBundle -developmentLocalization                                 @ -      bundle_m_development_localization
+M NSBundle -load                                                    c -      bundle_m_yes
+M NSBundle -isLoaded                                                c -      bundle_m_yes
+M NSBundle -unload                                                  c -      bundle_m_no
+M NSBundle -loadAndReturnError:                                     c p      bundle_m_yes_p
+M NSBundle -preflightAndReturnError:                                c p      bundle_m_yes_p
+M NSBundle -principalClass                                          K -      bundle_m_principal_class
+M NSBundle -classNamed:                                             K @      bundle_m_class_named
+M NSBundle -loadNibNamed:owner:options:                             @ @@@    bundle_m_load_nib
+M NSBundle -description                                             @ -      bundle_m_description
+
+# CFBundle: the main NSBundle is toll-free bridged with CFBundle
+F _CFBundleGetMainBundle      @ -      hle_CFBundleGetMainBundle
+F _CFBundleCopyResourceURL    @ @@@@   hle_CFBundleCopyResourceURL
+X _kCFBundleVersionKey        hle_kCFBundleVersionKey
+I cfbundle_init

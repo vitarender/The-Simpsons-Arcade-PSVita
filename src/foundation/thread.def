@@ -1,0 +1,74 @@
+# NSThread, NSProcessInfo, NSObject performs, dispatch (foundation/thread.c)
+
+C NSThread        NSObject
+C NSProcessInfo   NSObject
+
+# ---- performs through the run loop ----
+M NSObject -performSelector:withObject:afterDelay:                    v :@d      th_m_after_delay
+M NSObject -performSelector:withObject:afterDelay:inModes:            v :@d@     th_m_after_delay_modes
+M NSObject +cancelPreviousPerformRequestsWithTarget:                  v @        th_m_cancel_target
+M NSObject +cancelPreviousPerformRequestsWithTarget:selector:object:  v @:@      th_m_cancel
+M NSObject -performSelectorOnMainThread:withObject:waitUntilDone:     v :@c      th_m_on_main
+M NSObject -performSelectorOnMainThread:withObject:waitUntilDone:modes:  v :@c@  th_m_on_main_modes
+M NSObject -performSelector:onThread:withObject:waitUntilDone:        v :@@c     th_m_on_thread
+M NSObject -performSelector:onThread:withObject:waitUntilDone:modes:  v :@@c@    th_m_on_thread_modes
+M NSObject -performSelectorInBackground:withObject:                   v :@       th_m_in_background
+
+# ---- NSThread ----
+M NSThread +currentThread                      @ -      th_m_current
+M NSThread +mainThread                         @ -      th_m_current
+M NSThread +isMainThread                       c -      th_m_is_main_class
+M NSThread +isMultiThreaded                    c -      th_m_no
+M NSThread +sleepForTimeInterval:              v d      th_m_sleep_interval
+M NSThread +sleepUntilDate:                    v @      th_m_sleep_date
+M NSThread +exit                               v -      th_m_exit
+M NSThread +threadPriority                     d -      th_m_class_priority
+M NSThread +setThreadPriority:                 c d      th_m_set_class_priority
+M NSThread +detachNewThreadSelector:toTarget:withObject:  v :@@  th_m_detach
+M NSThread -init                               @ -      th_m_init
+M NSThread -initWithTarget:selector:object:    @ @:@    th_m_init_target
+M NSThread -start                              v -      th_m_start
+M NSThread -main                               v -      th_m_main
+M NSThread -cancel                             v -      th_m_cancel_thread
+M NSThread -isCancelled                        c -      th_m_is_cancelled
+M NSThread -isExecuting                        c -      th_m_is_main
+M NSThread -isMainThread                       c -      th_m_is_main
+M NSThread -isFinished                         c -      th_m_is_finished
+M NSThread -name                               @ -      th_m_name
+M NSThread -setName:                           v @      th_m_set_name
+M NSThread -threadDictionary                   @ -      th_m_dictionary
+M NSThread -stackSize                          I -      th_m_stack_size
+M NSThread -setStackSize:                      v I      th_m_set_stack_size
+M NSThread -threadPriority                     d -      th_m_priority
+M NSThread -setThreadPriority:                 v d      th_m_set_priority
+M NSThread -dealloc                            v -      th_m_dealloc
+M NSThread -description                        @ -      th_m_description
+
+# ---- NSProcessInfo ----
+M NSProcessInfo +processInfo                   @ -      pi_m_process_info
+M NSProcessInfo -processName                   @ -      pi_m_process_name
+M NSProcessInfo -setProcessName:               v @      pi_m_set_process_name
+M NSProcessInfo -processIdentifier             i -      pi_m_pid
+M NSProcessInfo -globallyUniqueString          @ -      pi_m_unique_string
+M NSProcessInfo -arguments                     @ -      pi_m_arguments
+M NSProcessInfo -environment                   @ -      pi_m_environment
+M NSProcessInfo -hostName                      @ -      pi_m_host_name
+M NSProcessInfo -operatingSystem               I -      pi_m_os
+M NSProcessInfo -operatingSystemName           @ -      pi_m_os_name
+M NSProcessInfo -operatingSystemVersionString  @ -      pi_m_os_version
+M NSProcessInfo -processorCount                I -      pi_m_processors
+M NSProcessInfo -activeProcessorCount          I -      pi_m_processors
+M NSProcessInfo -physicalMemory                Q -      pi_m_memory
+M NSProcessInfo -systemUptime                  d -      pi_m_uptime
+M NSProcessInfo -enableSuddenTermination       v -      th_m_main
+M NSProcessInfo -disableSuddenTermination      v -      th_m_main
+
+# ---- dispatch ----
+F _dispatch_get_global_queue      p iI    hle_dispatch_get_global_queue
+F _dispatch_semaphore_create      p i     hle_dispatch_semaphore_create
+F _dispatch_semaphore_signal      i p     hle_dispatch_semaphore_signal
+F _dispatch_semaphore_wait        i pQ    hle_dispatch_semaphore_wait
+F _dispatch_release               v p     hle_dispatch_release
+F _dispatch_async                 v p@    hle_dispatch_async
+
+I thread_init

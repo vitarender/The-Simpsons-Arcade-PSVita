@@ -1,0 +1,82 @@
+# Imports of simpsons3_iphone_en the earlier ports did not have
+# (sys/libc_simpsons.c; syntax in tools/gen_imports.py).
+
+# ---- libgcc_s: Apple's VFP helpers, bound straight to ARM host functions ----
+X ___adddf3vfp          ios_adddf3vfp
+X ___muldf3vfp          ios_muldf3vfp
+X ___eqdf2vfp           ios_eqdf2vfp
+X ___gedf2vfp           ios_gedf2vfp
+X ___ledf2vfp           ios_ledf2vfp
+X ___ltdf2vfp           ios_ltdf2vfp
+X ___unorddf2vfp        ios_unorddf2vfp
+X ___gesf2vfp           ios_gesf2vfp
+X ___gtsf2vfp           ios_gtsf2vfp
+X ___lesf2vfp           ios_lesf2vfp
+X ___ltsf2vfp           ios_ltsf2vfp
+X ___nesf2vfp           ios_nesf2vfp
+X ___unordsf2vfp        ios_unordsf2vfp
+X ___fixdfsivfp         ios_fixdfsivfp
+X ___fixsfsivfp         ios_fixsfsivfp
+X ___fixunsdfsivfp      ios_fixunsdfsivfp
+X ___fixunssfsivfp      ios_fixunssfsivfp
+X ___floatsidfvfp       ios_floatsidfvfp
+X ___floatsisfvfp       ios_floatsisfvfp
+X ___floatunssidfvfp    ios_floatunssidfvfp
+
+# ---- libSystem ----
+F _arc4random           I  -     ios_arc4random     nolock
+F _round                d  d     round              nolock
+F _flockfile            v  p     ios_flockfile      nolock
+F _funlockfile          v  p     ios_funlockfile    nolock
+F _OSAtomicAdd32        i  ip    ios_osatomic_add32 nolock
+
+# ---- OpenAL ----
+F _alGetProcAddress           p  p      hle_alGetProcAddress
+F _alSourcefv                 v  Iip    hle_alSourcefv
+F _alSourceRewind             v  I      hle_alSourceRewind
+
+# ---- OpenGL ES fixed point ----
+F _glClearColorx              v  iiii   hle_glClearColorx
+F _glColor4x                  v  iiii   hle_glColor4x
+F _glTexEnvx                  v  IIi    hle_glTexEnvx
+F _glFogx                     v  Ii     hle_glFogx
+F _glIsTexture                C  I      hle_glIsTexture
+F _glCompressedTexSubImage2D  v  -      hle_glCompressedTexSubImage2D
+
+# ---- libstdc++ ----
+X __ZSt4cout                                                      cxx_cout
+F __ZNSolsEi                                                      p  pi   ios_ostream_put_int
+F __ZNSolsEj                                                      p  pI   ios_ostream_put_uint
+F __ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc       p  pp   ios_ostream_put_cstr
+F __ZNSt13runtime_errorC1ERKSs                                    p  pp   ios_runtime_error_ctor
+F __ZNSt13runtime_errorD1Ev                                       p  p    ios_runtime_error_dtor
+X __ZTISt13runtime_error                                          cxx_runtime_error_typeinfo
+F ___cxa_bad_cast                                                 v  -    ios_cxx_bad_cast
+F ___cxa_free_exception                                           v  p    ios_cxx_free_exception
+
+# ---- libobjc / UIKit data ----
+D __objc_empty_vtable   64
+X _UIApplicationLaunchOptionsRemoteNotificationKey   ios_UIApplicationLaunchOptionsRemoteNotificationKey
+
+# ---- classes ----
+C NSRecursiveLock          NSObject   NSLocking
+M NSRecursiveLock -init           @ -   rlock_m_init
+M NSRecursiveLock -lock           v -   rlock_m_lock       nolock
+M NSRecursiveLock -unlock         v -   rlock_m_unlock     nolock
+M NSRecursiveLock -tryLock        c -   rlock_m_try_lock   nolock
+
+C NSAssertionHandler       NSObject
+M NSAssertionHandler +currentHandler                                          @ -       assert_c_current_handler
+M NSAssertionHandler -handleFailureInMethod:object:file:lineNumber:description:  v :@@i@.  assert_m_failure_in_method
+
+C NSKeyedArchiver          NSObject
+M NSKeyedArchiver +archivedDataWithRootObject:       @ @   archiver_c_data_with_root
+C NSKeyedUnarchiver        NSObject
+M NSKeyedUnarchiver +unarchiveObjectWithData:        @ @   unarchiver_c_object_with_data
+
+C MPMusicPlayerController  NSObject
+M MPMusicPlayerController +iPodMusicPlayer           @ -   mpmusic_c_ipod_player
+C MPMediaPickerController  UIViewController
+M MPMediaPickerController -initWithMediaTypes:       @ I   mppicker_m_init_with_types
+
+I libc_simpsons_init

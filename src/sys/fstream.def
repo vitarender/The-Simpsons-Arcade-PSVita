@@ -1,0 +1,10 @@
+# std::ifstream as nsSystem::File uses it (sys/fstream.c; syntax in tools/gen_imports.py).
+
+F __ZNSt14basic_ifstreamIcSt11char_traitsIcEEC1Ev                          p  p     ios_ifs_ctor
+F __ZNSt14basic_ifstreamIcSt11char_traitsIcEED1Ev                          p  p     ios_ifs_dtor
+F __ZNSt14basic_ifstreamIcSt11char_traitsIcEE4openEPKcSt13_Ios_Openmode    v  ppi   ios_ifs_open
+F __ZNSt14basic_ifstreamIcSt11char_traitsIcEE5closeEv                      v  p     ios_ifs_close
+F __ZNKSt12__basic_fileIcE7is_openEv                                       c  p     ios_basic_file_is_open
+F __ZNSi4readEPci                                                          p  ppi   ios_ifs_read
+F __ZNSi5seekgExSt12_Ios_Seekdir                                           p  pqi   ios_ifs_seekg
+F __ZNSi5tellgEv                                                           v  pp    ios_ifs_tellg

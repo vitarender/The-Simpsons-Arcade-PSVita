@@ -1,0 +1,194 @@
+# NSDate, NSTimeZone, NSLocale, NSCalendar, NSDateComponents, NSDateFormatter
+# and their constants (foundation/date.c; syntax in tools/gen_imports.py).
+# NSFormatter, NSDateFormatter's superclass, is defined in number.def.
+
+C NSDate             NSObject      NSCopying,NSSecureCoding
+C NSTimeZone         NSObject      NSCopying,NSSecureCoding
+C NSLocale           NSObject      NSCopying,NSSecureCoding
+C NSCalendar         NSObject      NSCopying,NSSecureCoding
+C NSDateComponents   NSObject      NSCopying,NSSecureCoding
+C NSDateFormatter    NSFormatter   NSCopying,NSSecureCoding
+
+# ---- NSDate ----
+M NSDate +date                                     @ -     date_m_date
+M NSDate +dateWithTimeIntervalSinceNow:            @ d     date_m_since_now
+M NSDate +dateWithTimeIntervalSinceReferenceDate:  @ d     date_m_since_ref
+M NSDate +dateWithTimeIntervalSince1970:           @ d     date_m_since_1970
+M NSDate +dateWithTimeInterval:sinceDate:          @ d@    date_m_since_date
+M NSDate +distantFuture                            @ -     date_m_distant_future
+M NSDate +distantPast                              @ -     date_m_distant_past
+M NSDate +timeIntervalSinceReferenceDate           d -     date_m_class_now
+M NSDate -init                                     @ -     date_m_init
+M NSDate -initWithTimeIntervalSinceNow:            @ d     date_m_init_since_now
+M NSDate -initWithTimeIntervalSinceReferenceDate:  @ d     date_m_init_since_ref
+M NSDate -initWithTimeIntervalSince1970:           @ d     date_m_init_since_1970
+M NSDate -initWithTimeInterval:sinceDate:          @ d@    date_m_init_since_date
+M NSDate -timeIntervalSinceReferenceDate           d -     date_m_ref
+M NSDate -timeIntervalSince1970                    d -     date_m_1970
+M NSDate -timeIntervalSinceNow                     d -     date_m_now
+M NSDate -timeIntervalSinceDate:                   d @     date_m_since
+M NSDate -dateByAddingTimeInterval:                @ d     date_m_adding
+M NSDate -addTimeInterval:                         @ d     date_m_adding
+M NSDate -earlierDate:                             @ @     date_m_earlier
+M NSDate -laterDate:                               @ @     date_m_later
+M NSDate -compare:                                 i @     date_m_compare
+M NSDate -isEqualToDate:                           c @     date_m_is_equal
+M NSDate -isEqual:                                 c @     date_m_is_equal
+M NSDate -hash                                     I -     date_m_hash
+M NSDate -description                              @ -     date_m_description
+M NSDate -descriptionWithLocale:                   @ @     date_m_description_locale
+M NSDate -copyWithZone:                            @ p     date_m_retain_copy
+
+# ---- NSTimeZone ----
+M NSTimeZone +systemTimeZone                       @ -     date_m_tz_system
+M NSTimeZone +localTimeZone                        @ -     date_m_tz_default
+M NSTimeZone +defaultTimeZone                      @ -     date_m_tz_default
+M NSTimeZone +setDefaultTimeZone:                  v @     date_m_tz_set_default
+M NSTimeZone +resetSystemTimeZone                  v -     date_m_nop
+M NSTimeZone +timeZoneWithName:                    @ @     date_m_tz_with_name
+M NSTimeZone +timeZoneWithName:data:               @ @@    date_m_tz_with_name_data
+M NSTimeZone +timeZoneWithAbbreviation:            @ @     date_m_tz_with_abbreviation
+M NSTimeZone +timeZoneForSecondsFromGMT:           @ i     date_m_tz_for_seconds
+M NSTimeZone +knownTimeZoneNames                   @ -     date_m_tz_known_names
+M NSTimeZone +abbreviationDictionary               @ -     date_m_tz_abbreviations
+M NSTimeZone -initWithName:                        @ @     date_m_tz_init_name
+M NSTimeZone -name                                 @ -     date_m_tz_name
+M NSTimeZone -abbreviation                         @ -     date_m_tz_abbreviation
+M NSTimeZone -abbreviationForDate:                 @ @     date_m_tz_abbreviation_for
+M NSTimeZone -secondsFromGMT                       i -     date_m_tz_seconds
+M NSTimeZone -secondsFromGMTForDate:               i @     date_m_tz_seconds_for
+M NSTimeZone -isDaylightSavingTime                 c -     date_m_tz_is_dst
+M NSTimeZone -description                          @ -     date_m_tz_description
+M NSTimeZone -isEqual:                             c @     date_m_tz_is_equal
+M NSTimeZone -isEqualToTimeZone:                   c @     date_m_tz_is_equal
+M NSTimeZone -copyWithZone:                        @ p     date_m_retain_copy
+
+# ---- NSLocale ----
+M NSLocale +currentLocale                          @ -     date_m_loc_current
+M NSLocale +autoupdatingCurrentLocale              @ -     date_m_loc_current
+M NSLocale +systemLocale                           @ -     date_m_loc_system
+M NSLocale +localeWithLocaleIdentifier:            @ @     date_m_loc_with_id
+M NSLocale +preferredLanguages                     @ -     date_m_loc_preferred
+M NSLocale +availableLocaleIdentifiers             @ -     date_m_loc_available
+M NSLocale +ISOCountryCodes                        @ -     date_m_loc_countries
+M NSLocale +ISOLanguageCodes                       @ -     date_m_loc_languages
+M NSLocale +ISOCurrencyCodes                       @ -     date_m_loc_currencies
+M NSLocale +commonISOCurrencyCodes                 @ -     date_m_loc_currencies
+M NSLocale +canonicalLocaleIdentifierFromString:   @ @     date_m_loc_canonical
+M NSLocale +canonicalLanguageIdentifierFromString: @ @     date_m_loc_canonical_language
+M NSLocale +componentsFromLocaleIdentifier:        @ @     date_m_loc_components
+M NSLocale +localeIdentifierFromComponents:        @ @     date_m_loc_from_components
+M NSLocale -initWithLocaleIdentifier:              @ @     date_m_loc_init
+M NSLocale -localeIdentifier                       @ -     date_m_loc_identifier
+M NSLocale -objectForKey:                          @ @     date_m_loc_object_for_key
+M NSLocale -displayNameForKey:value:               @ @@    date_m_loc_display_name
+M NSLocale -description                            @ -     date_m_loc_description
+M NSLocale -isEqual:                               c @     date_m_loc_is_equal
+M NSLocale -copyWithZone:                          @ p     date_m_retain_copy
+
+# ---- NSCalendar ----
+M NSCalendar +currentCalendar                      @ -     date_m_cal_current
+M NSCalendar +autoupdatingCurrentCalendar          @ -     date_m_cal_autoupdating
+M NSCalendar +calendarWithIdentifier:              @ @     date_m_cal_with_identifier
+M NSCalendar -initWithCalendarIdentifier:          @ @     date_m_cal_init
+M NSCalendar -dealloc                              v -     date_m_cal_dealloc
+M NSCalendar -calendarIdentifier                   @ -     date_m_cal_identifier
+M NSCalendar -locale                               @ -     date_m_cal_locale
+M NSCalendar -setLocale:                           v @     date_m_cal_set_locale
+M NSCalendar -timeZone                             @ -     date_m_cal_time_zone
+M NSCalendar -setTimeZone:                         v @     date_m_cal_set_time_zone
+M NSCalendar -firstWeekday                         I -     date_m_cal_first_weekday
+M NSCalendar -setFirstWeekday:                     v I     date_m_cal_set_first_weekday
+M NSCalendar -minimumDaysInFirstWeek               I -     date_m_cal_min_days
+M NSCalendar -setMinimumDaysInFirstWeek:           v I     date_m_cal_set_min_days
+M NSCalendar -components:fromDate:                 @ I@    date_m_cal_components
+M NSCalendar -components:fromDate:toDate:options:  @ I@@I  date_m_cal_components_diff
+M NSCalendar -dateFromComponents:                  @ @     date_m_cal_date_from_components
+M NSCalendar -dateByAddingComponents:toDate:options:   @ @@I    date_m_cal_adding_components
+M NSCalendar -dateByAddingUnit:value:toDate:options:   @ Ii@I   date_m_cal_adding_unit
+M NSCalendar -rangeOfUnit:inUnit:forDate:          N II@   date_m_cal_range
+M NSCalendar -ordinalityOfUnit:inUnit:forDate:     I II@   date_m_cal_ordinality
+M NSCalendar -minimumRangeOfUnit:                  N I     date_m_cal_min_range
+M NSCalendar -maximumRangeOfUnit:                  N I     date_m_cal_max_range
+M NSCalendar -isEqual:                             c @     date_m_cal_is_equal
+M NSCalendar -copyWithZone:                        @ p     date_m_cal_copy
+
+# ---- NSDateComponents ----
+M NSDateComponents -init                           @ -     date_m_comps_init
+M NSDateComponents -dealloc                        v -     date_m_comps_dealloc
+M NSDateComponents -calendar                       @ -     date_m_comps_calendar
+M NSDateComponents -setCalendar:                   v @     date_m_comps_set_calendar
+M NSDateComponents -timeZone                       @ -     date_m_comps_time_zone
+M NSDateComponents -setTimeZone:                   v @     date_m_comps_set_time_zone
+M NSDateComponents -isLeapMonth                    c -     date_m_no
+M NSDateComponents -setLeapMonth:                  v c     date_m_ignore_bool
+M NSDateComponents -date                           @ -     date_m_comps_date
+M NSDateComponents -copyWithZone:                  @ p     date_m_comps_copy
+M NSDateComponents -isEqual:                       c @     date_m_comps_is_equal
+M NSDateComponents -description                    @ -     date_m_comps_description
+M NSDateComponents -era                            i -     date_m_comps_era
+M NSDateComponents -setEra:                        v i     date_m_comps_set_era
+M NSDateComponents -year                           i -     date_m_comps_year
+M NSDateComponents -setYear:                       v i     date_m_comps_set_year
+M NSDateComponents -month                          i -     date_m_comps_month
+M NSDateComponents -setMonth:                      v i     date_m_comps_set_month
+M NSDateComponents -day                            i -     date_m_comps_day
+M NSDateComponents -setDay:                        v i     date_m_comps_set_day
+M NSDateComponents -hour                           i -     date_m_comps_hour
+M NSDateComponents -setHour:                       v i     date_m_comps_set_hour
+M NSDateComponents -minute                         i -     date_m_comps_minute
+M NSDateComponents -setMinute:                     v i     date_m_comps_set_minute
+M NSDateComponents -second                         i -     date_m_comps_second
+M NSDateComponents -setSecond:                     v i     date_m_comps_set_second
+M NSDateComponents -week                           i -     date_m_comps_week
+M NSDateComponents -setWeek:                       v i     date_m_comps_set_week
+M NSDateComponents -weekday                        i -     date_m_comps_weekday
+M NSDateComponents -setWeekday:                    v i     date_m_comps_set_weekday
+M NSDateComponents -weekdayOrdinal                 i -     date_m_comps_weekday_ordinal
+M NSDateComponents -setWeekdayOrdinal:             v i     date_m_comps_set_weekday_ordinal
+M NSDateComponents -quarter                        i -     date_m_comps_quarter
+M NSDateComponents -setQuarter:                    v i     date_m_comps_set_quarter
+M NSDateComponents -weekOfMonth                    i -     date_m_comps_week_of_month
+M NSDateComponents -setWeekOfMonth:                v i     date_m_comps_set_week_of_month
+M NSDateComponents -weekOfYear                     i -     date_m_comps_week_of_year
+M NSDateComponents -setWeekOfYear:                 v i     date_m_comps_set_week_of_year
+M NSDateComponents -yearForWeekOfYear              i -     date_m_comps_year_for_week
+M NSDateComponents -setYearForWeekOfYear:          v i     date_m_comps_set_year_for_week
+
+# ---- NSDateFormatter ----
+M NSDateFormatter -init                                   @ -     date_m_fmt_init
+M NSDateFormatter -initWithDateFormat:allowNaturalLanguage:   @ @c   date_m_fmt_init_format
+M NSDateFormatter -dealloc                                v -     date_m_fmt_dealloc
+M NSDateFormatter -setDateFormat:                         v @     date_m_fmt_set_format
+M NSDateFormatter -dateFormat                             @ -     date_m_fmt_format
+M NSDateFormatter -setDateStyle:                          v I     date_m_fmt_set_date_style
+M NSDateFormatter -dateStyle                              I -     date_m_fmt_date_style
+M NSDateFormatter -setTimeStyle:                          v I     date_m_fmt_set_time_style
+M NSDateFormatter -timeStyle                              I -     date_m_fmt_time_style
+M NSDateFormatter -setLocale:                             v @     date_m_fmt_set_locale
+M NSDateFormatter -locale                                 @ -     date_m_fmt_locale
+M NSDateFormatter -setTimeZone:                           v @     date_m_fmt_set_time_zone
+M NSDateFormatter -timeZone                               @ -     date_m_fmt_time_zone
+M NSDateFormatter -setCalendar:                           v @     date_m_ignore_obj
+M NSDateFormatter -setFormatterBehavior:                  v I     date_m_fmt_set_behavior
+M NSDateFormatter -formatterBehavior                      I -     date_m_fmt_behavior
+M NSDateFormatter -setLenient:                            v c     date_m_fmt_set_lenient
+M NSDateFormatter -isLenient                              c -     date_m_fmt_lenient
+M NSDateFormatter -setDoesRelativeDateFormatting:         v c     date_m_fmt_set_relative
+M NSDateFormatter -doesRelativeDateFormatting             c -     date_m_fmt_relative
+M NSDateFormatter -setGeneratesCalendarDates:             v c     date_m_ignore_bool
+M NSDateFormatter -setAMSymbol:                           v @     date_m_ignore_obj
+M NSDateFormatter -setPMSymbol:                           v @     date_m_ignore_obj
+M NSDateFormatter -stringFromDate:                        @ @     date_m_fmt_string_from_date
+M NSDateFormatter -stringForObjectValue:                  @ @     date_m_fmt_string_for_object
+M NSDateFormatter -dateFromString:                        @ @     date_m_fmt_date_from_string
+M NSDateFormatter +localizedStringFromDate:dateStyle:timeStyle:   @ @II   date_m_fmt_localized
+M NSDateFormatter +dateFormatFromTemplate:options:locale:         @ @I@   date_m_fmt_from_template
+M NSDateFormatter +setDefaultFormatterBehavior:           v I     date_m_ignore_uint
+M NSDateFormatter +defaultFormatterBehavior               I -     date_m_default_behavior
+
+# ---- constants ----
+X _NSGregorianCalendar     hle_NSGregorianCalendar
+X _NSLocaleCountryCode     hle_NSLocaleCountryCode
+
+I date_init

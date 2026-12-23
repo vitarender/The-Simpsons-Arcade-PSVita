@@ -1,0 +1,57 @@
+# UIColor and _UICGColor (uikit/color.c; syntax in tools/gen_imports.py).
+# The system colors share one host function that picks the singleton by the
+# selector's name.
+
+C UIColor     NSObject   NSCopying,NSSecureCoding,NSCoding
+C _UICGColor  NSObject
+
+# ---- factories and initializers ----
+M UIColor +colorWithRed:green:blue:alpha:             @ ffff   color_m_with_rgba
+M UIColor +colorWithWhite:alpha:                      @ ff     color_m_with_white
+M UIColor +colorWithHue:saturation:brightness:alpha:  @ ffff   color_m_with_hsba
+M UIColor +colorWithCGColor:                          @ p      color_m_with_cgcolor
+M UIColor +colorWithPatternImage:                     @ @      color_m_with_pattern
+M UIColor -initWithRed:green:blue:alpha:              @ ffff   color_m_init_rgba
+M UIColor -initWithWhite:alpha:                       @ ff     color_m_init_white
+M UIColor -initWithHue:saturation:brightness:alpha:   @ ffff   color_m_init_hsba
+M UIColor -initWithCGColor:                           @ p      color_m_init_cgcolor
+M UIColor -initWithPatternImage:                      @ @      color_m_init_pattern
+M UIColor -colorWithAlphaComponent:                   @ f      color_m_with_alpha
+
+# ---- components ----
+M UIColor -CGColor                                    p -      color_m_cgcolor
+M UIColor -getRed:green:blue:alpha:                   c pppp   color_m_get_rgba
+M UIColor -getWhite:alpha:                            c pp     color_m_get_white
+M UIColor -set                                        v -      color_m_set
+M UIColor -setFill                                    v -      color_m_set_fill
+M UIColor -setStroke                                  v -      color_m_set_stroke
+
+# ---- NSObject ----
+M UIColor -copyWithZone:                              @ p      color_m_copy
+M UIColor -isEqual:                                   c @      color_m_is_equal
+M UIColor -hash                                       I -      color_m_hash
+M UIColor -description                                @ -      color_m_description
+M UIColor -dealloc                                    v -      color_m_dealloc
+
+# ---- system colors (immortal singletons) ----
+M UIColor +blackColor                                 @ -      color_m_system
+M UIColor +darkGrayColor                              @ -      color_m_system
+M UIColor +lightGrayColor                             @ -      color_m_system
+M UIColor +whiteColor                                 @ -      color_m_system
+M UIColor +grayColor                                  @ -      color_m_system
+M UIColor +redColor                                   @ -      color_m_system
+M UIColor +greenColor                                 @ -      color_m_system
+M UIColor +blueColor                                  @ -      color_m_system
+M UIColor +cyanColor                                  @ -      color_m_system
+M UIColor +yellowColor                                @ -      color_m_system
+M UIColor +magentaColor                               @ -      color_m_system
+M UIColor +orangeColor                                @ -      color_m_system
+M UIColor +purpleColor                                @ -      color_m_system
+M UIColor +brownColor                                 @ -      color_m_system
+M UIColor +clearColor                                 @ -      color_m_system
+M UIColor +darkTextColor                              @ -      color_m_system
+M UIColor +lightTextColor                             @ -      color_m_system
+M UIColor +groupTableViewBackgroundColor              @ -      color_m_system
+M UIColor +viewFlipsideBackgroundColor                @ -      color_m_system
+M UIColor +scrollViewTexturedBackgroundColor          @ -      color_m_system
+M UIColor +underPageBackgroundColor                   @ -      color_m_system

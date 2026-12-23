@@ -1,0 +1,15 @@
+# NSString UIKit additions: UIStringDrawing (uikit/text.c, port of
+# uikit/text.c; syntax in tools/gen_imports.py). Every method returns the
+# CGSize UIKit reports (whole points), through objc_msgSend_stret.
+
+M NSString -sizeWithFont:                                                     Z @       text_m_size_with_font
+M NSString -sizeWithFont:forWidth:lineBreakMode:                              Z @fi     text_m_size_for_width
+M NSString -sizeWithFont:constrainedToSize:                                   Z @Z      text_m_size_constrained
+M NSString -sizeWithFont:constrainedToSize:lineBreakMode:                     Z @Zi     text_m_size_constrained_mode
+M NSString -sizeWithFont:minFontSize:actualFontSize:forWidth:lineBreakMode:   Z @fpfi   text_m_size_min_font
+M NSString -drawAtPoint:withFont:                                             Z P@      text_m_draw_at_point
+M NSString -drawAtPoint:forWidth:withFont:lineBreakMode:                      Z Pf@i    text_m_draw_at_point_width
+M NSString -drawAtPoint:forWidth:withFont:fontSize:lineBreakMode:baselineAdjustment:  Z Pf@fii  text_m_draw_at_point_width_size
+M NSString -drawInRect:withFont:                                              Z R@      text_m_draw_in_rect
+M NSString -drawInRect:withFont:lineBreakMode:                                Z R@i     text_m_draw_in_rect_mode
+M NSString -drawInRect:withFont:lineBreakMode:alignment:                      Z R@ii    text_m_draw_in_rect_mode_align

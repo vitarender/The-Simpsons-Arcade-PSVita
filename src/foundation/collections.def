@@ -1,0 +1,216 @@
+# Foundation collections (collections.c):
+# NSArray, NSDictionary, NSSet, their mutable subclasses and NSEnumerator.
+# Syntax in tools/gen_imports.py; '.' = nil-terminated varargs from the
+# first object on.
+
+# ---- classes ----
+C NSArray               NSObject   NSCopying,NSMutableCopying,NSSecureCoding,NSFastEnumeration
+C NSMutableArray        NSArray
+C NSDictionary          NSObject   NSCopying,NSMutableCopying,NSSecureCoding,NSFastEnumeration
+C NSMutableDictionary   NSDictionary
+C NSSet                 NSObject   NSCopying,NSMutableCopying,NSSecureCoding,NSFastEnumeration
+C NSMutableSet          NSSet
+C NSEnumerator          NSObject   NSFastEnumeration
+
+# ---- NSArray ----
+M NSArray +array                                       @ -      coll_m_array
+M NSArray +arrayWithObject:                            @ @      coll_m_array_with_object
+M NSArray +arrayWithObjects:                           @ .      coll_m_array_with_objects
+M NSArray +arrayWithObjects:count:                     @ pI     coll_m_array_with_objects_count
+M NSArray +arrayWithArray:                             @ @      coll_m_array_with_array
+M NSArray +arrayWithContentsOfFile:                    @ @      coll_m_array_with_file
+M NSArray +arrayWithContentsOfURL:                     @ @      coll_m_array_with_url
+M NSArray -init                                        @ -      coll_m_array_init
+M NSArray -initWithObjects:                            @ .      coll_m_array_init_objects
+M NSArray -initWithObjects:count:                      @ pI     coll_m_array_init_objects_count
+M NSArray -initWithArray:                              @ @      coll_m_array_init_array
+M NSArray -initWithArray:copyItems:                    @ @c     coll_m_array_init_array_copy
+M NSArray -initWithContentsOfFile:                     @ @      coll_m_array_init_file
+M NSArray -initWithContentsOfURL:                      @ @      coll_m_array_init_url
+M NSArray -dealloc                                     v -      coll_m_array_dealloc
+M NSArray -count                                       I -      coll_m_array_count
+M NSArray -objectAtIndex:                              @ I      coll_m_object_at
+M NSArray -objectAtIndexedSubscript:                   @ I      coll_m_object_at
+M NSArray -firstObject                                 @ -      coll_m_first_object
+M NSArray -lastObject                                  @ -      coll_m_last_object
+M NSArray -containsObject:                             c @      coll_m_array_contains
+M NSArray -indexOfObject:                              I @      coll_m_index_of
+M NSArray -indexOfObject:inRange:                      I @N     coll_m_index_of_range
+M NSArray -indexOfObjectIdenticalTo:                   I @      coll_m_index_identical
+M NSArray -indexOfObjectIdenticalTo:inRange:           I @N     coll_m_index_identical_range
+M NSArray -objectEnumerator                            @ -      coll_m_array_enumerator
+M NSArray -reverseObjectEnumerator                     @ -      coll_m_array_reverse_enumerator
+M NSArray -componentsJoinedByString:                   @ @      coll_m_components_joined
+M NSArray -arrayByAddingObject:                        @ @      coll_m_array_adding
+M NSArray -arrayByAddingObjectsFromArray:              @ @      coll_m_array_adding_array
+M NSArray -subarrayWithRange:                          @ N      coll_m_subarray
+M NSArray -getObjects:range:                           v pN     coll_m_get_objects_range
+M NSArray -getObjects:                                 v p      coll_m_get_objects
+M NSArray -firstObjectCommonWithArray:                 @ @      coll_m_first_common
+M NSArray -isEqual:                                    c @      coll_m_is_equal
+M NSArray -isEqualToArray:                             c @      coll_m_is_equal_to
+M NSArray -hash                                        I -      coll_m_hash
+M NSArray -copyWithZone:                               @ p      coll_m_array_copy
+M NSArray -mutableCopyWithZone:                        @ p      coll_m_array_mutable_copy
+M NSArray -countByEnumeratingWithState:objects:count:  I ppI    coll_m_array_fast
+M NSArray -makeObjectsPerformSelector:                 v :      coll_m_make_perform
+M NSArray -makeObjectsPerformSelector:withObject:      v :@     coll_m_make_perform_with
+M NSArray -sortedArrayUsingSelector:                   @ :      coll_m_sorted_sel
+M NSArray -sortedArrayUsingFunction:context:           @ pp     coll_m_sorted_fn
+M NSArray -sortedArrayUsingComparator:                 @ @      coll_m_sorted_block
+M NSArray -sortedArrayWithOptions:usingComparator:     @ I@     coll_m_sorted_opts_block
+M NSArray -enumerateObjectsUsingBlock:                 v @      coll_m_array_enum_block
+M NSArray -enumerateObjectsWithOptions:usingBlock:     v I@     coll_m_array_enum_opts_block
+M NSArray -indexOfObjectPassingTest:                   I @      coll_m_index_passing
+M NSArray -writeToFile:atomically:                     c @c     coll_m_write_to_file
+M NSArray -writeToURL:atomically:                      c @c     coll_m_write_to_url
+M NSArray -valueForKey:                                @ @      coll_m_array_value_for_key
+M NSArray -setValue:forKey:                            v @@     coll_m_array_set_value
+M NSArray -description                                 @ -      coll_m_description
+M NSArray -descriptionWithLocale:                      @ @      coll_m_description_locale
+M NSArray -descriptionWithLocale:indent:               @ @I     coll_m_description_indent
+
+# ---- NSMutableArray ----
+M NSMutableArray +arrayWithCapacity:                   @ I      coll_m_array_with_capacity
+M NSMutableArray -initWithCapacity:                    @ I      coll_m_array_init_capacity
+M NSMutableArray -addObject:                           v @      coll_m_add_object
+M NSMutableArray -insertObject:atIndex:                v @I     coll_m_insert_object
+M NSMutableArray -removeLastObject                     v -      coll_m_remove_last
+M NSMutableArray -removeObjectAtIndex:                 v I      coll_m_remove_at
+M NSMutableArray -replaceObjectAtIndex:withObject:     v I@     coll_m_replace_at
+M NSMutableArray -setObject:atIndexedSubscript:        v @I     coll_m_set_at_subscript
+M NSMutableArray -addObjectsFromArray:                 v @      coll_m_add_objects
+M NSMutableArray -exchangeObjectAtIndex:withObjectAtIndex: v II coll_m_exchange
+M NSMutableArray -removeAllObjects                     v -      coll_m_array_remove_all
+M NSMutableArray -removeObject:                        v @      coll_m_remove_object
+M NSMutableArray -removeObject:inRange:                v @N     coll_m_remove_object_range
+M NSMutableArray -removeObjectIdenticalTo:             v @      coll_m_remove_identical
+M NSMutableArray -removeObjectsInArray:                v @      coll_m_remove_in_array
+M NSMutableArray -removeObjectsInRange:                v N      coll_m_remove_range
+M NSMutableArray -setArray:                            v @      coll_m_set_array
+M NSMutableArray -sortUsingSelector:                   v :      coll_m_sort_sel
+M NSMutableArray -sortUsingFunction:context:           v pp     coll_m_sort_fn
+M NSMutableArray -sortUsingComparator:                 v @      coll_m_sort_block
+M NSMutableArray -sortWithOptions:usingComparator:     v I@     coll_m_sort_opts_block
+
+# ---- NSDictionary ----
+M NSDictionary +dictionary                             @ -      coll_m_dictionary
+M NSDictionary +dictionaryWithObject:forKey:           @ @@     coll_m_dict_with_object
+M NSDictionary +dictionaryWithObjects:forKeys:         @ @@     coll_m_dict_with_objects_keys
+M NSDictionary +dictionaryWithObjects:forKeys:count:   @ ppI    coll_m_dict_with_objects_keys_count
+M NSDictionary +dictionaryWithObjectsAndKeys:          @ .      coll_m_dict_with_objects_and_keys
+M NSDictionary +dictionaryWithDictionary:              @ @      coll_m_dict_with_dict
+M NSDictionary +dictionaryWithContentsOfFile:          @ @      coll_m_dict_with_file
+M NSDictionary +dictionaryWithContentsOfURL:           @ @      coll_m_dict_with_url
+M NSDictionary -init                                   @ -      coll_m_dict_init
+M NSDictionary -initWithObjectsAndKeys:                @ .      coll_m_dict_init_objects_and_keys
+M NSDictionary -initWithObjects:forKeys:               @ @@     coll_m_dict_init_objects_keys
+M NSDictionary -initWithObjects:forKeys:count:         @ ppI    coll_m_dict_init_objects_keys_count
+M NSDictionary -initWithDictionary:                    @ @      coll_m_dict_init_dict
+M NSDictionary -initWithDictionary:copyItems:          @ @c     coll_m_dict_init_dict_copy
+M NSDictionary -initWithContentsOfFile:                @ @      coll_m_dict_init_file
+M NSDictionary -initWithContentsOfURL:                 @ @      coll_m_dict_init_url
+M NSDictionary -dealloc                                v -      coll_m_dict_dealloc
+M NSDictionary -count                                  I -      coll_m_table_count
+M NSDictionary -objectForKey:                          @ @      coll_m_object_for_key
+M NSDictionary -objectForKeyedSubscript:               @ @      coll_m_object_for_key
+M NSDictionary -valueForKey:                           @ @      coll_m_dict_value_for_key
+M NSDictionary -keyEnumerator                          @ -      coll_m_key_enumerator
+M NSDictionary -objectEnumerator                       @ -      coll_m_dict_object_enumerator
+M NSDictionary -allKeys                                @ -      coll_m_all_keys
+M NSDictionary -allValues                              @ -      coll_m_all_values
+M NSDictionary -allKeysForObject:                      @ @      coll_m_all_keys_for
+M NSDictionary -objectsForKeys:notFoundMarker:         @ @@     coll_m_objects_for_keys
+M NSDictionary -keysSortedByValueUsingSelector:        @ :      coll_m_keys_sorted_by_value
+M NSDictionary -getObjects:andKeys:                    v pp     coll_m_get_objects_keys
+M NSDictionary -enumerateKeysAndObjectsUsingBlock:     v @      coll_m_dict_enum_block
+M NSDictionary -enumerateKeysAndObjectsWithOptions:usingBlock: v I@ coll_m_dict_enum_opts_block
+M NSDictionary -keysOfEntriesPassingTest:              @ @      coll_m_keys_passing
+M NSDictionary -isEqual:                               c @      coll_m_is_equal
+M NSDictionary -isEqualToDictionary:                   c @      coll_m_is_equal_to
+M NSDictionary -hash                                   I -      coll_m_hash
+M NSDictionary -copyWithZone:                          @ p      coll_m_dict_copy
+M NSDictionary -mutableCopyWithZone:                   @ p      coll_m_dict_mutable_copy
+M NSDictionary -countByEnumeratingWithState:objects:count: I ppI coll_m_dict_fast
+M NSDictionary -writeToFile:atomically:                c @c     coll_m_write_to_file
+M NSDictionary -writeToURL:atomically:                 c @c     coll_m_write_to_url
+M NSDictionary -descriptionInStringsFileFormat         @ -      coll_m_strings_format
+M NSDictionary -description                            @ -      coll_m_description
+M NSDictionary -descriptionWithLocale:                 @ @      coll_m_description_locale
+M NSDictionary -descriptionWithLocale:indent:          @ @I     coll_m_description_indent
+# NSDictionary (NSFileAttributes)
+M NSDictionary -fileSize                               Q -      coll_m_file_size
+M NSDictionary -filePosixPermissions                   I -      coll_m_file_permissions
+M NSDictionary -fileModificationDate                   @ -      coll_m_file_attribute
+M NSDictionary -fileCreationDate                       @ -      coll_m_file_attribute
+M NSDictionary -fileType                               @ -      coll_m_file_attribute
+M NSDictionary -fileOwnerAccountName                   @ -      coll_m_file_attribute
+
+# ---- NSMutableDictionary ----
+M NSMutableDictionary +dictionaryWithCapacity:         @ I      coll_m_dict_with_capacity
+M NSMutableDictionary -initWithCapacity:               @ I      coll_m_dict_init_capacity
+M NSMutableDictionary -setObject:forKey:               v @@     coll_m_set_object_for_key
+M NSMutableDictionary -setObject:forKeyedSubscript:    v @@     coll_m_set_object_subscript
+M NSMutableDictionary -setValue:forKey:                v @@     coll_m_dict_set_value
+M NSMutableDictionary -removeObjectForKey:             v @      coll_m_remove_for_key
+M NSMutableDictionary -removeAllObjects                v -      coll_m_dict_remove_all
+M NSMutableDictionary -removeObjectsForKeys:           v @      coll_m_remove_for_keys
+M NSMutableDictionary -addEntriesFromDictionary:       v @      coll_m_add_entries
+M NSMutableDictionary -setDictionary:                  v @      coll_m_set_dictionary
+
+# ---- NSSet ----
+M NSSet +set                                           @ -      coll_m_set
+M NSSet +setWithObject:                                @ @      coll_m_set_with_object
+M NSSet +setWithObjects:                               @ .      coll_m_set_with_objects
+M NSSet +setWithObjects:count:                         @ pI     coll_m_set_with_objects_count
+M NSSet +setWithArray:                                 @ @      coll_m_set_with_items
+M NSSet +setWithSet:                                   @ @      coll_m_set_with_items
+M NSSet -init                                          @ -      coll_m_set_init
+M NSSet -initWithObjects:                              @ .      coll_m_set_init_objects
+M NSSet -initWithObjects:count:                        @ pI     coll_m_set_init_objects_count
+M NSSet -initWithArray:                                @ @      coll_m_set_init_items
+M NSSet -initWithSet:                                  @ @      coll_m_set_init_items
+M NSSet -initWithSet:copyItems:                        @ @c     coll_m_set_init_set_copy
+M NSSet -dealloc                                       v -      coll_m_set_dealloc
+M NSSet -count                                         I -      coll_m_table_count
+M NSSet -member:                                       @ @      coll_m_member
+M NSSet -containsObject:                               c @      coll_m_set_contains
+M NSSet -anyObject                                     @ -      coll_m_any_object
+M NSSet -allObjects                                    @ -      coll_m_all_objects
+M NSSet -objectEnumerator                              @ -      coll_m_set_enumerator
+M NSSet -isEqual:                                      c @      coll_m_is_equal
+M NSSet -isEqualToSet:                                 c @      coll_m_is_equal_to
+M NSSet -isSubsetOfSet:                                c @      coll_m_is_subset
+M NSSet -intersectsSet:                                c @      coll_m_intersects
+M NSSet -hash                                          I -      coll_m_hash
+M NSSet -copyWithZone:                                 @ p      coll_m_set_copy
+M NSSet -mutableCopyWithZone:                          @ p      coll_m_set_mutable_copy
+M NSSet -countByEnumeratingWithState:objects:count:    I ppI    coll_m_set_fast
+M NSSet -makeObjectsPerformSelector:                   v :      coll_m_make_perform
+M NSSet -makeObjectsPerformSelector:withObject:        v :@     coll_m_make_perform_with
+M NSSet -setByAddingObject:                            @ @      coll_m_set_adding
+M NSSet -setByAddingObjectsFromArray:                  @ @      coll_m_set_adding_items
+M NSSet -setByAddingObjectsFromSet:                    @ @      coll_m_set_adding_items
+M NSSet -enumerateObjectsUsingBlock:                   v @      coll_m_set_enum_block
+M NSSet -valueForKey:                                  @ @      coll_m_set_value_for_key
+M NSSet -description                                   @ -      coll_m_description
+M NSSet -descriptionWithLocale:                        @ @      coll_m_description_locale
+M NSSet -descriptionWithLocale:indent:                 @ @I     coll_m_description_indent
+
+# ---- NSMutableSet ----
+M NSMutableSet +setWithCapacity:                       @ I      coll_m_set_with_capacity
+M NSMutableSet -initWithCapacity:                      @ I      coll_m_set_init_capacity
+M NSMutableSet -addObject:                             v @      coll_m_set_add
+M NSMutableSet -removeObject:                          v @      coll_m_set_remove
+M NSMutableSet -removeAllObjects                       v -      coll_m_set_remove_all
+M NSMutableSet -addObjectsFromArray:                   v @      coll_m_set_union
+M NSMutableSet -unionSet:                              v @      coll_m_set_union
+M NSMutableSet -minusSet:                              v @      coll_m_set_minus
+M NSMutableSet -intersectSet:                          v @      coll_m_set_intersect
+M NSMutableSet -setSet:                                v @      coll_m_set_set
+
+# ---- NSEnumerator ----
+M NSEnumerator -nextObject                             @ -      coll_m_next_object
+M NSEnumerator -allObjects                             @ -      coll_m_enum_all_objects
+M NSEnumerator -countByEnumeratingWithState:objects:count: I ppI coll_m_enum_fast
+M NSEnumerator -dealloc                                v -      coll_m_enum_dealloc

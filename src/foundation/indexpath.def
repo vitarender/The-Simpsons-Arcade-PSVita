@@ -1,0 +1,25 @@
+# NSIndexPath with UIKit additions (indexpath.c).
+# Syntax in tools/gen_imports.py.
+
+C NSIndexPath   NSObject   NSCopying,NSSecureCoding
+
+M NSIndexPath +indexPathWithIndex:              @ I    ixp_m_with_index
+M NSIndexPath +indexPathWithIndexes:length:     @ pI   ixp_m_with_indexes
+M NSIndexPath +indexPathForRow:inSection:       @ ii   ixp_m_for_row
+M NSIndexPath +indexPathForItem:inSection:      @ ii   ixp_m_for_row
+M NSIndexPath -init                             @ -    ixp_m_init
+M NSIndexPath -initWithIndex:                   @ I    ixp_m_init_index
+M NSIndexPath -initWithIndexes:length:          @ pI   ixp_m_init_indexes
+M NSIndexPath -length                           I -    ixp_m_length
+M NSIndexPath -indexAtPosition:                 I I    ixp_m_index_at
+M NSIndexPath -indexPathByAddingIndex:          @ I    ixp_m_adding_index
+M NSIndexPath -indexPathByRemovingLastIndex     @ -    ixp_m_removing_last
+M NSIndexPath -getIndexes:                      v p    ixp_m_get_indexes
+M NSIndexPath -section                          i -    ixp_m_section
+M NSIndexPath -row                              i -    ixp_m_row
+M NSIndexPath -item                             i -    ixp_m_row
+M NSIndexPath -compare:                         i @    ixp_m_compare
+M NSIndexPath -isEqual:                         c @    ixp_m_is_equal
+M NSIndexPath -hash                             I -    ixp_m_hash
+M NSIndexPath -description                      @ -    ixp_m_description
+M NSIndexPath -copyWithZone:                    @ p    ixp_m_copy

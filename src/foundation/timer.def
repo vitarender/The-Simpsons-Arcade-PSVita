@@ -1,0 +1,19 @@
+# NSTimer (foundation/timer.c)
+
+C NSTimer NSObject
+M NSTimer +scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:  @ d@:@c   timer_m_scheduled
+M NSTimer +timerWithTimeInterval:target:selector:userInfo:repeats:           @ d@:@c   timer_m_timer
+M NSTimer +scheduledTimerWithTimeInterval:invocation:repeats:                @ d@c     timer_m_scheduled_inv
+M NSTimer +timerWithTimeInterval:invocation:repeats:                         @ d@c     timer_m_timer_inv
+M NSTimer -initWithFireDate:interval:target:selector:userInfo:repeats:       @ @d@:@c  timer_m_init_fire_date
+M NSTimer -invalidate                     v -    timer_m_invalidate
+M NSTimer -isValid                        c -    timer_m_is_valid
+M NSTimer -fire                           v -    timer_m_fire
+M NSTimer -fireDate                       @ -    timer_m_fire_date
+M NSTimer -setFireDate:                   v @    timer_m_set_fire_date
+M NSTimer -timeInterval                   d -    timer_m_interval
+M NSTimer -userInfo                       @ -    timer_m_user_info
+M NSTimer -tolerance                      d -    timer_m_tolerance
+M NSTimer -setTolerance:                  v d    timer_m_set_tolerance
+M NSTimer -dealloc                        v -    timer_m_dealloc
+M NSTimer -description                    @ -    timer_m_description

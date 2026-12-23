@@ -1,0 +1,25 @@
+# UIFont (uikit/font.c; syntax in tools/gen_imports.py).
+# Fonts are immortal cached objects: the game keeps them without retaining.
+
+C UIFont   NSObject   NSCopying,NSCoding
+
+M UIFont +fontWithName:size:          @ @f   font_m_with_name_size
+M UIFont +systemFontOfSize:           @ f    font_m_system
+M UIFont +boldSystemFontOfSize:       @ f    font_m_bold_system
+M UIFont +italicSystemFontOfSize:     @ f    font_m_italic_system
+M UIFont +systemFontSize              f -    font_m_system_size
+M UIFont +smallSystemFontSize         f -    font_m_small_system_size
+M UIFont +labelFontSize               f -    font_m_label_size
+M UIFont +buttonFontSize              f -    font_m_button_size
+M UIFont -fontWithSize:               @ f    font_m_with_size
+M UIFont -pointSize                   f -    font_m_point_size
+M UIFont -ascender                    f -    font_m_ascender
+M UIFont -descender                   f -    font_m_descender
+M UIFont -leading                     f -    font_m_leading
+M UIFont -lineHeight                  f -    font_m_line_height
+M UIFont -capHeight                   f -    font_m_cap_height
+M UIFont -xHeight                     f -    font_m_x_height
+M UIFont -fontName                    @ -    font_m_font_name
+M UIFont -familyName                  @ -    font_m_family_name
+M UIFont -copyWithZone:               @ p    font_m_copy_with_zone
+M UIFont -description                 @ -    font_m_description

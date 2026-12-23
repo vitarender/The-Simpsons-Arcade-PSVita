@@ -1,0 +1,22 @@
+# EAGLContext, EAGLSharegroup and the kEAGL* constants (gl/eagl.c, port of the
+# gl/eagl.c). Syntax in tools/gen_imports.py.
+
+C EAGLSharegroup   NSObject
+C EAGLContext      NSObject
+
+M EAGLContext -initWithAPI:                        @ I     eagl_m_init_with_api
+M EAGLContext -initWithAPI:sharegroup:             @ I@    eagl_m_init_with_api_sharegroup
+M EAGLContext -API                                 I -     eagl_m_api
+M EAGLContext -sharegroup                          @ -     eagl_m_sharegroup
+M EAGLContext +setCurrentContext:                  c @     eagl_m_set_current
+M EAGLContext +currentContext                      @ -     eagl_m_current
+M EAGLContext -renderbufferStorage:fromDrawable:   c I@    eagl_m_renderbuffer_storage
+M EAGLContext -presentRenderbuffer:                c I     eagl_m_present
+M EAGLContext -dealloc                             v -     eagl_m_dealloc
+
+X _kEAGLColorFormatRGB565                 hle_kEAGLColorFormatRGB565
+X _kEAGLColorFormatRGBA8                  hle_kEAGLColorFormatRGBA8
+X _kEAGLDrawablePropertyColorFormat       hle_kEAGLDrawablePropertyColorFormat
+X _kEAGLDrawablePropertyRetainedBacking   hle_kEAGLDrawablePropertyRetainedBacking
+
+I eagl_init

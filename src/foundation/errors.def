@@ -1,0 +1,48 @@
+# NSError, NSException and their constants (foundation/errors.c; syntax in
+# tools/gen_imports.py)
+
+C NSError       NSObject   NSCopying,NSSecureCoding
+C NSException   NSObject   NSCopying,NSCoding
+
+# ---- NSError ----
+M NSError +errorWithDomain:code:userInfo:      @ @i@   err_m_with_domain
+M NSError -initWithDomain:code:userInfo:       @ @i@   err_m_init
+M NSError -dealloc                             v -     err_m_dealloc
+M NSError -domain                              @ -     err_m_domain
+M NSError -code                                i -     err_m_code
+M NSError -userInfo                            @ -     err_m_user_info
+M NSError -localizedDescription                @ -     err_m_localized_description
+M NSError -localizedFailureReason              @ -     err_m_failure_reason
+M NSError -localizedRecoverySuggestion         @ -     err_m_recovery_suggestion
+M NSError -localizedRecoveryOptions            @ -     err_m_recovery_options
+M NSError -recoveryAttempter                   @ -     err_m_recovery_attempter
+M NSError -helpAnchor                          @ -     err_m_help_anchor
+M NSError -description                         @ -     err_m_description
+M NSError -isEqual:                            c @     err_m_is_equal
+M NSError -copyWithZone:                       @ p     err_m_copy
+
+# ---- NSException ----
+M NSException +exceptionWithName:reason:userInfo:   @ @@@   exc_m_with_name
+M NSException -initWithName:reason:userInfo:        @ @@@   exc_m_init
+M NSException +raise:format:                        v @@.   exc_m_raise_format
+M NSException +raise:format:arguments:              v @@p   exc_m_raise_format_args
+M NSException -raise                                v -     exc_m_raise
+M NSException -dealloc                              v -     exc_m_dealloc
+M NSException -name                                 @ -     exc_m_name
+M NSException -reason                               @ -     exc_m_reason
+M NSException -userInfo                             @ -     exc_m_user_info
+M NSException -callStackReturnAddresses             @ -     exc_m_empty_array
+M NSException -callStackSymbols                     @ -     exc_m_empty_array
+M NSException -description                          @ -     exc_m_description
+M NSException -copyWithZone:                        @ p     exc_m_copy
+
+# ---- constants ----
+X _NSLocalizedDescriptionKey          hle_NSLocalizedDescriptionKey
+X _NSLocalizedFailureReasonErrorKey   hle_NSLocalizedFailureReasonErrorKey
+X _NSUnderlyingErrorKey               hle_NSUnderlyingErrorKey
+X _NSOSStatusErrorDomain              hle_NSOSStatusErrorDomain
+X _NSPOSIXErrorDomain                 hle_NSPOSIXErrorDomain
+X _NSGenericException                 hle_NSGenericException
+X _NSInvalidArgumentException         hle_NSInvalidArgumentException
+
+I errors_init

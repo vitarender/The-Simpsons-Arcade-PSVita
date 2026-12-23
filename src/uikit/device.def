@@ -1,0 +1,72 @@
+# UIDevice, UIScreen, UIImagePickerController (uikit/device.c; syntax in
+# tools/gen_imports.py). The UIImagePickerController* and
+# UIDeviceOrientationDidChangeNotification constants are in uikit.def.
+# device_init makes UIImagePickerController (no C line): its superclass is
+# UINavigationController (views module) as in UIKit, or UIViewController /
+# NSObject when that class does not exist, so a missing superclass is not
+# fatal. Its methods are applied with the image's classes.
+
+C UIDevice                 NSObject
+C UIScreen                 NSObject
+I device_init
+
+# ---- UIDevice: an iPhone 5 on iOS 7.1.2 ----
+M UIDevice +currentDevice                                  @ -    dev_m_current
+M UIDevice -systemVersion                                  @ -    dev_m_system_version
+M UIDevice -systemName                                     @ -    dev_m_system_name
+M UIDevice -model                                          @ -    dev_m_model
+M UIDevice -localizedModel                                 @ -    dev_m_model
+M UIDevice -name                                           @ -    dev_m_model
+M UIDevice -userInterfaceIdiom                             i -    dev_m_idiom
+M UIDevice -orientation                                    i -    dev_m_orientation
+M UIDevice -isMultitaskingSupported                        c -    dev_m_yes
+M UIDevice -isGeneratingDeviceOrientationNotifications     c -    dev_m_generating
+M UIDevice -beginGeneratingDeviceOrientationNotifications  v -    dev_m_begin_generating
+M UIDevice -endGeneratingDeviceOrientationNotifications    v -    dev_m_end_generating
+M UIDevice -batteryLevel                                   f -    dev_m_battery_level
+M UIDevice -batteryState                                   i -    dev_m_battery_state
+M UIDevice -isBatteryMonitoringEnabled                     c -    dev_m_no
+M UIDevice -setBatteryMonitoringEnabled:                   v c    dev_m_set_bool
+M UIDevice -proximityState                                 c -    dev_m_no
+M UIDevice -isProximityMonitoringEnabled                   c -    dev_m_no
+M UIDevice -setProximityMonitoringEnabled:                 v c    dev_m_set_bool
+M UIDevice -playInputClick                                 v -    dev_m_nop
+M UIDevice -identifierForVendor                            @ -    dev_m_idfv
+M UIDevice -uniqueIdentifier                               @ -    dev_m_udid
+
+# ---- UIScreen: 320x568 points (portrait, as on iOS 7) at scale 2 ----
+M UIScreen +mainScreen                 @ -    scr_m_main
+M UIScreen +screens                    @ -    scr_m_screens
+M UIScreen -bounds                     R -    scr_m_bounds
+M UIScreen -applicationFrame           R -    scr_m_application_frame
+M UIScreen -scale                      f -    scr_m_scale
+M UIScreen -brightness                 f -    scr_m_brightness
+M UIScreen -setBrightness:             v f    scr_m_set_brightness
+M UIScreen -wantsSoftwareDimming       c -    dev_m_no
+M UIScreen -setWantsSoftwareDimming:   v c    dev_m_set_bool
+M UIScreen -currentMode                @ -    scr_m_nil
+M UIScreen -availableModes             @ -    scr_m_nil
+M UIScreen -mirroredScreen             @ -    scr_m_nil
+
+# ---- UIImagePickerController: no camera, no photo library ----
+M UIImagePickerController +isSourceTypeAvailable:              c i    picker_m_no_i
+M UIImagePickerController +availableMediaTypesForSourceType:   @ i    picker_m_nil_i
+M UIImagePickerController +isCameraDeviceAvailable:            c i    picker_m_no_i
+M UIImagePickerController +isFlashAvailableForCameraDevice:    c i    picker_m_no_i
+M UIImagePickerController -sourceType                          i -    picker_m_source_type
+M UIImagePickerController -setSourceType:                      v i    picker_m_set_source_type
+M UIImagePickerController -mediaTypes                          @ -    picker_m_media_types
+M UIImagePickerController -setMediaTypes:                      v @    picker_m_set_media_types
+M UIImagePickerController -allowsEditing                       c -    picker_m_allows_editing
+M UIImagePickerController -setAllowsEditing:                   v c    picker_m_set_allows_editing
+M UIImagePickerController -allowsImageEditing                  c -    picker_m_allows_image_editing
+M UIImagePickerController -setAllowsImageEditing:              v c    picker_m_set_allows_image_editing
+M UIImagePickerController -showsCameraControls                 c -    picker_m_shows_controls
+M UIImagePickerController -setShowsCameraControls:             v c    picker_m_set_shows_controls
+M UIImagePickerController -cameraDevice                        i -    picker_m_camera_device
+M UIImagePickerController -setCameraDevice:                    v i    picker_m_set_camera_device
+M UIImagePickerController -videoQuality                        i -    picker_m_video_quality
+M UIImagePickerController -setVideoQuality:                    v i    picker_m_set_video_quality
+M UIImagePickerController -videoMaximumDuration                d -    picker_m_video_max
+M UIImagePickerController -setVideoMaximumDuration:            v d    picker_m_set_video_max
+M UIImagePickerController -dealloc                             v -    picker_m_dealloc

@@ -1,0 +1,24 @@
+# Build outputs & binaries (never commit commercial game data or build artifacts)
+build/
+build-*/
+gen/
+*.vpk
+*.velf
+*.elf
+*.self
+*.bin
+*.ipa
+*.o
+*.obj
+*.a
+
+# Keep offline relocation table (offsets only, no game code)
+!re/relocs.bin
+
+# Python & IDE caches
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+# CoreFoundation memory / array / number functions and the kCFBoolean
+# constants (cfcollections.c).
+# Syntax in tools/gen_imports.py.
+
+F _CFRetain                  @ @    hle_CFRetain
+F _CFRelease                 v @    hle_CFRelease
+F _CFMakeCollectable         @ @    hle_CFMakeCollectable
+F _CFArrayGetValueAtIndex    @ @i   hle_CFArrayGetValueAtIndex
+F _CFNumberGetType           i @    hle_CFNumberGetType
+
+# CFBooleanRef variables: host words that cfc_init fills with the __NSCFBoolean singletons
+X _kCFBooleanTrue            cfc_kCFBooleanTrue
+X _kCFBooleanFalse           cfc_kCFBooleanFalse
+I cfc_init
+
+# Additional CoreFoundation collection, data, and string functions
+F _CFDictionaryCreateMutable     @ pipp   hle_CFDictionaryCreateMutable
+F _CFDictionaryAddValue          v @@@    hle_CFDictionaryAddValue
+F _CFDictionaryGetValue          @ @@     hle_CFDictionaryGetValue
+F _CFDictionaryRemoveValue       v @@     hle_CFDictionaryRemoveValue
+F _CFArrayCreateMutable          @ pip    hle_CFArrayCreateMutable
+F _CFArrayAppendValue            v @@     hle_CFArrayAppendValue
+F _CFArrayGetCount               i @      hle_CFArrayGetCount
+F _CFArrayContainsValue          c @ii@   hle_CFArrayContainsValue
+F _CFArrayGetFirstIndexOfValue   i @ii@   hle_CFArrayGetFirstIndexOfValue
+F _CFArrayRemoveValueAtIndex     v @i     hle_CFArrayRemoveValueAtIndex
+F _CFDataCreate                  @ ppi    hle_CFDataCreate
+F _CFDataGetBytePtr              p @      hle_CFDataGetBytePtr
+F _CFNumberGetValue              c @ip    hle_CFNumberGetValue
+F _CFStringCreateWithCharacters  @ ppi    hle_CFStringCreateWithCharacters
+F _CFStringGetCString            c @piI   hle_CFStringGetCString
+F _CFStringGetCharactersPtr      p @      hle_CFStringGetCharactersPtr
+D _kCFTypeDictionaryKeyCallBacks    24
+D _kCFTypeDictionaryValueCallBacks  20
+X _kCFNumberNaN                  cfc_kCFNumberNaN
+I cfc_init_extra

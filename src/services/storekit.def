@@ -1,0 +1,60 @@
+# StoreKit.framework (services/storekit.c;
+# syntax in tools/gen_imports.py). Offline StoreKit stubs.
+# classes SKPayment, SKPaymentQueue and SKProductsRequest; the others are
+# the objects they hand out. Nothing can be bought or restored.
+
+C SKPayment              NSObject   NSCopying,NSMutableCopying
+C SKMutablePayment       SKPayment
+C SKPaymentTransaction   NSObject
+C SKPaymentQueue         NSObject
+C SKRequest              NSObject
+C SKProductsRequest      SKRequest
+C SKProductsResponse     NSObject
+C SKProduct              NSObject
+
+# ---- SKPayment: an immutable product identifier (copied) and quantity 1 ----
+M SKPayment +paymentWithProductIdentifier:     @ @    sk_m_payment_with_identifier
+M SKPayment +paymentWithProduct:               @ @    sk_m_payment_with_product
+M SKPayment -productIdentifier                 @ -    sk_m_product_identifier
+M SKPayment -quantity                          i -    sk_m_quantity
+M SKPayment -requestData                       @ -    svc_m_nil
+M SKPayment -applicationUsername               @ -    svc_m_nil
+M SKPayment -copyWithZone:                     @ p    sk_m_payment_copy
+M SKPayment -mutableCopyWithZone:              @ p    sk_m_payment_mutable_copy
+M SKPayment -dealloc                           v -    sk_m_payment_dealloc
+M SKMutablePayment -copyWithZone:              @ p    sk_m_mutable_payment_copy
+M SKMutablePayment -setProductIdentifier:      v @    sk_m_set_product_identifier
+M SKMutablePayment -setQuantity:               v i    sk_m_set_quantity
+
+# ---- SKPaymentTransaction (made only by the queue, always failed) ----
+M SKPaymentTransaction -transactionState       i -    sk_m_tr_state
+M SKPaymentTransaction -error                  @ -    sk_m_tr_error
+M SKPaymentTransaction -payment                @ -    sk_m_tr_payment
+M SKPaymentTransaction -transactionIdentifier  @ -    svc_m_nil
+M SKPaymentTransaction -transactionDate        @ -    svc_m_nil
+M SKPaymentTransaction -transactionReceipt     @ -    svc_m_nil
+M SKPaymentTransaction -originalTransaction    @ -    svc_m_nil
+M SKPaymentTransaction -downloads              @ -    sk_m_tr_downloads
+M SKPaymentTransaction -dealloc                v -    sk_m_tr_dealloc
+
+# ---- SKPaymentQueue ----
+M SKPaymentQueue +defaultQueue                                          @ -    sk_m_default_queue
+M SKPaymentQueue +canMakePayments                                       c -    sk_m_can_make_payments
+M SKPaymentQueue -addTransactionObserver:                               v @    sk_m_add_observer
+M SKPaymentQueue -removeTransactionObserver:                            v @    sk_m_remove_observer
+M SKPaymentQueue -transactions                                          @ -    sk_m_transactions
+M SKPaymentQueue -addPayment:                                           v @    sk_m_add_payment
+M SKPaymentQueue -finishTransaction:                                    v @    sk_m_finish_transaction
+M SKPaymentQueue -restoreCompletedTransactions                          v -    sk_m_restore
+M SKPaymentQueue -restoreCompletedTransactionsWithApplicationUsername:  v @    sk_m_restore_with_username
+
+# ---- SKRequest / SKProductsRequest / SKProductsResponse ----
+M SKRequest -delegate                                @ -    sk_m_request_delegate
+M SKRequest -setDelegate:                            v @    sk_m_request_set_delegate
+M SKRequest -cancel                                  v -    sk_m_request_cancel
+M SKProductsRequest -initWithProductIdentifiers:     @ @    sk_m_products_request_init
+M SKProductsRequest -start                           v -    sk_m_products_request_start
+M SKProductsRequest -dealloc                         v -    sk_m_products_request_dealloc
+M SKProductsResponse -products                       @ -    sk_m_response_products
+M SKProductsResponse -invalidProductIdentifiers      @ -    sk_m_response_invalid
+M SKProductsResponse -dealloc                        v -    sk_m_response_dealloc

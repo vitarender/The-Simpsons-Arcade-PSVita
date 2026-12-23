@@ -1,0 +1,36 @@
+# UIImage (uikit/image.c; syntax in tools/gen_imports.py).
+# CGImageRef arguments and results are '@': CG objects are HLE objects here.
+
+C UIImage   NSObject   NSSecureCoding,NSCoding
+
+M UIImage +imageNamed:                                       @ @      image_m_named
+M UIImage +imageWithContentsOfFile:                          @ @      image_m_with_contents_of_file
+M UIImage -initWithContentsOfFile:                           @ @      image_m_init_with_contents_of_file
+M UIImage +imageWithData:                                    @ @      image_m_with_data
+M UIImage +imageWithData:scale:                              @ @f     image_m_with_data_scale
+M UIImage -initWithData:                                     @ @      image_m_init_with_data
+M UIImage -initWithData:scale:                               @ @f     image_m_init_with_data_scale
+M UIImage +imageWithCGImage:                                 @ @      image_m_with_cgimage
+M UIImage +imageWithCGImage:scale:orientation:               @ @fi    image_m_with_cgimage_scale
+M UIImage -initWithCGImage:                                  @ @      image_m_init_with_cgimage
+M UIImage -initWithCGImage:scale:orientation:                @ @fi    image_m_init_with_cgimage_scale
+M UIImage -CGImage                                           @ -      image_m_cgimage
+M UIImage -size                                              Z -      image_m_size
+M UIImage -scale                                             f -      image_m_scale
+M UIImage -imageOrientation                                  i -      image_m_orientation
+M UIImage -leftCapWidth                                      i -      image_m_left_cap
+M UIImage -topCapHeight                                      i -      image_m_top_cap
+M UIImage -capInsets                                         E -      image_m_cap_insets
+M UIImage -images                                            @ -      image_m_images
+M UIImage -duration                                          d -      image_m_duration
+M UIImage -stretchableImageWithLeftCapWidth:topCapHeight:    @ ii     image_m_stretchable
+M UIImage -resizableImageWithCapInsets:                      @ E      image_m_resizable
+M UIImage -drawInRect:                                       v R      image_m_draw_in_rect
+M UIImage -drawInRect:blendMode:alpha:                       v Rif    image_m_draw_in_rect_blend
+M UIImage -drawAtPoint:                                      v P      image_m_draw_at_point
+M UIImage -drawAtPoint:blendMode:alpha:                      v Pif    image_m_draw_at_point_blend
+M UIImage -dealloc                                           v -      image_m_dealloc
+M UIImage -description                                       @ -      image_m_description
+
+F _UIImagePNGRepresentation          @ @      hle_UIImagePNGRepresentation
+F _UIImageWriteToSavedPhotosAlbum    v @@:p   hle_UIImageWriteToSavedPhotosAlbum

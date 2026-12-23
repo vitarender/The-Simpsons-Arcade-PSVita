@@ -1,0 +1,38 @@
+# libc stdio and file functions on the VFS (fs/files.c; syntax in tools/gen_imports.py)
+
+F _fopen      p  pp     hle_fopen
+F _fdopen     p  ip     hle_fdopen
+F _fclose     i  p      hle_fclose
+F _fread      L  pLLp   hle_fread
+F ___srget    i  p      hle___srget
+F _fwrite     L  pLLp   hle_fwrite
+F _fseek      i  pii    hle_fseek
+F _ftell      i  p      hle_ftell
+F _feof       i  p      hle_feof
+F _ferror     i  p      hle_ferror
+F _fputc      i  ip     hle_fputc
+F _fputs      i  pp     hle_fputs
+F _fprintf    i  pp.    hle_fprintf
+F _stat       i  pp     hle_stat
+F _utime      i  pp     hle_utime
+
+# FILE *__stderrp: a cell holding the stderr FILE (filled by files_init)
+X ___stderrp  files_stderrp
+X ___stdinp   files_stdinp
+X ___stdoutp  files_stdoutp
+F _vfprintf   i  ppp    hle_vfprintf
+F _fflush     i  p      hle_fflush
+F _setvbuf    i  ppiL   hle_setvbuf
+F _fileno     i  p      hle_fileno
+F _fgets      p  pip    hle_fgets
+I files_init
+
+# Additional stdio functions
+F _getc       i  p      hle_getc
+F _ungetc     i  ip     hle_ungetc
+F _clearerr   v  p      hle_clearerr
+F _rewind     v  p      hle_rewind
+F _freopen    p  ppp    hle_freopen
+F _fscanf     i  pp.    hle_fscanf
+F _tmpfile    p  -      hle_tmpfile
+F _putchar    i  i      hle_putchar

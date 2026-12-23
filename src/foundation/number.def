@@ -1,0 +1,121 @@
+# NSNumber, __NSCFBoolean, NSDecimalNumber, NSFormatter, NSNumberFormatter
+# (number.c). Syntax in tools/gen_imports.py.
+
+# ---- classes ----
+C NSNumber             NSValue
+C __NSCFBoolean        NSNumber
+C NSDecimalNumber      NSNumber
+C NSFormatter          NSObject   NSCopying,NSCoding
+C NSNumberFormatter    NSFormatter
+
+# ---- NSNumber: factories and initializers (CFNumber storage types) ----
+M NSNumber +numberWithChar:                 @ c    nsnum_m_with_char
+M NSNumber -initWithChar:                   @ c    nsnum_m_init_char
+M NSNumber +numberWithUnsignedChar:         @ C    nsnum_m_with_uchar
+M NSNumber -initWithUnsignedChar:           @ C    nsnum_m_init_uchar
+M NSNumber +numberWithShort:                @ s    nsnum_m_with_short
+M NSNumber -initWithShort:                  @ s    nsnum_m_init_short
+M NSNumber +numberWithUnsignedShort:        @ S    nsnum_m_with_ushort
+M NSNumber -initWithUnsignedShort:          @ S    nsnum_m_init_ushort
+M NSNumber +numberWithInt:                  @ i    nsnum_m_with_int
+M NSNumber -initWithInt:                    @ i    nsnum_m_init_int
+M NSNumber +numberWithUnsignedInt:          @ I    nsnum_m_with_uint
+M NSNumber -initWithUnsignedInt:            @ I    nsnum_m_init_uint
+M NSNumber +numberWithLong:                 @ i    nsnum_m_with_int
+M NSNumber -initWithLong:                   @ i    nsnum_m_init_int
+M NSNumber +numberWithUnsignedLong:         @ I    nsnum_m_with_uint
+M NSNumber -initWithUnsignedLong:           @ I    nsnum_m_init_uint
+M NSNumber +numberWithLongLong:             @ q    nsnum_m_with_llong
+M NSNumber -initWithLongLong:               @ q    nsnum_m_init_llong
+M NSNumber +numberWithUnsignedLongLong:     @ Q    nsnum_m_with_ullong
+M NSNumber -initWithUnsignedLongLong:       @ Q    nsnum_m_init_ullong
+M NSNumber +numberWithFloat:                @ f    nsnum_m_with_float
+M NSNumber -initWithFloat:                  @ f    nsnum_m_init_float
+M NSNumber +numberWithDouble:               @ d    nsnum_m_with_double
+M NSNumber -initWithDouble:                 @ d    nsnum_m_init_double
+M NSNumber +numberWithInteger:              @ i    nsnum_m_with_int
+M NSNumber -initWithInteger:                @ i    nsnum_m_init_int
+M NSNumber +numberWithUnsignedInteger:      @ I    nsnum_m_with_uint
+M NSNumber -initWithUnsignedInteger:        @ I    nsnum_m_init_uint
+M NSNumber +numberWithBool:                 @ c    nsnum_m_with_bool
+M NSNumber -initWithBool:                   @ c    nsnum_m_init_bool
+
+# ---- NSNumber: accessors (C conversions of the device) ----
+M NSNumber -charValue                       c -    nsnum_m_char_value
+M NSNumber -unsignedCharValue               C -    nsnum_m_uchar_value
+M NSNumber -shortValue                      s -    nsnum_m_short_value
+M NSNumber -unsignedShortValue              S -    nsnum_m_ushort_value
+M NSNumber -intValue                        i -    nsnum_m_int_value
+M NSNumber -unsignedIntValue                I -    nsnum_m_uint_value
+M NSNumber -longValue                       i -    nsnum_m_int_value
+M NSNumber -unsignedLongValue               I -    nsnum_m_uint_value
+M NSNumber -longLongValue                   q -    nsnum_m_llong_value
+M NSNumber -unsignedLongLongValue           Q -    nsnum_m_ullong_value
+M NSNumber -floatValue                      f -    nsnum_m_float_value
+M NSNumber -doubleValue                     d -    nsnum_m_double_value
+M NSNumber -integerValue                    i -    nsnum_m_int_value
+M NSNumber -unsignedIntegerValue            I -    nsnum_m_uint_value
+M NSNumber -boolValue                       c -    nsnum_m_bool_value
+
+# ---- NSNumber: the rest ----
+M NSNumber -stringValue                     @ -    nsnum_m_description
+M NSNumber -description                     @ -    nsnum_m_description
+M NSNumber -descriptionWithLocale:          @ @    nsnum_m_description_locale
+M NSNumber -compare:                        i @    nsnum_m_compare
+M NSNumber -isEqualToNumber:                c @    nsnum_m_is_equal_to_number
+M NSNumber -isEqual:                        c @    nsnum_m_is_equal
+M NSNumber -hash                            I -    nsnum_m_hash
+M NSNumber -objCType                        p -    nsnum_m_objc_type
+M NSNumber -getValue:                       v p    nsnum_m_get_value
+M NSNumber -copyWithZone:                   @ p    nsnum_m_copy
+
+# ---- NSDecimalNumber (a double plus its canonical decimal text) ----
+M NSDecimalNumber +decimalNumberWithString:                   @ @     nsdec_m_with_string
+M NSDecimalNumber +decimalNumberWithString:locale:            @ @@    nsdec_m_with_string_locale
+M NSDecimalNumber +decimalNumberWithMantissa:exponent:isNegative: @ Qsc nsdec_m_with_mantissa
+M NSDecimalNumber -initWithString:                            @ @     nsdec_m_init_string
+M NSDecimalNumber -initWithMantissa:exponent:isNegative:      @ Qsc   nsdec_m_init_mantissa
+M NSDecimalNumber +notANumber                                 @ -     nsdec_m_nan
+M NSDecimalNumber +zero                                       @ -     nsdec_m_zero
+M NSDecimalNumber +one                                        @ -     nsdec_m_one
+M NSDecimalNumber -decimalNumberByAdding:                     @ @     nsdec_m_arith
+M NSDecimalNumber -decimalNumberBySubtracting:                @ @     nsdec_m_arith
+M NSDecimalNumber -decimalNumberByMultiplyingBy:              @ @     nsdec_m_arith
+M NSDecimalNumber -decimalNumberByDividingBy:                 @ @     nsdec_m_arith
+M NSDecimalNumber -objCType                                   p -     nsdec_m_objc_type
+
+# ---- NSNumberFormatter ----
+M NSNumberFormatter -init                                     @ -     nsfmt_m_init
+M NSNumberFormatter -dealloc                                  v -     nsfmt_m_dealloc
+M NSNumberFormatter -setNumberStyle:                          v I     nsfmt_m_set_uint
+M NSNumberFormatter -numberStyle                              I -     nsfmt_m_number_style
+M NSNumberFormatter -setLocale:                               v @     nsfmt_m_set_locale
+M NSNumberFormatter -locale                                   @ -     nsfmt_m_locale
+M NSNumberFormatter -setFormatterBehavior:                    v I     nsfmt_m_set_uint
+M NSNumberFormatter -formatterBehavior                        I -     nsfmt_m_formatter_behavior
+M NSNumberFormatter -setMaximumFractionDigits:                v I     nsfmt_m_set_uint
+M NSNumberFormatter -maximumFractionDigits                    I -     nsfmt_m_max_frac
+M NSNumberFormatter -setMinimumFractionDigits:                v I     nsfmt_m_set_uint
+M NSNumberFormatter -minimumFractionDigits                    I -     nsfmt_m_min_frac
+M NSNumberFormatter -setMaximumIntegerDigits:                 v I     nsfmt_m_set_uint
+M NSNumberFormatter -setMinimumIntegerDigits:                 v I     nsfmt_m_set_uint
+M NSNumberFormatter -setUsesGroupingSeparator:                v c     nsfmt_m_set_bool
+M NSNumberFormatter -usesGroupingSeparator                    c -     nsfmt_m_uses_grouping
+M NSNumberFormatter -setGroupingSeparator:                    v @     nsfmt_m_set_string
+M NSNumberFormatter -groupingSeparator                        @ -     nsfmt_m_grouping_separator
+M NSNumberFormatter -setGroupingSize:                         v I     nsfmt_m_set_uint
+M NSNumberFormatter -setDecimalSeparator:                     v @     nsfmt_m_set_string
+M NSNumberFormatter -decimalSeparator                         @ -     nsfmt_m_decimal_separator
+M NSNumberFormatter -setCurrencySymbol:                       v @     nsfmt_m_set_string
+M NSNumberFormatter -setCurrencyCode:                         v @     nsfmt_m_set_string
+M NSNumberFormatter -setPositiveFormat:                       v @     nsfmt_m_set_string
+M NSNumberFormatter -setNegativeFormat:                       v @     nsfmt_m_set_string
+M NSNumberFormatter -setRoundingMode:                         v I     nsfmt_m_set_uint
+M NSNumberFormatter -setAllowsFloats:                         v c     nsfmt_m_set_bool
+M NSNumberFormatter -setGeneratesDecimalNumbers:              v c     nsfmt_m_set_bool
+M NSNumberFormatter -setLenient:                              v c     nsfmt_m_set_bool
+M NSNumberFormatter -stringFromNumber:                        @ @     nsfmt_m_string_from_number
+M NSNumberFormatter -stringForObjectValue:                    @ @     nsfmt_m_string_from_number
+M NSNumberFormatter -numberFromString:                        @ @     nsfmt_m_number_from_string
+M NSNumberFormatter +localizedStringFromNumber:numberStyle:   @ @I    nsfmt_m_localized_string
+M NSNumberFormatter +setDefaultFormatterBehavior:             v I     nsfmt_m_set_default_behavior

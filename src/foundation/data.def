@@ -1,0 +1,68 @@
+# NSData and NSMutableData (foundation/data.c; syntax in tools/gen_imports.py)
+
+C NSData          NSObject   NSCopying,NSMutableCopying,NSSecureCoding
+C NSMutableData   NSData
+
+# ---- NSData: constructors ----
+M NSData +data                                        @ -      data_m_data
+M NSData +dataWithBytes:length:                       @ pI     data_m_with_bytes
+M NSData +dataWithBytesNoCopy:length:                 @ pI     data_m_with_bytes_nocopy
+M NSData +dataWithBytesNoCopy:length:freeWhenDone:    @ pIc    data_m_with_bytes_nocopy_free
+M NSData +dataWithData:                               @ @      data_m_with_data
+M NSData +dataWithContentsOfFile:                     @ @      data_m_with_file
+M NSData +dataWithContentsOfFile:options:error:       @ @Ip    data_m_with_file_opts
+M NSData +dataWithContentsOfMappedFile:               @ @      data_m_with_file
+M NSData +dataWithContentsOfURL:                      @ @      data_m_with_url
+M NSData +dataWithContentsOfURL:options:error:        @ @Ip    data_m_with_url_opts
+M NSData -init                                        @ -      data_m_init
+M NSData -initWithBytes:length:                       @ pI     data_m_init_bytes
+M NSData -initWithBytesNoCopy:length:                 @ pI     data_m_init_nocopy
+M NSData -initWithBytesNoCopy:length:freeWhenDone:    @ pIc    data_m_init_nocopy_free
+M NSData -initWithData:                               @ @      data_m_init_data
+M NSData -initWithContentsOfFile:                     @ @      data_m_init_file
+M NSData -initWithContentsOfFile:options:error:       @ @Ip    data_m_init_file_opts
+M NSData -initWithContentsOfMappedFile:               @ @      data_m_init_file
+M NSData -initWithContentsOfURL:                      @ @      data_m_init_url
+M NSData -initWithContentsOfURL:options:error:        @ @Ip    data_m_init_url_opts
+M NSData -initWithBase64EncodedString:options:        @ @I     data_m_init_base64_string
+M NSData -initWithBase64EncodedData:options:          @ @I     data_m_init_base64_data
+M NSData -initWithBase64Encoding:                     @ @      data_m_init_base64_encoding
+
+# ---- NSData: access ----
+M NSData -length                                      I -      data_m_length
+M NSData -bytes                                       p -      data_m_bytes
+M NSData -getBytes:                                   v p      data_m_get_bytes
+M NSData -getBytes:length:                            v pI     data_m_get_bytes_length
+M NSData -getBytes:range:                             v pN     data_m_get_bytes_range
+M NSData -subdataWithRange:                           @ N      data_m_subdata
+M NSData -rangeOfData:options:range:                  N @IN    data_m_range_of_data
+M NSData -isEqual:                                    c @      data_m_is_equal
+M NSData -isEqualToData:                              c @      data_m_is_equal
+M NSData -hash                                        I -      data_m_hash
+M NSData -description                                 @ -      data_m_description
+M NSData -copyWithZone:                               @ p      data_m_copy
+M NSData -mutableCopyWithZone:                        @ p      data_m_mutable_copy
+
+# ---- NSData: files and base64 ----
+M NSData -writeToFile:atomically:                     c @c     data_m_write_file
+M NSData -writeToFile:options:error:                  c @Ip    data_m_write_file_opts
+M NSData -writeToURL:atomically:                      c @c     data_m_write_url
+M NSData -writeToURL:options:error:                   c @Ip    data_m_write_url_opts
+M NSData -base64EncodedStringWithOptions:             @ I      data_m_base64_string
+M NSData -base64EncodedDataWithOptions:               @ I      data_m_base64_data
+M NSData -base64Encoding                              @ -      data_m_base64_encoding
+
+# ---- NSMutableData ----
+M NSMutableData +dataWithCapacity:                    @ I      mdata_m_with_capacity
+M NSMutableData +dataWithLength:                      @ I      mdata_m_with_length
+M NSMutableData -initWithCapacity:                    @ I      mdata_m_init_capacity
+M NSMutableData -initWithLength:                      @ I      mdata_m_init_length
+M NSMutableData -mutableBytes                         p -      mdata_m_mutable_bytes
+M NSMutableData -setLength:                           v I      mdata_m_set_length
+M NSMutableData -increaseLengthBy:                    v I      mdata_m_increase_length
+M NSMutableData -appendBytes:length:                  v pI     mdata_m_append_bytes
+M NSMutableData -appendData:                          v @      mdata_m_append_data
+M NSMutableData -replaceBytesInRange:withBytes:       v Np     mdata_m_replace
+M NSMutableData -replaceBytesInRange:withBytes:length:  v NpI  mdata_m_replace_length
+M NSMutableData -resetBytesInRange:                   v N      mdata_m_reset
+M NSMutableData -setData:                             v @      mdata_m_set_data
