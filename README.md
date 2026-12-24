@@ -117,7 +117,7 @@ This port's source code is released under the **MIT License** — see [LICENSE](
 
 ### Third-Party Components
 
-- [VitaRender](https://github.com/vitarender/Vitarender-public) (The Unlicense / Public Domain) — clean-room `SceGxm` runtime, GLES2 layer, and overlay menu
+- **[VitaRender](https://github.com/vitarender/Vitarender-public)** ([The Unlicense](https://github.com/vitarender/Vitarender-public/blob/main/LICENSE) / Public Domain) — independent PlayStation Vita (`SceGxm`) graphics runtime, OpenGL ES 2.0 layer, and in-game telemetry overlay
 - **bythos14** — `kubridge`
 - **Sean Barrett** — `stb_image`, `stb_truetype` (Public Domain / MIT)
 - **David Reid** — `dr_mp3`, `dr_wav` (Public Domain / MIT-0)
